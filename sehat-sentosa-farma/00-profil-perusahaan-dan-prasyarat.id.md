@@ -173,12 +173,12 @@ Saldo awal 1 Oktober 2026 (lewat fitur Saldo Awal): **Bank Operasional Rp 500.00
 persediaan awal, supaya angka di file `01` bisa dihitung dari nol.
 
 **Input akun di:** `Client Master → Chart of Account Type` (`/client-master/chart-of-account-type`) lalu `Client Master → Chart of Accounts` (`/client-master/chart-of-accounts`).
-Isi **sesuai [`00b`](./00b-tipe-akun-dan-akun-acuan.id.md)** (8 tipe, 40 akun), bukan template bawaan: template memakai kode yang bentrok dan template Kesehatan terlalu tipis. Klien baru memang mulai dengan COA kosong.
-Kolom akun: Code, Name, Category, Effect, Normal balance, Report group.
+Isi **sesuai [`00b`](./00b-tipe-akun-dan-akun-acuan.id.md)** (8 tipe, 40 akun), bukan template bawaan: template memakai kode yang bentrok dan template Kesehatan terlalu tipis. Agar mulai dari bagan akun kosong, matikan data awal otomatis sebelum klien uji disetujui (catatan di awal `00b`).
+Kolom form akun: Type, Code, Name, Level, Parent, Active, Balance required, dan penanda khusus. Saldo normal, kategori, dan kelompok laporan mengikuti **tipe akun** (`00b` §2 dan §3).
 
 **Input saldo awal (Bank Rp 500.000.000 dan Modal Rp 500.000.000):**
 
-1. Tandai **satu akun ekuitas** (Modal Pemilik) sebagai **akun saldo awal** (opening balance equity) di `Chart of Accounts`. **Tanpa ini saldo awal gagal dengan pesan kesalahan.**
+1. Tandai penanda akun di `00b` §3.9. Untuk saldo awal, yang wajib adalah **satu** akun ekuitas (Modal Pemilik) sebagai **opening balance equity**. **Tanpa ini saldo awal gagal dengan pesan kesalahan.**
 2. Buat rekening bank di `Finance → Bank Accounts` (`/finance/bank-accounts`) untuk Bank Operasional.
 3. Isi saldo awal lewat Chart of Accounts atau `Client Master → Chart of Accounts Balances` (`/client-master/chart-of-accounts-balances`), tanggal **1 Oktober 2026**.
 4. Verifikasi di `Reports → Trial Balance` (`/reports/trial-balance`): kedua sisi Rp 500.000.000.

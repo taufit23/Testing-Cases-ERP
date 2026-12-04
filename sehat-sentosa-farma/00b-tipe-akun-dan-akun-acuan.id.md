@@ -7,8 +7,11 @@ visibility: internal
 
 # 00b. Tipe Akun dan Chart of Accounts Acuan
 
-> **Kenapa file ini ada.** Klien baru dari `/subscribe` **tidak** mendapat tipe akun maupun akun otomatis. Tanpa daftar acuan, tiap penguji membuat akun
+> **Kenapa file ini ada.** Angka jurnal di file `01` ("Dr Persediaan / Cr barang diterima belum ditagih" dan seterusnya) hanya bisa dibandingkan bila semua penguji memakai akun yang sama.
 > seenaknya, sehingga angka jurnal di file `01` ("Dr Persediaan / Cr barang diterima belum ditagih" dan seterusnya) tidak bisa dibandingkan.
+>
+> **Perhatikan data awal otomatis.** Klien baru dari `/subscribe` yang paketnya mencakup Akuntansi diisi bagan akun **Dagang** otomatis, beserta satuan, kategori, pajak, dan metode bayar (setup platform `subscription_starter_data_auto`, bawaan menyala).
+> Agar suite ini mulai dari bagan akun kosong (Jalur A), owner **mematikan** setup itu sebelum menyetujui pengajuan klien uji, lalu menyalakannya lagi sesudahnya. Klien yang telanjur terisi memakai Jalur B.
 > Daftar di bawah dihitung dari **akun yang benar-benar disentuh alur `01`**, bukan dari template umum.
 
 ## 1. Cara memasukkannya
@@ -19,7 +22,7 @@ visibility: internal
 | --- | --- | --- |
 | 1 | `Client Master → Chart of Account Type` (`/client-master/chart-of-account-type`) | Buat **8 tipe akun** di bagian 2 |
 | 2 | `Client Master → Chart of Accounts` (`/client-master/chart-of-accounts`) | Buat **akun** di bagian 3, satu per satu atau massal (**Bulk Add**) atau impor Excel |
-| 3 | Chart of Accounts, penanda akun (bagian 3.9) | Tandai **Modal Pemilik** (`3101`) sebagai **Is opening balance equity account**, dan penanda lain di 3.9 |
+| 3 | Chart of Accounts, penanda akun (bagian 3.9) | Tandai **semua** penanda di 3.9: kontrol piutang `1201`, kontrol utang `2101`, ekuitas saldo awal `3101`, laba ditahan `3102`, dan pajak. Mulai Cepat → Fondasi → **Tandai akun khusus** tercentang bila empat penanda pertama sudah ada |
 | 4 | `Finance → Bank Accounts` (`/finance/bank-accounts`) | Hubungkan **Bank Operasional** (`1102`) ke rekening bank |
 | 5 | `Client Master → Chart of Accounts Balances` (`/client-master/chart-of-accounts-balances`) atau lewat COA | Isi saldo awal bagian 5, tanggal 1 Oktober 2026 |
 | 6 | Halaman konfigurasi tiap modul (bagian 4) | Hubungkan akun ke fungsi jurnal modul |

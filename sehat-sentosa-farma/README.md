@@ -128,7 +128,7 @@ tetap diberikan setelah temuannya masuk tabel bagian 6.
 **`00` Profil dan prasyarat**
 - [ ] Seluruh cabang, peran, dan pengguna uji dibuat (tabel §1 dan §2)
 - [ ] Mitra, produk, gudang sesuai §3
-- [ ] 8 tipe akun dan 40 akun dibuat **sesuai `00b`** (klien baru mulai dengan COA kosong), akun saldo awal ditandai, akun dihubungkan ke tiap modul (`00b` §4)
+- [ ] 8 tipe akun dan 40 akun dibuat **sesuai `00b`** (matikan data awal otomatis sebelum klien uji disetujui, lihat awal `00b`), akun saldo awal ditandai, akun dihubungkan ke tiap modul (`00b` §4)
 - [ ] Saldo awal 1 Okt: Bank Operasional dan Modal Pemilik masing-masing Rp 500.000.000
 
 **`00a` Perjalanan berlangganan**
