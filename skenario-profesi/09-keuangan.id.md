@@ -53,3 +53,11 @@ Saldo akhir rekening di aplikasi sama dengan mutasi bank uji, dan setiap selisih
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Kas kecil dengan sistem isi ulang (imprest) sebagai alur tersendiri.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [AK-05 Rekonsiliasi bank dengan kejanggalan](kasus-uji/akuntansi/AK-05-rekonsiliasi-bank.id.md)
+- [JL-04 Terima pembayaran sebagian lalu lunas](kasus-uji/jual/JL-04-bayar-sebagian-dan-lunas.id.md)
+- [BL-05 Membayar pemasok dua termin](kasus-uji/beli/BL-05-bayar-termin.id.md)

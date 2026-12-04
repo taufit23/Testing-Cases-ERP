@@ -29,3 +29,9 @@ Nilai rekap bisa kamu hitung ulang dari paket dan pemakaian, lalu muncul sebagai
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Tanda tangan elektronik perjanjian.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [KL-03 Bagi hasil mitra](kasus-uji/kolaborasi/KL-03-kerjasama-bagi-hasil.id.md)

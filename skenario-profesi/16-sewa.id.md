@@ -38,3 +38,10 @@ Deposit, tagihan, dan biaya kerusakan satu sewa bisa kamu jumlahkan dan cocok de
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Kalender ketersediaan per unit dan jadwal antar-jemput.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [SW-01 Sewa genset dengan deposit](kasus-uji/sewa/SW-01-siklus-sewa.id.md)
+- [SW-02 Dua pelanggan, satu unit](kasus-uji/sewa/SW-02-bentrok-jadwal.id.md)

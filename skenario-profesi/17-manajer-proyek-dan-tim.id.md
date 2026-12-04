@@ -55,3 +55,10 @@ Satu jam kerja bisa diikuti: tugas, catatan waktu, persetujuan, faktur.
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Daftar risiko proyek.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [PY-01 Jam kerja menjadi uang](kasus-uji/proyek/PY-01-jam-menjadi-tagihan.id.md)
+- [PY-02 Satu tugas terlambat](kasus-uji/proyek/PY-02-jadwal-dan-ketergantungan.id.md)

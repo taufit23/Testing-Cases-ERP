@@ -48,3 +48,12 @@ Biaya per bungkus bisa kamu hitung dari bahan yang keluar, dan lot jadi bisa dit
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Perencanaan kebutuhan bahan (MRP) dari ramalan permintaan dan jadwal produksi berbentuk kalender.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [PR-01 Biaya satu bungkus keripik](kasus-uji/produksi/PR-01-bom-sampai-barang-jadi.id.md)
+- [PR-02 Bahan ternyata kurang](kasus-uji/produksi/PR-02-bahan-kurang-di-tengah.id.md)
+- [PR-03 Barang gagal tidak boleh lolos](kasus-uji/produksi/PR-03-mutu-dan-karantina.id.md)
+- [PR-04 Waktu kerja di lantai produksi](kasus-uji/produksi/PR-04-kartu-kerja.id.md)

@@ -56,3 +56,20 @@ Satu pesanan bisa ditelusuri sampai jurnal, stok berkurang sebanyak yang dikirim
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Alur penagihan bertahap (pengingat 1, 2, 3) untuk piutang penjualan.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [JL-01 Penawaran menjadi pesanan, sekali saja](kasus-uji/jual/JL-01-penawaran-jadi-pesanan.id.md)
+- [JL-02 Kirim bertahap dari satu pesanan](kasus-uji/jual/JL-02-kirim-bertahap.id.md)
+- [JL-03 Faktur, pajak keluaran, dan piutang](kasus-uji/jual/JL-03-faktur-dan-pajak.id.md)
+- [JL-04 Terima pembayaran sebagian lalu lunas](kasus-uji/jual/JL-04-bayar-sebagian-dan-lunas.id.md)
+- [JL-05 Batas kredit pelanggan](kasus-uji/jual/JL-05-batas-kredit.id.md)
+- [JL-06 Retur sebagian setelah lunas](kasus-uji/jual/JL-06-retur-penjualan.id.md)
+- [JL-07 Pemasok mengirim langsung ke pelanggan](kasus-uji/jual/JL-07-dropship.id.md)
+- [JL-08 Harga yang benar untuk pelanggan yang benar](kasus-uji/jual/JL-08-harga-dan-daftar-harga.id.md)
+- [JL-09 Persetujuan pesanan menurut nilai](kasus-uji/jual/JL-09-persetujuan-bertingkat.id.md)
+- [JL-10 Menagih yang menunggak](kasus-uji/jual/JL-10-piutang-menunggak.id.md)
+- [JL-11 Menjual dalam dolar](kasus-uji/jual/JL-11-valuta-asing.id.md)
+- [JL-12 Komisi mengikuti penjualan nyata](kasus-uji/jual/JL-12-komisi-sales.id.md)

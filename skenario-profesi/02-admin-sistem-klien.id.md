@@ -83,3 +83,15 @@ Setiap profesi di folder ini punya akun yang bisa login, melihat menunya sendiri
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Daftar tunggal "siapa punya izin apa" untuk diperiksa berkala.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [KF-01 Setiap saklar harus berpengaruh](kasus-uji/konfigurasi/KF-01-saklar-mengubah-perilaku.id.md)
+- [KF-02 Pusat ketat, Toko longgar](kasus-uji/konfigurasi/KF-02-dua-cabang-beda-aturan.id.md)
+- [KF-03 Aturan berubah saat dokumen berjalan](kasus-uji/konfigurasi/KF-03-ubah-aturan-di-tengah.id.md)
+- [AM-02 Cabang dalam satu klien](kasus-uji/keamanan/AM-02-isolasi-antar-cabang.id.md)
+- [AM-03 Tombol disembunyikan belum tentu terkunci](kasus-uji/keamanan/AM-03-izin-tiap-peran.id.md)
+- [KT-08 Menghapus yang masih dipakai](kasus-uji/ketahanan/KT-08-hapus-master-terpakai.id.md)
+- [PN-02 Pesan penolakan menjawab "lalu saya harus apa?"](kasus-uji/peran/PN-02-pesan-galat-membantu.id.md)

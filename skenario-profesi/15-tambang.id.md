@@ -52,3 +52,10 @@ Produksi - pengapalan = stok stockpile, dan selisih dengan survei bisa dijelaska
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Pelaporan keselamatan kerja (K3) dan pelaporan wajib ke kementerian.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [TB-01 Tonase dari pit sampai kapal](kasus-uji/tambang/TB-01-tonase-seimbang.id.md)
+- [TB-02 Mutu menentukan harga](kasus-uji/tambang/TB-02-harga-mengikuti-mutu.id.md)

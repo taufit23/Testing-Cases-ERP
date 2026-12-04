@@ -39,3 +39,12 @@ Kamu bisa menjawab tiga pertanyaan T2 dalam 15 menit, dan angkanya cocok dengan 
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Satu layar ringkas gabungan semua cabang untuk pemilik di luar konsolidasi akuntansi.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [LP-01 Satu angka, banyak layar](kasus-uji/laporan/LP-01-angka-sama-di-semua-tempat.id.md)
+- [LP-02 Saringan laporan](kasus-uji/laporan/LP-02-saringan-dan-batas-tanggal.id.md)
+- [PN-01 Pengguna baru tanpa pelatihan](kasus-uji/peran/PN-01-hari-pertama-tanpa-diajari.id.md)
+- [PN-04 Halaman "Hari ini" per peran](kasus-uji/peran/PN-04-pekerjaan-hari-ini.id.md)

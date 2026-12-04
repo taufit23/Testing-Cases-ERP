@@ -82,3 +82,22 @@ Neraca seimbang, laba di laporan cocok dengan hitunganmu dari transaksi uji, dan
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Daftar tugas tutup bulan dengan penanggung jawab. Pelaporan langsung ke sistem pajak pemerintah.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [AK-01 Pindah dari pembukuan lama](kasus-uji/akuntansi/AK-01-saldo-awal.id.md)
+- [AK-02 Jurnal tidak boleh dihapus, hanya dibalik](kasus-uji/akuntansi/AK-02-jurnal-dan-pembalikan.id.md)
+- [AK-03 Tutup, kunci, dan buka kembali periode](kasus-uji/akuntansi/AK-03-periode-tutup-kunci.id.md)
+- [AK-04 Tutup tahun](kasus-uji/akuntansi/AK-04-tutup-tahun.id.md)
+- [AK-05 Rekonsiliasi bank dengan kejanggalan](kasus-uji/akuntansi/AK-05-rekonsiliasi-bank.id.md)
+- [AK-06 Aset dari beli sampai dijual](kasus-uji/akuntansi/AK-06-aset-seumur-hidup.id.md)
+- [AK-07 PPN sebulan](kasus-uji/akuntansi/AK-07-ppn-sebulan.id.md)
+- [AK-08 Sewa dibayar setahun di muka](kasus-uji/akuntansi/AK-08-jurnal-berulang-dan-amortisasi.id.md)
+- [AK-09 Menggabungkan dua cabang](kasus-uji/akuntansi/AK-09-konsolidasi.id.md)
+- [AK-10 Pemeriksaan silang akhir bulan](kasus-uji/akuntansi/AK-10-sub-buku-sama-dengan-buku-besar.id.md)
+- [AK-11 Pembulatan dan desimal](kasus-uji/akuntansi/AK-11-pembulatan.id.md)
+- [AM-09 Siapa mengubah apa](kasus-uji/keamanan/AM-09-jejak-audit.id.md)
+- [LP-01 Satu angka, banyak layar](kasus-uji/laporan/LP-01-angka-sama-di-semua-tempat.id.md)
+- [LP-02 Saringan laporan](kasus-uji/laporan/LP-02-saringan-dan-batas-tanggal.id.md)

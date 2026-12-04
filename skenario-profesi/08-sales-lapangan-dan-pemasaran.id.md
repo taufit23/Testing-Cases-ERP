@@ -67,3 +67,12 @@ Uang tagihan, barang bawaan, dan barang kembali cocok saat penyelesaian harian, 
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Kampanye lewat WhatsApp massal.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [PM-01 Kampanye sampai pembayaran](kasus-uji/pemasaran/PM-01-dari-prospek-ke-uang.id.md)
+- [PM-02 Menghormati yang tidak mau dikirimi](kasus-uji/pemasaran/PM-02-persetujuan-dan-berhenti.id.md)
+- [PM-03 Dua sales mengaku pemilik](kasus-uji/pemasaran/PM-03-kepemilikan-pelanggan.id.md)
+- [PN-03 Ponsel dan tablet](kasus-uji/peran/PN-03-layar-kecil.id.md)

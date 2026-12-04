@@ -88,3 +88,13 @@ Klien baru bisa login dan bertransaksi, tagihannya tercatat, batas paket berlaku
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Ukuran klien yang berhenti berlangganan (churn) sebagai laporan tersendiri, dan alur tiket dukungan dengan tenggat jawab.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [SA-01 Calon klien mendaftar sendiri](kasus-uji/saas/SA-01-daftar-sampai-aktif.id.md)
+- [SA-02 Batas paket benar-benar membatasi](kasus-uji/saas/SA-02-paket-dan-batas.id.md)
+- [SA-03 Klien telat membayar](kasus-uji/saas/SA-03-tagihan-dan-terkunci.id.md)
+- [SA-04 Klien pergi](kasus-uji/saas/SA-04-klien-berhenti.id.md)
+- [AM-01 Klien B tidak boleh melihat apa pun milik klien A](kasus-uji/keamanan/AM-01-isolasi-antar-klien.id.md)

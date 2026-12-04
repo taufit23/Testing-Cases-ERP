@@ -83,3 +83,17 @@ Satu orang bisa diikuti dari lamaran sampai punya jadwal, cuti, nilai, dan riway
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Tanda tangan elektronik dan pra-onboarding sebelum hari pertama. Pelaporan wajib ke instansi pemerintah.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [HR-01 Dari lowongan sampai karyawan](kasus-uji/hr/HR-01-rekrutmen.id.md)
+- [HR-02 Absensi yang jujur](kasus-uji/hr/HR-02-absensi-dan-kecurangan.id.md)
+- [HR-03 Saldo cuti](kasus-uji/hr/HR-03-cuti.id.md)
+- [HR-04 Satu slip dihitung tangan](kasus-uji/hr/HR-04-hitung-gaji.id.md)
+- [HR-05 THR](kasus-uji/hr/HR-05-thr.id.md)
+- [HR-06 Klaim biaya dan kasbon](kasus-uji/hr/HR-06-klaim-dan-pinjaman.id.md)
+- [HR-07 Hari terakhir karyawan](kasus-uji/hr/HR-07-keluar-kerja.id.md)
+- [HR-08 Penilaian yang adil](kasus-uji/hr/HR-08-penilaian-kinerja.id.md)
+- [HR-09 Pelanggaran sampai sanksi](kasus-uji/hr/HR-09-disiplin.id.md)

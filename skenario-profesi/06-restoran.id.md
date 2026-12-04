@@ -56,3 +56,12 @@ Satu porsi terjual mengurangi bahan sesuai resep, dan `reports/food-cost` bisa k
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Jadwal giliran pelayan yang terhubung ke area meja.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [RS-01 Dari duduk sampai bayar](kasus-uji/restoran/RS-01-meja-sampai-bayar.id.md)
+- [RS-02 Satu porsi, berapa modalnya](kasus-uji/restoran/RS-02-resep-dan-biaya-bahan.id.md)
+- [RS-03 Tamu memesan lewat QR](kasus-uji/restoran/RS-03-pesanan-mandiri-qr.id.md)
+- [RS-04 Pesanan platform dan pencairannya](kasus-uji/restoran/RS-04-pesan-antar.id.md)

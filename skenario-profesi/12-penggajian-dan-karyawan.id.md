@@ -63,3 +63,12 @@ Satu slip bisa kamu hitung ulang dari gaji pokok sampai bersih, dan total regist
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Pengajuan lembur dengan persetujuan sebelum dikerjakan.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [HR-03 Saldo cuti](kasus-uji/hr/HR-03-cuti.id.md)
+- [HR-04 Satu slip dihitung tangan](kasus-uji/hr/HR-04-hitung-gaji.id.md)
+- [HR-05 THR](kasus-uji/hr/HR-05-thr.id.md)
+- [HR-06 Klaim biaya dan kasbon](kasus-uji/hr/HR-06-klaim-dan-pinjaman.id.md)

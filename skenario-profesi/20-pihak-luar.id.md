@@ -27,3 +27,10 @@ Semua urusan selesai dan percobaan mengintip selalu gagal.
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Pelacakan status pengiriman barang untuk pelanggan.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [AM-11 Tautan yang bisa dibuka tanpa login](kasus-uji/keamanan/AM-11-tautan-publik.id.md)
+- [RS-03 Tamu memesan lewat QR](kasus-uji/restoran/RS-03-pesanan-mandiri-qr.id.md)

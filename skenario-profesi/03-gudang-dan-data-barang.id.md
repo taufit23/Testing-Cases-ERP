@@ -76,3 +76,19 @@ Hitung manual stok "Air Mineral" dari semua transaksimu sama persis dengan `repo
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Lokasi rak atau bin di dalam gudang, dan daftar ambil barang (picking) untuk petugas.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [SK-01 Beli per dus, jual per botol](kasus-uji/stok/SK-01-satuan-dan-konversi.id.md)
+- [SK-02 Harga pokok menurut metode](kasus-uji/stok/SK-02-metode-harga-pokok.id.md)
+- [SK-03 Mengambil lebih dari yang ada, dari semua pintu](kasus-uji/stok/SK-03-stok-tidak-boleh-minus.id.md)
+- [SK-04 Barang di jalan antar gudang](kasus-uji/stok/SK-04-transfer-dalam-perjalanan.id.md)
+- [SK-05 Menghitung stok saat toko tetap buka](kasus-uji/stok/SK-05-opname-sambil-berjualan.id.md)
+- [SK-06 Menghapus stok butuh alasan dan izin](kasus-uji/stok/SK-06-penyesuaian-dan-persetujuan.id.md)
+- [SK-07 Menjual yang lebih dulu kedaluwarsa](kasus-uji/stok/SK-07-lot-dan-kedaluwarsa.id.md)
+- [SK-08 Satu unit satu nomor seri](kasus-uji/stok/SK-08-nomor-seri.id.md)
+- [SK-09 Barang titipan pemasok](kasus-uji/stok/SK-09-konsinyasi.id.md)
+- [SK-10 Dokumen stok bertanggal bulan lalu yang sudah ditutup](kasus-uji/stok/SK-10-transaksi-bertanggal-mundur.id.md)
+- [SK-11 Dua pesanan memperebutkan stok yang sama](kasus-uji/stok/SK-11-pemenuhan-pesanan-ramai.id.md)

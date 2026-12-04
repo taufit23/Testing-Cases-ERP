@@ -82,12 +82,6 @@ Satu proses dinyatakan **diterima** bila tidak ada temuan Parah, dan setiap temu
 
 ## Referensi yang kamu berikan, dan cara dipakai
 
-| Referensi | Dipakai untuk | Seberapa gue baca |
-| --- | --- | --- |
-| [SAP Process Navigator](https://me.sap.com/processnavigator) | Bentuk skrip uji: peran, langkah, hasil diharapkan, lulus/gagal | Hanya ringkasan hasil pencarian; portalnya butuh akun |
-| [Dynamics 365 business processes](https://learn.microsoft.com/en-us/dynamics365/guidance/business-processes/overview) | Pembagian proses ujung ke ujung dan ketergantungan hulu-hilir | Ringkasan hasil pencarian |
-| [ISTQB Acceptance Testing](https://istqb.org/certifications/certified-tester-acceptance-testing-ct-act/) | Uji penerimaan diturunkan dari proses bisnis | Ringkasan; silabus lengkap belum dibaca |
-| [Oracle Cloud ERP](https://docs.oracle.com/en/cloud/saas/) | Integrasi keuangan lintas modul | **Belum dibaca** |
-| [ERPNext](https://docs.frappe.io/erpnext) | Praktik penerapan | **Belum dibaca** |
+Status baca terbaru tiap referensi ada di [catatan riset](analisis-kekurangan/99-catatan-riset.id.md).
 
 Klasifikasi berat dan syarat "diterima" di atas adalah usulan gue, bukan kutipan dari referensi.

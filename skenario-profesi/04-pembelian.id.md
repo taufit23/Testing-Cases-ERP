@@ -76,3 +76,19 @@ Satu pembelian bisa ditelusuri dari permintaan sampai jurnalnya, dan sisa utang 
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Penilaian berkala pemasok dengan skor dan catatan evaluasi.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [BL-01 Permintaan pembelian dan batas anggaran](kasus-uji/beli/BL-01-permintaan-dan-anggaran.id.md)
+- [BL-02 Membandingkan tiga pemasok](kasus-uji/beli/BL-02-rfq-dan-pemenang.id.md)
+- [BL-03 Barang datang kurang dan ada yang rusak](kasus-uji/beli/BL-03-terima-sebagian-tolak.id.md)
+- [BL-04 Cocokkan pesanan, penerimaan, dan faktur](kasus-uji/beli/BL-04-cocokkan-tiga-dokumen.id.md)
+- [BL-05 Membayar pemasok dua termin](kasus-uji/beli/BL-05-bayar-termin.id.md)
+- [BL-06 Mengembalikan barang ke pemasok](kasus-uji/beli/BL-06-retur-pembelian.id.md)
+- [BL-07 Ongkir menjadi bagian harga barang](kasus-uji/beli/BL-07-biaya-mendarat.id.md)
+- [BL-08 Kontrak setahun dengan kuota](kasus-uji/beli/BL-08-kontrak-payung.id.md)
+- [BL-09 Stok menipis memicu pembelian](kasus-uji/beli/BL-09-isi-ulang-otomatis.id.md)
+- [BL-10 Data pemasok bisa dipercaya](kasus-uji/beli/BL-10-pemasok-dan-kepatuhan.id.md)
+- [BL-11 Pesanan berubah setelah disetujui](kasus-uji/beli/BL-11-pesanan-berubah.id.md)

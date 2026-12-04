@@ -62,3 +62,14 @@ Modal + penjualan tunai - setoran - kas keluar = uang hitunganmu + selisih terca
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Target penjualan khusus toko atau kasir POS.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [KS-01 Satu shift dan hitungan laci](kasus-uji/kasir/KS-01-satu-shift-hitung-uang.id.md)
+- [KS-02 Pembatalan dan pengembalian uang](kasus-uji/kasir/KS-02-void-dan-refund.id.md)
+- [KS-03 Internet mati saat antrean panjang](kasus-uji/kasir/KS-03-offline-lalu-tersambung.id.md)
+- [KS-04 Bayar campur dan QRIS yang menggantung](kasus-uji/kasir/KS-04-bayar-campur-dan-gateway.id.md)
+- [KS-05 Promo yang bertabrakan](kasus-uji/kasir/KS-05-promo-bertumpuk.id.md)
+- [KS-06 Dua kasir menjual barang terakhir](kasus-uji/kasir/KS-06-dua-kasir-satu-barang.id.md)

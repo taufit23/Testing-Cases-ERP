@@ -51,3 +51,10 @@ Untuk satu karyawan, kamu bisa menyebut semua barang yang dipegang dan kewajiban
 ## Belum terlihat di daftar halaman (belum dicek ke kode)
 
 Pengelolaan perjalanan kendaraan (odometer dan BBM) khusus urusan umum.
+
+## Kasus mendalam
+
+Dengan data, angka, dan hasil yang diharapkan:
+
+- [GA-01 Laptop kantor](kasus-uji/gudang-umum/GA-01-pegang-dan-kembalikan.id.md)
+- [GA-02 Jatah ATK dan izin yang habis](kasus-uji/gudang-umum/GA-02-jatah-dan-kedaluwarsa.id.md)

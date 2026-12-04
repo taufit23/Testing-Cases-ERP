@@ -2,6 +2,17 @@
 
 Kamu menguji dengan **menjadi orangnya**: punya target kerja, tahu kenapa tiap langkah ada, dan tahu apa akibatnya.
 
+## Mulai dari sini
+
+| Mau apa | Buka |
+| --- | --- |
+| Menguji mendalam dengan data dan angka | [Indeks kasus uji](kasus-uji/README.md) |
+| Tahu kekurangan ERP kita | [Analisis kekurangan](analisis-kekurangan/00-ringkasan.id.md) |
+| Ingat patokan ERP ideal | [Prinsip ERP ideal](../PRINSIP-ERP-IDEAL.id.md) |
+| Mengenal pekerjaan tiap profesi | tabel urutan di bawah |
+
+Kalau waktumu sempit: AM-01, AM-05, SK-10, KT-01, KS-06, AK-10.
+
 ## Cerita bersama
 
 Semua berkas memakai satu perusahaan: **Grup Maju Bersama**, dengan cabang Pusat dan Toko Maju. Usahanya toko, dapur (restoran), pabrik keripik, ditambah sewa alat, proyek, dan tambang untuk menguji modulnya. Data yang dibuat satu profesi dipakai profesi berikutnya.
