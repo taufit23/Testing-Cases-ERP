@@ -41,3 +41,5 @@ Urutannya mengikuti seberapa sering dipakai klien dan seberapa mahal kalau salah
 
 ## Hubungan dengan berkas uji lama
 Suite lama (misalnya `sehat-sentosa-farma/`) tetap dipakai sebagai **daftar periksa rinci per fitur**. Folder ini adalah pintu masuknya: dibaca dulu, baru suite lama bila ingin menguji lebih dalam.
+
+Peta lengkap semua peran, status risetnya, dan urutan pengerjaan: [00-peta-profesi.id.md](00-peta-profesi.id.md).
