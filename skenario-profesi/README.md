@@ -1,45 +1,63 @@
-# Skenario Bisnis per Profesi
+# Uji bisnis per profesi
 
-Cara menguji ERP dengan **menjadi orangnya**. Anda tidak mencentang daftar fitur; Anda memegang satu jabatan, punya target kerja, lalu mencapainya dengan aplikasi. Sambil jalan, aplikasi teruji dan Anda paham pekerjaannya.
+Kamu menguji dengan **menjadi orangnya**: punya target kerja, tahu kenapa tiap langkah ada, dan tahu apa akibatnya.
 
-## Cara pakai
-1. Pilih satu profesi, buka berkas `00-peran-dan-target.id.md`.
-2. Pilih satu target. Kerjakan **satu target sampai selesai** sebelum pindah.
-3. Di tiap langkah, baca dulu empat hal pendek: **apa ini**, **kenapa ada**, **kerjakan**, **yang terjadi**.
-4. Isi lembar hasil di akhir berkas.
+## Cerita bersama
 
-## Bentuk tiap target
-| Bagian | Isinya |
-| --- | --- |
-| Cerita | Situasi kerja sehari-hari |
-| Target | Keadaan yang harus tercapai, bisa dicek ya atau tidak |
-| Bekal | Yang harus sudah ada |
-| Langkah | Apa ini, kenapa ada, kerjakan, yang terjadi |
-| Coba salah | Kesalahan yang wajar dilakukan orang; aplikasi harus menolak dengan jelas |
-| Bukti tercapai | Pemeriksaan di halaman lain |
-| Lembar hasil | Lulus, gagal, dan yang membingungkan |
+Semua berkas memakai satu perusahaan: **Grup Maju Bersama**, dengan cabang Pusat dan Toko Maju. Usahanya toko, dapur (restoran), pabrik keripik, ditambah sewa alat, proyek, dan tambang untuk menguji modulnya. Data yang dibuat satu profesi dipakai profesi berikutnya.
 
-## Aturan bahasa
-- Kalimat pendek, bahasa sehari-hari.
-- Istilah asing atau istilah hukum dijelaskan saat pertama muncul.
-- Alamat halaman (misalnya `/hrm/employees`) dipakai sebagai patokan, karena nama menu bisa berbeda menurut bahasa.
+## Urutan mengerjakan
 
-## Urutan profesi (usulan)
-| No | Profesi | Status |
+| Urut | Berkas | Menunggu |
 | --- | --- | --- |
-| 1 | HRD | Peta target ada, target 1 contoh |
-| 2 | Kasir dan kepala toko | Belum |
-| 3 | Bagian pembelian | Belum |
-| 4 | Gudang | Belum |
-| 5 | Penjualan | Belum |
-| 6 | Keuangan dan akuntan | Belum |
-| 7 | Pemilik usaha | Belum |
-| 8 | Pemilik aplikasi (penjual SaaS) | Belum |
-| 9 | Restoran, produksi, tambang, sewa, proyek, urusan umum | Belum |
+| 1 | [01 Pemilik aplikasi](01-pemilik-aplikasi-saas.id.md) | - |
+| 2 | [02 Admin sistem](02-admin-sistem-klien.id.md) | 01 |
+| 3 | [03 Gudang dan data barang](03-gudang-dan-data-barang.id.md) | 02 |
+| 4 | [10 Akuntansi](10-akuntansi-pajak-dan-auditor.id.md) bagian T1 saja | 02 |
+| 5 | [04 Pembelian](04-pembelian.id.md) | 03 |
+| 6 | [05 Kasir dan kepala toko](05-kasir-dan-kepala-toko.id.md) | 03 |
+| 7 | [06 Restoran](06-restoran.id.md) | 05 |
+| 8 | [07 Penjualan](07-penjualan.id.md) | 03 |
+| 9 | [11 HRD](11-hrd.id.md) | 02 |
+| 10 | [08 Sales lapangan dan pemasaran](08-sales-lapangan-dan-pemasaran.id.md) | 07, 11 |
+| 11 | [12 Penggajian dan karyawan](12-penggajian-dan-karyawan.id.md) | 11 |
+| 12 | [13 Urusan umum](13-urusan-umum.id.md) | 11 |
+| 13 | [14 Produksi dan mutu](14-produksi-dan-mutu.id.md) | 04 |
+| 14 | [15 Tambang](15-tambang.id.md), [16 Sewa](16-sewa.id.md), [17 Proyek](17-manajer-proyek-dan-tim.id.md), [18 Kerjasama](18-pengelola-kerjasama.id.md) | 02 |
+| 15 | [09 Keuangan](09-keuangan.id.md) | ada transaksi |
+| 16 | [10 Akuntansi](10-akuntansi-pajak-dan-auditor.id.md) sisanya | 09 |
+| 17 | [19 Pemilik usaha](19-pemilik-usaha.id.md), [20 Pihak luar](20-pihak-luar.id.md) | semua |
 
-Urutannya mengikuti seberapa sering dipakai klien dan seberapa mahal kalau salah.
+## Dua cara membaca kerangka ini
 
-## Hubungan dengan berkas uji lama
-Suite lama (misalnya `sehat-sentosa-farma/`) tetap dipakai sebagai **daftar periksa rinci per fitur**. Folder ini adalah pintu masuknya: dibaca dulu, baru suite lama bila ingin menguji lebih dalam.
+- **Per proses bisnis** (serah terima antar orang): [30 Proses ujung ke ujung](30-proses-bisnis-ujung-ke-ujung.id.md)
+- **Urutan fase, 19 aktor, dan cara menilai**: [31 Fase pengujian](31-fase-pengujian-dan-aktor.id.md)
 
-Peta lengkap semua peran, status risetnya, dan urutan pengerjaan: [00-peta-profesi.id.md](00-peta-profesi.id.md).
+## Cara membaca satu target
+
+- Baris **Apa / Kenapa / Akibat** muncul di target yang konsepnya perlu dipahami dulu.
+- Tabel **Buka / Lakukan / Harus terjadi**: kolom Buka adalah alamat halaman (ketik setelah alamat aplikasi).
+- **Coba salah**: aplikasi yang baik menolak dengan alasan yang jelas.
+- **Lulus kalau**: satu bukti bahwa target tercapai.
+
+## Mencatat hasil
+
+Salin tabel ini ke catatanmu:
+
+| Berkas | Target | Hasil (lulus/gagal/mentok) | Halaman | Yang terjadi |
+| --- | --- | --- | --- | --- |
+
+"Mentok" berarti kamu tidak tahu harus berbuat apa. Itu juga temuan.
+
+## Batas yang perlu kamu tahu
+
+- Langkah disusun dari teks bantuan halaman dan bab "aturan dan penolakan" di manual. **Belum dijalankan satu per satu.** Kalau aplikasi berbeda dari tulisan, catat: bisa aplikasinya yang salah, bisa tulisannya.
+- Bagian "Belum terlihat di daftar halaman" adalah dugaan dari daftar halaman, belum dicek ke kode.
+- Sebagian fitur mati secara bawaan. Nyalakan di Pengaturan Cabang atau konfigurasi modulnya.
+- Jangan menguji dengan data perusahaan asli. Jangan mengirim email atau pesan ke orang sungguhan.
+
+## Lampiran
+
+- [Peta profesi dan hasil riset](00-peta-profesi.id.md)
+- [Rangkuman studi kasus lama](90-rangkuman-studi-kasus.id.md)
+- [Cakupan halaman](99-cakupan-halaman.id.md): dibuat otomatis oleh `python periksa-cakupan.py <folder app/pages>`
