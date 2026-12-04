@@ -6,6 +6,10 @@ Format tiap file konsisten dengan `docs/testing-flow-core-to-purchasing.id.md`: 
 
 ## Isi
 
+### `skenario-profesi/` — mulai dari sini
+
+Uji dengan menjadi pemegang jabatan (HRD, kasir, gudang, dan seterusnya): ada target kerja, dan tiap langkah dijelaskan apa, kenapa, dan akibatnya. Lihat [`skenario-profesi/README.md`](./skenario-profesi/README.md).
+
 ### `medika-nusantara-sejahtera/` — PT Medika Nusantara Sejahtera (usaha lain, full fitur, bahasa lebih manusiawi)
 
 Salinan lengkap suite di bawah dengan **nama usaha baru**, dibuat supaya tiap langkah mudah dipahami tujuannya: setiap file diawali kotak *Kenapa bagian ini diuji*, README memuat cara membaca dalam bahasa sehari-hari, dan file baru `26` sampai `29` (Live Chat, KPI Karyawan, Laporan Baru dan Laporan Keuangan, Fitur Terbaru Lintas Modul) menjelaskan alasan di setiap baris. Mulai dari [`medika-nusantara-sejahtera/README.md`](./medika-nusantara-sejahtera/README.md). Sebelum mulai, ajukan langganan baru lewat `/subscribe` dengan nama usaha ini dan isi tanggal uji milikmu. Status Testing: **Belum ditest**.
