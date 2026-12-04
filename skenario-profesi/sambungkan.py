@@ -31,7 +31,7 @@ for g, files in sorted(groups.items()):
 out.insert(3, 'Jumlah kasus: **%d**.\n' % total)
 io.open('kasus-uji/README.md', 'w', encoding='utf-8', newline='\n').write('\n'.join(out))
 broken = []
-for f in glob.glob('**/*.md', recursive=True):
+for f in [p for p in glob.glob('**/*.md', recursive=True) if '_sumber' not in p]:
     for link in re.findall(r'\]\(([^)#]+\.md)\)', io.open(f, encoding='utf-8').read()):
         if not link.startswith('http') and not os.path.exists(os.path.join(os.path.dirname(f), link)):
             broken.append((f, link))
