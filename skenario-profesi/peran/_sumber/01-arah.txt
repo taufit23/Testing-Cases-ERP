@@ -1,0 +1,69 @@
+# 01-arah | Arah dan keputusan | Otak: memutuskan mau ke mana, dan tahu kalau tubuhnya sakit
+== pemilik-usaha | Pemilik usaha | Seperti pemilik rumah kos: tidak perlu menyapu, tapi harus tahu kamar mana kosong dan siapa menunggak.
+D: Modal lu yang dipertaruhkan. Lu jarang mengetik transaksi, lu membaca dan memutuskan.
+N: Diri sendiri, keluarga, pemberi pinjaman.
+M: Menerima laporan dari semua bagian; menyerahkan keputusan dan batas wewenang.
+I: Harian: uang masuk dan kejanggalan. Bulanan: untung rugi. Tahunan: tutup buku dan rencana.
+T: Tahu kondisi usaha hari ini dalam dua menit | keputusan terlambat mahal | A | today, dashboard/sales, reports/day-book | PN-01 PN-04
+T: Tahu untung atau rugi dan dari cabang mana | omzet besar bisa tetap rugi | A | reports/income-statement, reports/income-by-business-unit | LP-01
+T: Tahu kas cukup sampai bulan depan | usaha mati karena kas, bukan karena rugi | A | reports/cash-forecast, reports/cash-flow-statement | -
+T: Membatasi siapa boleh memutuskan berapa | mencegah satu orang menghabiskan uang | A | client-master/approval-amount-thresholds, client-master/approval-workflow-configs | JL-09
+T: Melihat kejanggalan tanpa harus curiga ke semua orang | kebocoran kecil berulang | S | reports/pos-void-refund-audit, reports/expense-exceptions, client-master/branch-logs | KS-02 AM-09
+T: Mencatat dan memantau pinjaman bank serta dividen | menyangkut modal dan kewajiban | B | - | -
+R: Meminta akses penuh lalu memakai akun itu untuk mengetik, sehingga jejak siapa berbuat apa kabur.
+L: Lu bisa menjawab "untung berapa, kas berapa, siapa menunggak" tanpa menelepon siapa pun.
+== komisaris | Komisaris atau pengawas | Seperti wasit cadangan: tidak ikut main, tapi harus bisa memutar ulang kejadian.
+D: Mengawasi direksi atas nama pemodal. Hanya membaca.
+N: Pemegang saham.
+M: Menerima laporan dan jejak audit; menyerahkan teguran dan persetujuan besar.
+I: Bulanan atau triwulan.
+T: Melihat laporan tanpa bisa mengubah apa pun | pengawas yang bisa mengubah bukan pengawas | S | reports/balance-sheet, reports/income-statement | AM-03
+T: Membandingkan antar periode | tren lebih penting dari satu angka | A | reports/comparative-income-statement, reports/comparative-balance-sheet | LP-02
+T: Memastikan angka tidak diubah setelah dilaporkan | laporan harus tetap | A | client-master/accounting-period, reports/journal-audit | AK-03
+R: Diberi peran admin "supaya gampang".
+L: Tidak ada tombol simpan yang berfungsi di akun lu.
+== direktur-utama | Direktur utama | Seperti nakhoda: menentukan arah dan menanggung kalau kapalnya kandas.
+D: Menerjemahkan keinginan pemilik menjadi target tiap bagian.
+N: Pemilik dan komisaris.
+M: Menerima laporan manajer; menyerahkan target dan persetujuan bernilai besar.
+I: Harian: yang menunggu persetujuan. Mingguan: capaian. Tahunan: anggaran.
+T: Menurunkan target sampai ke orang | target tanpa pemilik tidak dikerjakan | A | hrm/okr-cycles, hrm/okr-objectives | HR-08
+T: Menyetujui yang besar tanpa jadi sumbatan | persetujuan macet menghentikan usaha | A | approvals/approval-requests | KL-02
+T: Membandingkan rencana dan kenyataan | anggaran tanpa pembanding hanya hiasan | A | accounting/budgets, reports/budget-vs-actual | BL-01
+T: Melihat seluruh cabang digabung | keputusan grup butuh angka grup | A | accounting/consolidation-runs | AK-09
+T: Mengalihkan wewenang saat berhalangan | usaha tidak boleh berhenti karena cuti | S | client-master/approval-workflow-configs | JL-09
+R: Menyetujui massal tanpa membaca.
+L: Tidak ada dokumen menunggu lebih dari dua hari tanpa alasan.
+== direktur-operasional | Direktur operasional | Seperti konduktor: semua alat musik bagus belum tentu terdengar bagus bersama.
+D: Memastikan beli, simpan, buat, kirim, dan jual nyambung.
+N: Direktur utama, pelanggan lewat keluhan.
+M: Menerima rencana penjualan; menyerahkan prioritas ke gudang, pembelian, produksi.
+I: Harian: yang macet. Mingguan: stok dan pengiriman.
+T: Tahu pesanan mana terlambat dan di mana sumbatnya | pelanggan pergi karena menunggu | S | reports/open-sales-orders, reports/delivery-performance | JL-02
+T: Tahu stok kritis dan berlebih | keduanya merugikan | A | reports/reorder-suggestions, reports/stock-aging, reports/abc-analysis | BL-09
+T: Tahu berapa lama pengadaan | dasar janji ke pelanggan | A | reports/procurement-lead-time | -
+T: Satu pandangan dari pesanan sampai uang masuk | tanpa itu tiap bagian saling menyalahkan | B | - | -
+R: Meminta jalan pintas yang melewati penerimaan atau pemeriksaan mutu.
+L: Untuk satu pesanan terlambat, lu bisa menunjuk satu penyebab.
+== kepala-cabang | Kepala cabang | Seperti kepala rumah tangga: aturan pusat dipakai, dapurnya diurus sendiri.
+D: Bertanggung jawab atas satu cabang: orang, kas, stok, penjualan.
+N: Direksi, pelanggan setempat.
+M: Menerima kebijakan pusat; menyerahkan laporan cabang.
+I: Harian: tutup kas. Bulanan: laba cabang dan opname.
+T: Tutup hari tanpa selisih tak dijelaskan | selisih menumpuk jadi kebiasaan | A | reports/pos-daily-closing, client-master/cashier-deposits | KS-01
+T: Mengatur yang berbeda dari pusat | tiap cabang punya kondisi | A | client-master/business-features, client-master/branch-menu | KF-02
+T: Hanya melihat cabangnya | data cabang lain bukan urusannya | A | client-master/branch-logs | AM-02
+T: Meminta barang dari gudang pusat | cabang tidak membeli semua sendiri | A | inventory/stock-transfers, inventory/warehouse-supply-sources | SK-04
+R: Menahan pencatatan sampai angka terlihat bagus.
+L: Angka cabang di layar lu sama dengan di layar pusat.
+== analis-anggaran | Analis perencanaan dan anggaran | Seperti penyusun rencana perjalanan: tahu kapan uangnya habis.
+D: Menyusun anggaran, memantau pemakaian, menjelaskan selisih.
+N: Direksi dan kepala bagian.
+M: Menerima rencana tiap bagian; menyerahkan anggaran dan laporan selisih.
+I: Bulanan: selisih. Tahunan: penyusunan.
+T: Anggaran per akun dan unit | tanpa batas, belanja mengikuti selera | A | accounting/budgets, client-master/business-units, finance/cost-centers | -
+T: Mencegah pembelian melewati anggaran | mencegah lebih murah daripada menjelaskan | A | purchasing/purchase-configs, reports/budget-vs-actual | BL-01
+T: Anggaran untuk belanja selain pembelian | gaji dan beban juga bisa jebol | S | accounting/budgets, hrm/training-budgets, reports/ga-program-budget | -
+T: Beberapa skenario anggaran | rencana jarang terjadi persis | B | - | -
+R: Mengubah anggaran setelah realisasi supaya selisih hilang.
+L: Tiap selisih besar punya penjelasan tertulis.

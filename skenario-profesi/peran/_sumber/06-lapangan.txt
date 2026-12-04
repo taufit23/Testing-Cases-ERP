@@ -1,0 +1,92 @@
+# 06-layanan-lapangan | Toko, restoran, proyek, sewa, tambang, layanan | Wajah dan tangan kerja: tempat pelanggan bertemu perusahaan
+== kepala-toko | Kepala toko | Seperti tuan rumah warung: dari buka pintu sampai kunci laci.
+D: Mengatur toko, kasir, stok rak.
+N: Pelanggan dan kepala cabang.
+M: Menerima barang dan promo; menyerahkan setoran dan permintaan.
+I: Harian: buka, tutup. Bulanan: opname.
+T: Kas tiap sesi cocok | uang tunai paling rawan | A | pos/cash-sessions, reports/pos-cash-variance | KS-01
+T: Pembatalan diawasi | modus kecurangan utama | A | reports/pos-override-audit | KS-02
+T: Rak tidak kosong | penjualan hilang tak tercatat | A | purchasing/reorder-suggestions | BL-09
+T: Setoran ke bank terlacak | uang di jalan | A | client-master/cashier-deposits, reports/cashier-deposits | -
+T: Jadwal jaga | toko tidak boleh kosong | A | hrm/shifts, hrm/work-schedules | -
+R: Meminjamkan kode atasan ke kasir.
+L: Uang di laporan = di bank + di laci.
+== kasir | Kasir | Seperti penjaga gerbang tol: cepat, tepat, tiap rupiah terhitung.
+D: Melayani pembayaran.
+N: Pelanggan dan kepala toko.
+M: Menerima barang di meja; menyerahkan struk dan setoran.
+I: Per sesi.
+T: Transaksi cepat | antrean mengusir pelanggan | A | pos/pos-transactions | PN-01
+T: Tetap jualan saat internet mati | usaha tidak boleh berhenti | S | pos/pos-transactions | KS-03
+T: Bayar campur dan nontunai | kebiasaan pelanggan | A | client-master/payment-methods, finance/online-payments | KS-04
+T: Modal awal dan hitung akhir jelas | melindungi kasir sendiri | A | client-master/cash-denominations | KS-01
+T: Struk digital | hemat kertas | A | pos/receipt-deliveries | AM-11
+R: Terima uang lalu batalkan transaksi.
+L: Selisih sesi nol atau dijelaskan.
+== pramuniaga | Pramuniaga | Seperti pemandu: tahu letak dan tahu stok.
+D: Membantu pelanggan memilih.
+N: Pelanggan dan kepala toko.
+M: Menerima pertanyaan; menyerahkan pelanggan ke kasir.
+I: Harian.
+T: Cek harga dan stok cepat | pelanggan tidak mau menunggu | S | client-master/products | -
+T: Menawarkan promo | menaikkan nilai belanja | S | client-master/product-sku-promotions | -
+T: Pesanan ditahan untuk dibayar nanti | pelanggan masih memilih | A | reports/held-orders | -
+T: Komisi pramuniaga tercatat | pendorong kerja | S | hrm/commission-rules | JL-12
+R: Menjanjikan diskon yang tidak ada.
+L: Harga yang disebut sama dengan di kasir.
+== manajer-restoran | Manajer restoran | Seperti sutradara pertunjukan tiap malam.
+D: Mengatur lantai, dapur, biaya.
+N: Tamu dan pemilik.
+M: Menerima reservasi dan bahan; menyerahkan laporan.
+I: Harian: layanan. Mingguan: biaya bahan.
+T: Meja dan reservasi tertata | meja kosong adalah uang hilang | A | restaurant/floor-plan, restaurant/bookings, reports/table-turnover | RS-01
+T: Biaya bahan terhadap penjualan | margin tipis | A | reports/food-cost, restaurant/ingredient-variances | RS-02
+T: Perkiraan bahan | kurangi habis dan buang | A | restaurant/ingredient-forecasts | -
+T: Pesan antar dicairkan penuh | selisih platform sering luput | A | restaurant/food-orders, restaurant/food-settlements | RS-04
+T: Jadwal staf mengikuti jam ramai | biaya tenaga | S | hrm/work-schedules | -
+R: Menghapus pesanan yang sudah dimakan.
+L: Penjualan, bahan keluar, dan uang cocok.
+== pelayan | Pelayan | Seperti penerjemah antara tamu dan dapur.
+D: Menerima pesanan dan mengantar.
+N: Tamu.
+M: Menerima keinginan tamu; menyerahkan ke dapur dan kasir.
+I: Per giliran.
+T: Pesanan lengkap dengan catatan | alergi dan selera | A | restaurant/orders, client-master/product-modifier-groups | RS-01
+T: Tahu kapan siap diantar | makanan dingin | A | restaurant/order-items | PN-03
+T: Pindah meja dan pecah tagihan | permintaan umum | A | restaurant/tables | RS-01
+T: Konfirmasi pesanan mandiri tamu | mencegah pesanan iseng | A | restaurant/orders | RS-03
+R: Menerima tunai di meja tanpa mencatat.
+L: Tidak ada piring keluar tanpa tiket.
+== koki | Koki dan kepala dapur | Seperti peracik obat: takaran menentukan rasa dan biaya.
+D: Memasak dan menjaga bahan.
+N: Tamu dan manajer.
+M: Menerima tiket; menyerahkan masakan.
+I: Harian: persiapan dan tutup dapur.
+T: Antrean masak jelas | urutan salah membuat komplain | A | restaurant/kds, restaurant/kitchen-stations, reports/kitchen-prep-time | RS-01
+T: Bahan tercatat masuk dan terbuang | tahu pemborosan | A | restaurant/ingredient-stocks | RS-02
+T: Menandai menu habis | tamu tidak memesan yang tidak ada | S | restaurant/menu | RS-03
+T: Masak setengah jadi dalam jumlah besar | dapur nyata bekerja begitu | S | manufacturing/production-orders | -
+R: Memakai bahan di luar resep tanpa catat.
+L: Selisih bahan mingguan wajar.
+== manajer-proyek | Manajer proyek | Seperti pemandu pendakian: waktu, bekal, dan orang.
+D: Merencanakan dan memantau pekerjaan.
+N: Pelanggan dan direksi.
+M: Menerima kontrak; menyerahkan hasil dan tagihan.
+I: Harian: hambatan. Bulanan: tagih.
+T: Jadwal dan ketergantungan | satu terlambat menyeret lainnya | A | projects/timeline, projects/tasks | PY-02
+T: Beban orang seimbang | lelah dan nganggur | A | projects/workload, projects/allocations | PY-02
+T: Biaya dan margin proyek | proyek ramai bisa rugi | A | projects/dashboard, projects/reports | PY-01
+T: Waktu menjadi tagihan | uang dari jam | A | projects/time-entries, reports/project-billing-aging | PY-01
+T: Daftar risiko proyek | masalah yang diperkirakan lebih murah | B | - | -
+R: Mengubah rencana awal supaya tidak terlihat terlambat.
+L: Selisih rencana dan kenyataan terlihat.
+== anggota-tim | Anggota tim proyek | Seperti pemain band: tahu giliran dan mengikuti lembaran.
+D: Mengerjakan tugas dan mencatat waktu.
+N: Manajer proyek.
+M: Menerima tugas; menyerahkan hasil.
+I: Harian.
+T: Tahu yang dikerjakan hari ini | fokus | A | projects/my-tasks, projects/board | PN-04
+T: Mencatat waktu mudah | yang sulit tidak diisi | A | projects/time-entries/week | PY-01
+T: Menyerahkan bukti hasil | menutup perdebatan | A | projects/tasks | -
+R: Mengisi jam dari ingatan di akhir bulan.
+L: Jam seminggu terisi tanpa bolong.

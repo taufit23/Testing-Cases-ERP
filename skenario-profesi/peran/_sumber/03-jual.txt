@@ -1,0 +1,90 @@
+# 03-pasar-jual | Pasar dan penjualan | Tangan: menjangkau orang di luar dan menariknya masuk
+== manajer-pemasaran | Manajer pemasaran | Seperti pemasang umpan: yang dinilai ikan yang naik, bukan banyaknya umpan.
+D: Menentukan sasaran, pesan, dan belanja promosi.
+N: Direksi, penjualan.
+M: Menerima data pelanggan; menyerahkan calon ke penjualan.
+I: Mingguan: kampanye. Bulanan: hasil dan biaya.
+T: Menjangkau segmen yang tepat | promosi ke semua orang boros | A | canvassing/segments, outreach/campaigns | PM-01
+T: Tahu kampanye mana menghasilkan omzet | dasar belanja berikutnya | B | reports/outreach-campaign-performance | PM-01
+T: Anggaran dan biaya per kampanye | uang promosi harus terukur | B | - | -
+T: Kampanye lewat WhatsApp atau media sosial | di sana pelanggan berada | B | - | -
+R: Menilai sukses dari jumlah email terkirim.
+L: Lu bisa menyebut rupiah dari satu kampanye, atau mencatat bahwa tidak bisa.
+== pencari-prospek | Staf prospek | Seperti penjaring ikan: harus tahu laut mana yang boleh dijaring.
+D: Mengumpulkan calon, mengirim pesan, menyaring yang berminat.
+N: Manajer pemasaran, penerima pesan.
+M: Menerima kriteria; menyerahkan calon hangat ke sales.
+I: Harian: balasan dan berhenti langganan.
+T: Daftar calon bersih dan sah | daftar sembarangan membuat email diblokir | A | outreach/prospects, outreach/prospects/import | PM-02
+T: Mencari calon per daerah | usaha lokal butuh sasaran lokal | A | outreach/prospects/area-search | -
+T: Menghormati berhenti langganan | kewajiban dan reputasi | A | outreach/suppressions | PM-02
+T: Calon dari formulir situs milik klien masuk otomatis | calon basi cepat | S | canvassing/leads | -
+R: Mengimpor daftar belian.
+L: Alamat yang sudah berhenti tidak pernah menerima lagi.
+== manajer-penjualan | Manajer penjualan | Seperti pelatih tim: tidak menendang bola, tapi menentukan formasi.
+D: Menetapkan target, membagi wilayah, menyetujui harga khusus.
+N: Direksi.
+M: Menerima target perusahaan; menyerahkan target per orang.
+I: Harian: pesanan tertahan. Mingguan: capaian.
+T: Target per orang dan realisasinya | tanpa angka, penilaian jadi suka tidak suka | A | canvassing/sales-targets, reports/sales-target-realization | -
+T: Tahu penawaran mana jadi pesanan | mutu penjualan | A | reports/quotation-conversion | JL-01
+T: Menjaga piutang tidak membengkak | jual tanpa tagih bukan jual | A | reports/ar-aging | JL-05 JL-10
+T: Pipeline peluang dan perkiraan penjualan | merencanakan stok dan kas | B | - | -
+T: Komisi mengikuti penjualan nyata | komisi mengarahkan perilaku | A | hrm/commission-rules, reports/commission-payouts | JL-12
+R: Mendorong pesanan fiktif di akhir bulan lalu dibatalkan.
+L: Capaian sama dengan faktur bersih setelah retur.
+== supervisor-sales | Supervisor sales lapangan | Seperti ketua rombongan: semua sampai dan tidak mampir seenaknya.
+D: Mengatur rute, memeriksa kunjungan, menyelesaikan setoran.
+N: Manajer penjualan.
+M: Menerima target; menyerahkan rute dan menerima setoran.
+I: Harian: lacak dan setoran. Mingguan: efektivitas.
+T: Rute dan wilayah tidak tumpang tindih | dua sales satu toko memicu sengketa | A | canvassing/territories, canvassing/routes, canvassing/ownerships | PM-03
+T: Tahu kunjungan benar terjadi | klaim bersandar padanya | A | canvassing/live-tracking, reports/geofence-compliance | -
+T: Barang bawaan dan uang cocok tiap hari | tempat kebocoran terbesar | A | canvassing/stock-settlements, canvassing/sales-stock-custodies | -
+T: Klaim wajar terhadap jarak | klaim bensin mudah digelembungkan | A | reports/field-claim-vs-distance | HR-06
+R: Menyetujui setoran tanpa menghitung fisik.
+L: Barang dibawa = terjual + kembali + selisih bernama.
+== sales-lapangan | Sales lapangan | Seperti pedagang keliling yang membawa gudang kecil dan dompet perusahaan.
+D: Mengunjungi pelanggan, menjual, menagih.
+N: Supervisor, pelanggan.
+M: Menerima rute dan barang; menyerahkan pesanan, uang, temuan pasar.
+I: Harian: kunjungan sampai setoran.
+T: Bekerja walau sinyal buruk | lapangan tidak selalu ada jaringan | S | canvassing/field | KT-03
+T: Mencatat kunjungan dengan bukti | melindungi sales dari tuduhan | A | canvassing/visits, canvassing/photo-reports | PN-03
+T: Menagih dan memberi bukti | pelanggan harus tahu uangnya tercatat | A | canvassing/collections | JL-04
+T: Melihat piutang dan stok sebelum menjanjikan | janji kosong merusak kepercayaan | S | canvassing/field | SK-11
+R: Menahan uang tagihan beberapa hari.
+L: Pelanggan punya bukti untuk tiap rupiah.
+== admin-penjualan | Admin penjualan | Seperti resepsionis bengkel: semua pesanan lewat mejanya, tidak boleh tercecer.
+D: Membuat penawaran, pesanan, pengiriman, faktur.
+N: Pelanggan, gudang, keuangan.
+M: Menerima permintaan; menyerahkan pesanan ke gudang dan faktur ke piutang.
+I: Harian: pesanan. Bulanan: yang belum difakturkan.
+T: Pesanan tercatat sekali dan lengkap | ganda berarti kirim dua kali | A | sales/quotations, sales/sales-orders | JL-01 KT-01
+T: Pantau sampai terkirim | barang tertinggal di antara bagian | A | sales/sales-deliveries, reports/open-sales-orders | JL-02
+T: Faktur terbit untuk semua kiriman | kiriman tanpa faktur adalah hadiah | S | sales/sales-invoices | JL-03
+T: Retur tuntas sampai uang | pelanggan menunggu | A | sales/sales-returns | JL-06
+T: Menahan pesanan bermasalah sementara | tidak semua harus dibatalkan | B | - | -
+R: Membuat faktur tanpa kiriman untuk mengejar target.
+L: Tidak ada kiriman bulan lalu yang belum difakturkan.
+== account-manager | Pengelola pelanggan besar | Seperti perawat taman: pelanggan lama lebih murah dirawat daripada diganti.
+D: Menjaga pelanggan utama: harga, kontrak, keluhan.
+N: Pelanggan dan manajer penjualan.
+M: Menerima riwayat; menyerahkan kontrak dan permintaan khusus.
+I: Mingguan: kontak. Tahunan: perpanjangan.
+T: Riwayat lengkap satu pelanggan di satu tempat | tidak bertanya ulang | S | reports/customer-ledger, client-master/contacts | -
+T: Harga kontrak khusus | janji harus ditepati sistem | A | client-master/price-lists | JL-08
+T: Kontrak jual berulang dan pengingat habis | pendapatan hilang karena lupa | B | - | -
+T: Portal untuk pelanggan | mengurangi telepon | A | client-master/portal-accounts, client-master/portal-requests | AM-11
+R: Menyimpan data pelanggan di ponsel pribadi.
+L: Pengganti bisa meneruskan tanpa bertanya.
+== estimator | Estimator penawaran jasa atau proyek | Seperti tukang menaksir renovasi: salah taksir, rugi dikerjakan sendiri.
+D: Menghitung biaya dan harga pekerjaan sebelum disepakati.
+N: Pelanggan dan manajer proyek.
+M: Menerima kebutuhan; menyerahkan penawaran lalu rencana kerja.
+I: Per permintaan.
+T: Tarif orang dan biaya jadi dasar | taksiran tanpa dasar adalah tebakan | A | projects/rate-cards | PY-01
+T: Memulai proyek dari templat | tidak mengetik ulang | S | projects/templates | -
+T: Membandingkan taksiran dengan kenyataan | belajar menaksir | A | projects/reports, reports/project-progress | -
+R: Menurunkan taksiran biaya supaya menang.
+L: Selisih taksiran terbaca per komponen.

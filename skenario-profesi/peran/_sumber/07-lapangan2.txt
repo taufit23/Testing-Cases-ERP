@@ -1,0 +1,69 @@
+# 07-sewa-tambang-layanan | Sewa, tambang, dan layanan pelanggan | Tangan kerja khusus dan telinga: pekerjaan sektor dan suara pelanggan
+== admin-sewa | Admin sewa | Seperti petugas rental motor: siapa bawa apa, kapan kembali, jaminannya mana.
+D: Mengurus penawaran, pesanan, tagihan sewa.
+N: Penyewa dan keuangan.
+M: Menerima permintaan; menyerahkan unit ke petugas serah terima.
+I: Harian: yang jatuh tempo.
+T: Unit tidak dijanjikan dua kali | pelanggan datang, unit tidak ada | S | rental/assets, rental/orders | SW-02
+T: Deposit tercatat sebagai utang | bukan pendapatan | A | reports/rental-deposits | SW-01
+T: Keterlambatan kembali disorot | unit tertahan | A | reports/rental-due-returns | SW-01
+T: Perpanjang masa sewa | sering terjadi | S | rental/orders | -
+T: Kalender ketersediaan | menjawab pelanggan langsung | B | - | SW-02
+R: Menerima sewa tunai di luar sistem.
+L: Tiap unit keluar punya pesanan aktif.
+== serah-terima-unit | Petugas serah terima unit sewa | Seperti pemeriksa mobil rental: catat lecet sebelum dan sesudah.
+D: Menyerahkan dan menerima kembali unit.
+N: Penyewa dan admin sewa.
+M: Menerima pesanan; menyerahkan catatan kondisi.
+I: Per unit.
+T: Kondisi tercatat saat keluar dan masuk | dasar tagihan rusak | S | rental/returns | SW-01
+T: Jam atau jarak pakai | dasar tagihan | A | rental/usage-entries | -
+T: Foto dan tanda tangan penyewa | bukti sengketa | S | rental/returns | -
+T: Unit rusak masuk perawatan | jangan disewakan lagi | A | rental/assets | SW-01
+R: Menyatakan baik tanpa memeriksa.
+L: Tiap tagihan kerusakan punya bukti.
+== pengawas-tambang | Pengawas produksi tambang | Seperti mandor panen: berapa ton, dari petak mana.
+D: Mencatat produksi, alat, angkutan.
+N: Kepala teknik dan keuangan.
+M: Menerima rencana; menyerahkan tonase terverifikasi.
+I: Per giliran.
+T: Tonase terverifikasi | dasar semua angka | A | mining/production-logs, reports/mining-production | TB-01
+T: Rencana lawan kenyataan | tahu tertinggal sejak awal | A | mining/production-plans | -
+T: Angkutan tidak hilang | muatan di jalan rawan | A | mining/haulings, reports/mining-hauling | TB-01
+T: Bahan bakar sesuai kuota | biaya besar | A | mining/material-issues | -
+T: Laporan insiden keselamatan | nyawa dan izin usaha | B | - | -
+R: Menggelembungkan tonase demi insentif.
+L: Produksi = angkut + stok di tambang.
+== surveyor-lab | Surveyor dan petugas laboratorium | Seperti penimbang emas: angkanya menentukan harga.
+D: Mengukur tumpukan dan mutu.
+N: Pembeli dan keuangan.
+M: Menerima sampel; menyerahkan hasil.
+I: Per tumpukan dan pengapalan.
+T: Mutu terikat tumpukan | harga mengikuti mutu | A | mining/stock-qualities, mining/quality-parameters | TB-02
+T: Selisih survei tercatat | stok buku harus sama fisik | A | mining/survey-reconciliations | TB-01
+T: Sertifikat tersimpan | sengketa mutu | S | mining/shipments | TB-02
+R: Mengubah hasil lab atas permintaan.
+L: Nilai faktur bisa dihitung dari sertifikat.
+== petugas-pengapalan | Petugas stockpile dan pengapalan | Seperti kepala dermaga: apa naik kapal, berapa, milik siapa.
+D: Mengelola tumpukan dan muatan.
+N: Pembeli dan penjualan.
+M: Menerima angkutan; menyerahkan muatan dan dokumen.
+I: Per kapal.
+T: Pencampuran tercatat | mutu gabungan menentukan harga | A | mining/process-orders, mining/stockpiles | TB-02
+T: Muatan sesuai kontrak | denda | A | mining/shipments, mining/sales-contracts | TB-02
+T: Royalti dihitung | kewajiban negara | A | mining/royalties, reports/mining-royalty | TB-01
+T: Biaya tunggu kapal (demurrage) | mahal bila luput | B | - | -
+R: Memuat lebih dan mencatat sesuai kontrak.
+L: Stok turun sama dengan muatan.
+== layanan-pelanggan | Layanan pelanggan | Seperti UGD: menerima keluhan, memilah, memastikan ditangani.
+D: Menjawab pertanyaan dan keluhan pelanggan usaha.
+N: Pelanggan.
+M: Menerima keluhan; menyerahkan ke bagian terkait.
+I: Harian.
+T: Tiap keluhan bernomor dan berpenanggung jawab | keluhan lisan hilang | B | projects/sla-policies | -
+T: Riwayat pesanan dan bayar terlihat | menjawab tanpa mengoper | S | reports/customer-ledger, sales/sales-orders | -
+T: Keluhan dari struk | suara pelanggan | A | pos/receipt-feedback | -
+T: Klaim garansi dari nomor seri | janji purnajual | B | inventory/stock-serials | SK-08
+T: Basis jawaban | jawaban konsisten | B | - | -
+R: Menjanjikan ganti rugi tanpa wewenang.
+L: Tidak ada keluhan tanpa status.

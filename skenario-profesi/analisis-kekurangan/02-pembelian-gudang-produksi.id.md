@@ -6,7 +6,7 @@
 | Lokasi rak atau bin | Tidak ditemukan | ERPNext, Dynamics | mencari barang lama | Sedang |
 | Jadwal hitung bergilir | Tidak ditemukan | Dynamics | hanya opname penuh | Sedang |
 | Pemeriksaan mutu sebelum kirim | Tidak ditemukan | ERPNext | cacat sampai pelanggan | Sedang |
-| Perencanaan kebutuhan bahan (MRP) dan peramalan | Tidak ditemukan | Dynamics (forecast to plan, plan to produce) | bahan habis di tengah produksi | Tinggi bagi pabrik |
+| Perencanaan kebutuhan bahan (MRP) dan peramalan permintaan pabrik (peramalan bahan restoran dan proyeksi kas sudah ada) | Tidak ditemukan | Dynamics (forecast to plan, plan to produce) | bahan habis di tengah produksi | Tinggi bagi pabrik |
 | Subkontrak produksi | Tidak ditemukan | ERPNext, Dynamics | maklon tidak terlacak | Sesuai kebutuhan klien |
 | Nota debit sebagai dokumen | Tidak ditemukan | ERPNext | koreksi harga manual | Sedang |
 | Faktur beli aset otomatis menjadi aset | Tidak ditemukan | ERPNext | risiko tercatat dobel | Sedang |

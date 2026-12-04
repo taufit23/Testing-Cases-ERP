@@ -1,0 +1,47 @@
+# 02-produk | Produk, harga, dan data dasar | DNA: kalau datanya salah, semua yang dibuat darinya ikut salah
+== manajer-produk | Manajer produk atau merchandiser | Seperti penyusun menu warung: memutuskan apa yang dijual dan apa yang dihapus.
+D: Memilih barang yang dijual, mengelompokkan, menilai yang laku.
+N: Penjualan dan keuangan.
+M: Menerima data penjualan; menyerahkan daftar barang dan rencana promo.
+I: Mingguan: laku dan tidak. Bulanan: tambah dan hapus barang.
+T: Tahu barang penyumbang untung | rak dan modal terbatas | A | reports/abc-analysis, reports/gross-margin | LP-01
+T: Menyingkirkan barang mati | modal tidur | A | reports/stock-aging | -
+T: Menambah barang massal tanpa salah | ribuan SKU tidak bisa satu per satu | A | client-master/products/import, client-master/products/create-bulk | AM-07
+T: Menghentikan barang tanpa merusak sejarah | laporan lama harus tetap | S | client-master/products | KT-08
+R: Membuat barang kembar karena tidak mencari dulu.
+L: Satu barang fisik hanya punya satu SKU.
+== pengelola-data-master | Pengelola data dasar | Seperti pustakawan: buku salah rak dianggap hilang.
+D: Menjaga barang, satuan, kontak, pajak, akun tetap bersih.
+N: Semua pemakai data.
+M: Menerima permintaan data baru; menyerahkan data siap pakai.
+I: Harian: permintaan. Bulanan: bersih-bersih duplikat.
+T: Satuan dan konversi benar | salah konversi merusak stok | A | client-master/product-units | SK-01
+T: Tidak ada kontak kembar | utang piutang terpecah | S | client-master/contacts | BL-10
+T: Penjaga hapus menolak data terpakai | aplikasi menghapus permanen | A | client-master/products, client-master/chart-of-accounts | KT-08
+T: Perubahan data peka terjaga | rekening pemasok sasaran penipuan | S | client-master/branch-logs, client-master/contact-bank-accounts | BL-05
+T: Alat menggabung data kembar | memperbaiki tanpa kehilangan riwayat | B | - | -
+R: Menimpa data lama alih-alih membuat baru, sehingga transaksi lama berubah arti.
+L: Pencarian satu nama hanya menghasilkan satu catatan.
+== penetap-harga | Penetap harga | Seperti pengatur tarif parkir: terlalu mahal sepi, terlalu murah rugi.
+D: Menetapkan harga, diskon, promo, tingkat member.
+N: Penjualan (volume) dan keuangan (margin).
+M: Menerima harga beli; menyerahkan daftar harga ke kasir dan sales.
+I: Mingguan: promo. Bulanan: tinjau margin.
+T: Harga benar per pelanggan dan jumlah | rugi diam-diam | A | client-master/price-lists | JL-08
+T: Promo tidak bertumpuk sampai di bawah modal | celah yang dicari pelanggan | A | client-master/promotions, client-master/discounts | KS-05
+T: Tahu saat harga beli naik | margin menyusut tanpa terasa | A | reports/purchase-price-history, reports/gross-margin | -
+T: Perubahan harga disetujui dan terjadwal | harga berubah tengah hari membingungkan | S | client-master/price-lists | AM-09
+R: Memberi diskon pribadi lewat pelanggan khusus.
+L: Tiap harga di struk bisa ditelusuri ke satu aturan.
+== perancang-resep-bom | Perancang resep atau struktur produk | Seperti penulis resep: satu angka salah, semua masakan salah.
+D: Menentukan bahan dan langkah membuat produk.
+N: Produksi, dapur, akuntan biaya.
+M: Menerima spesifikasi; menyerahkan resep ke produksi dan dapur.
+I: Saat produk baru atau bahan berubah.
+T: Bahan dan takaran benar | menentukan stok dan biaya | A | manufacturing/boms, client-master/product-recipes | PR-01 RS-02
+T: Perubahan resep berversi dan disetujui | produksi lama harus bisa dijelaskan | A | manufacturing/bom-changes | -
+T: Biaya per produk sebelum diproduksi | dasar harga | A | manufacturing/boms/report | PR-01
+T: Bahan pengganti | pasokan tidak selalu ada | A | manufacturing/boms | PR-02
+T: Gambar dan dokumen produk tersimpan berversi | operator harus melihat versi terbaru | B | - | -
+R: Menyetel takaran supaya selisih dapur tidak terlihat.
+L: Biaya hitung tangan sama dengan laporan.

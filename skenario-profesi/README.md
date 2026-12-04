@@ -6,6 +6,7 @@ Kamu menguji dengan **menjadi orangnya**: punya target kerja, tahu kenapa tiap l
 
 | Mau apa | Buka |
 | --- | --- |
+| Menjadi salah satu peran di perusahaan (target, kenapa, yang belum didukung) | [Semua peran](peran/README.md) |
 | Menguji mendalam dengan data dan angka | [Indeks kasus uji](kasus-uji/README.md) |
 | Tahu kekurangan ERP kita | [Analisis kekurangan](analisis-kekurangan/00-ringkasan.id.md) |
 | Ingat patokan ERP ideal | [Prinsip ERP ideal](../PRINSIP-ERP-IDEAL.id.md) |

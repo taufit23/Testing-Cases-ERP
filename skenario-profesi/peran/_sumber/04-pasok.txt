@@ -1,0 +1,83 @@
+# 04-pengadaan-gudang | Pengadaan, gudang, dan kirim | Mulut, lambung, dan kaki: memasukkan, menyimpan, mengantar
+== manajer-pengadaan | Manajer pengadaan | Seperti kepala belanja katering: murah itu bagus, tapi bahan telat lebih mahal.
+D: Menetapkan aturan beli, memilih pemasok, menyetujui.
+N: Operasional dan keuangan.
+M: Menerima kebutuhan; menyerahkan kontrak dan pesanan.
+I: Harian: persetujuan. Triwulan: evaluasi pemasok.
+T: Pemasok dinilai dari kenyataan | yang termurah sering paling telat | A | reports/supplier-performance | -
+T: Harga kontrak dipakai | kontrak yang diabaikan sia-sia | A | purchasing/blanket-agreements | BL-08
+T: Persetujuan sesuai nilai | kontrol pengeluaran | A | client-master/approval-amount-thresholds | BL-01
+T: Izin pemasok tidak kedaluwarsa | risiko hukum | A | client-master/supplier-compliance | BL-10
+T: Mendeteksi pembelian dipecah | cara lolos persetujuan | B | - | AM-08
+R: Berpihak pada pemasok yang memberi imbalan.
+L: Pilihan pemasok bisa dibela dengan data.
+== staf-pembelian | Staf pembelian | Seperti orang disuruh ke pasar: bawa daftar, tawar, pulang bawa struk.
+D: Mengubah permintaan menjadi pesanan dan mengejarnya.
+N: Pemohon dan gudang.
+M: Menerima permintaan; menyerahkan pesanan ke pemasok dan jadwal ke gudang.
+I: Harian: pesanan terlambat.
+T: Semua permintaan tertangani | permintaan hilang berarti stok kosong | A | purchasing/purchase-requests, reports/procurement-tracker | BL-01
+T: Membandingkan harga | menghemat langsung | A | purchasing/rfq-batches, purchasing/purchase-quotations | BL-02
+T: Mengejar yang belum datang | janji pemasok perlu ditagih | A | reports/open-purchase-orders | -
+T: Perubahan pesanan tercatat | sengketa lahir dari versi berbeda | S | purchasing/purchase-orders | BL-11
+T: Uang muka ke pemasok | banyak pemasok memintanya | B | - | -
+R: Memesan tanpa permintaan.
+L: Tiap pesanan punya asal dan status terkini.
+== penerima-barang | Petugas penerimaan | Seperti penjaga pintu: apa pun yang lewat dianggap sah.
+D: Menghitung dan memeriksa barang datang.
+N: Gudang dan keuangan.
+M: Menerima kiriman; menyerahkan bukti terima.
+I: Harian.
+T: Menerima hanya yang dipesan | barang tak dipesan jadi tagihan | A | purchasing/purchase-receipts | BL-03
+T: Mencatat rusak dan kurang saat itu juga | klaim terlambat ditolak | A | purchasing/purchase-receipts, purchasing/purchase-returns | BL-03 BL-06
+T: Menahan sampai lolos periksa | barang cacat tidak boleh terjual | A | inventory/quality-inspections | PR-03
+T: Mencatat lot dan kedaluwarsa | penarikan butuh jejak | A | inventory/stock-lots, inventory/stock-serials | SK-07 SK-08
+R: Menandatangani tanpa menghitung.
+L: Bukti terima sama dengan isi rak.
+== kepala-gudang | Kepala gudang | Seperti pengurus lemari milik orang banyak: semua boleh minta, tidak semua boleh ambil.
+D: Menjaga barang, orang, dan alur gudang.
+N: Penjualan, produksi, keuangan.
+M: Menerima dari pembelian; menyerahkan ke penjualan dan produksi.
+I: Harian: masuk keluar. Bulanan: opname.
+T: Stok sistem sama dengan fisik | semua rencana bersandar padanya | A | inventory/stock-takes, reports/stock-take-variance | SK-05
+T: Barang keluar selalu berdokumen | tanpa dokumen berarti hilang | A | reports/stock-card, inventory/stock-history | SK-03
+T: Selisih disetujui orang lain | penyesuaian bisa menutupi pencurian | A | inventory/stock-adjustments | SK-06
+T: Barang punya alamat rak | mencari memakan waktu | B | - | -
+T: Barang terjanji tidak diambil pesanan lain | janji ke pelanggan | B | - | SK-11
+R: Membuat penyesuaian untuk menutup selisih sendiri.
+L: Opname acak sepuluh barang cocok semua.
+== picker-packer | Pengambil dan pengepak | Seperti pembungkus pesanan: salah isi baru ketahuan di rumah pelanggan.
+D: Mengambil barang sesuai pesanan dan mengemas.
+N: Pelanggan dan kepala gudang.
+M: Menerima pesanan; menyerahkan paket ke pengirim.
+I: Harian.
+T: Daftar ambil yang urut | menghemat langkah | B | - | -
+T: Memeriksa dengan pindai saat ambil | mencegah salah kirim | B | - | -
+T: Daftar kemas per paket | bukti isi saat sengketa | B | - | -
+T: Label barang bisa dicetak | dasar pemindaian | A | client-master/products/print-labels | -
+T: Ambil yang lebih dulu kedaluwarsa | mengurangi buangan | S | reports/expiring-stock | SK-07
+R: Menandai lengkap padahal kurang.
+L: Isi paket sama dengan dokumen kirim.
+== pengirim | Petugas kirim dan pengemudi | Seperti kurir: belum selesai sebelum ada tanda terima.
+D: Mengantar dan membawa bukti serah.
+N: Pelanggan.
+M: Menerima paket; menyerahkan barang dan bukti.
+I: Harian.
+T: Urutan antar tersusun | menghemat biaya | B | - | -
+T: Bukti terima dengan foto atau tanda tangan | menutup sengketa | S | sales/sales-deliveries | -
+T: Gagal kirim atau ditolak tercatat | barang harus kembali ke stok | S | sales/sales-returns | JL-06
+T: Biaya ekspedisi tercatat | memengaruhi margin | A | purchasing/purchase-charge-invoices, reports/logistics-payables | BL-07
+R: Menyerahkan sebagian dan mencatat penuh.
+L: Tiap kiriman berstatus akhir jelas.
+== kontrol-stok | Staf kontrol stok | Seperti detektif kecil: mencari ke mana perginya yang tidak ada.
+D: Menganalisis selisih, titik pesan, barang lambat.
+N: Kepala gudang dan keuangan.
+M: Menerima data gerak; menyerahkan usulan.
+I: Harian: anomali. Mingguan: hitung sebagian.
+T: Stok tidak pernah minus | tanda pencatatan rusak | A | reports/stock-integrity | SK-03
+T: Titik pesan masuk akal | habis atau menumpuk | A | purchasing/reorder-rules, inventory/buffer-stock | BL-09
+T: Nilai persediaan sama dengan buku | dua kebenaran tidak boleh ada | A | reports/inventory-reconciliation | AK-10
+T: Hitung bergilir terjadwal | opname penuh menghentikan usaha | B | - | -
+T: Barang titipan terpisah | bukan aset sendiri | A | inventory/consignment-settlements, reports/consignment-status | SK-09
+R: Menyesuaikan supaya laporan bersih tanpa mencari sebab.
+L: Tiap selisih punya sebab, bukan sekadar koreksi.

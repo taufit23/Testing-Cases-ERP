@@ -1,0 +1,66 @@
+# 05-produksi-mutu | Produksi, mutu, dan pemeliharaan | Otot: mengubah bahan menjadi tenaga, dan harus dirawat
+== ppic | Perencana produksi (PPIC) | Seperti penyusun jadwal dapur hajatan: matang tepat saat tamu datang.
+D: Menentukan apa dibuat, kapan, dengan bahan apa.
+N: Penjualan dan produksi.
+M: Menerima pesanan; menyerahkan perintah produksi dan kebutuhan beli.
+I: Harian: jadwal. Mingguan: kebutuhan bahan.
+T: Perintah produksi dibuat sesuai kebutuhan | membuat yang diperlukan saja | A | manufacturing/production-orders, manufacturing/kit-orders | PR-01
+T: Tahu bahan kurang sebelum mulai | produksi berhenti di tengah | S | manufacturing/production-orders | PR-02
+T: Hitung kebutuhan dari semua pesanan (MRP) | menghindari lupa beli | B | - | PR-02
+T: Kapasitas mesin dan orang | jadwal mustahil pasti gagal | S | manufacturing/work-centers, reports/work-center-utilization | -
+R: Memproduksi berlebih supaya terlihat sibuk.
+L: Tidak ada perintah berhenti karena bahan yang tidak diketahui.
+== supervisor-produksi | Supervisor produksi | Seperti mandor: hasil, mutu, dan keselamatan sekaligus.
+D: Menjalankan perintah di lantai.
+N: PPIC dan mutu.
+M: Menerima perintah; menyerahkan barang jadi dan laporan.
+I: Per giliran.
+T: Hasil dan rusak tercatat | dasar biaya | A | manufacturing/production-orders, reports/scrap-and-yield | PR-01
+T: Waktu kerja per operasi | tahu sumbatan | A | manufacturing/job-cards, reports/job-card-productivity | PR-04
+T: Bahan terpakai sesuai resep | pemborosan dan pencurian | A | reports/production-variance | PR-01
+T: Serah terima antar giliran | informasi hilang saat pergantian | B | - | -
+R: Mencatat rusak sebagai terpakai.
+L: Selisih bahan tiap giliran bisa dijelaskan.
+== operator | Operator produksi | Seperti juru masak satu pos: satu bagian, dikerjakan benar.
+D: Menjalankan mesin atau tahap kerja.
+N: Supervisor.
+M: Menerima kartu kerja; menyerahkan hasil.
+I: Per tugas.
+T: Mulai dan selesai dengan sedikit sentuhan | tangan sedang bekerja | A | manufacturing/job-cards/operator | PR-04 PN-03
+T: Melihat urutan dan instruksi kerja | mengurangi salah | S | manufacturing/routings | -
+T: Melapor mesin rusak dari tempat kerja | berhenti diam-diam merugikan | B | - | -
+R: Lupa menghentikan kartu sehingga waktu membengkak.
+L: Jam di sistem sama dengan jam nyata.
+== pemeriksa-mutu | Pemeriksa mutu | Seperti pencicip yang berhak bilang "jangan disajikan".
+D: Memeriksa bahan masuk, proses, hasil.
+N: Pelanggan lewat keluhan.
+M: Menerima barang karantina; menyerahkan keputusan.
+I: Per kedatangan dan per hasil.
+T: Parameter jelas | lulus bukan soal perasaan | A | inventory/quality-templates | PR-03
+T: Barang belum lulus tidak bisa keluar | inti pengendalian | A | inventory/quality-inspections, inventory/quality-configs | PR-03
+T: Memeriksa sebelum dikirim ke pelanggan | pagar terakhir | B | - | PR-03
+T: Tren cacat per pemasok | tahu sumber masalah | A | reports/quality-defects, reports/quality-pass-rate | -
+R: Meluluskan karena ditekan target kirim.
+L: Barang tolak ada di gudang tolak, bukan di rak jual.
+== manajer-mutu | Manajer mutu | Seperti dokter keluarga: mengobati dan mencegah kambuh.
+D: Mengelola ketidaksesuaian dan perbaikannya.
+N: Direksi, pelanggan, auditor.
+M: Menerima temuan; menyerahkan tindakan.
+I: Mingguan: laporan terbuka.
+T: Ketidaksesuaian dikejar sampai tuntas | masalah berulang bila hanya dicatat | A | inventory/non-conformance-reports | -
+T: Menelusuri lot untuk penarikan | keselamatan | S | reports/lot-trace | SK-07
+T: Keluhan pelanggan tersambung ke lot | menemukan akar | B | - | -
+T: Dokumen prosedur berversi | syarat sertifikasi | B | - | -
+R: Menutup laporan tanpa bukti perbaikan.
+L: Tidak ada ketidaksesuaian lewat tenggat tanpa penanggung jawab.
+== teknisi-pemeliharaan | Teknisi pemeliharaan | Seperti bengkel langganan: ganti oli terjadwal lebih murah daripada turun mesin.
+D: Merawat mesin, kendaraan, fasilitas.
+N: Produksi dan urusan umum.
+M: Menerima laporan rusak; menyerahkan unit siap pakai dan biaya.
+I: Harian: perbaikan. Bulanan: jadwal.
+T: Jadwal perawatan berkala | mencegah mati mendadak | S | ga/maintenance-plans, mining/work-orders | GA-02
+T: Perintah kerja dengan suku cadang dan biaya | tahu unit boros | S | mining/work-orders, mining/material-issues | -
+T: Jam henti dan sebabnya | dasar ganti atau perbaiki | S | mining/equipment-logs, reports/mining-equipment-utilization | -
+T: Perawatan mesin pabrik tersambung jadwal produksi | mesin mati jangan dijadwalkan | B | - | -
+R: Mencatat suku cadang yang tidak dipasang.
+L: Riwayat satu mesin terbaca dari awal.

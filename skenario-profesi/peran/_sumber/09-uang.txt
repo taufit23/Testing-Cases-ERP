@@ -1,0 +1,93 @@
+# 09-keuangan-akuntansi | Keuangan dan akuntansi | Darah dan ingatan: uang mengalir, dan setiap aliran diingat
+== manajer-keuangan | Manajer keuangan | Seperti pengatur air desa: jangan kering, jangan meluap.
+D: Mengatur kas, utang, piutang, keputusan dana.
+N: Direksi, bank, pemasok.
+M: Menerima semua tagihan; menyerahkan jadwal bayar dan laporan.
+I: Harian: posisi kas. Bulanan: tutup.
+T: Posisi dan proyeksi kas | menghindari gagal bayar | A | reports/cash-forecast, finance/bank-accounts | -
+T: Utang dibayar tepat, tidak dobel | reputasi dan uang | A | reports/ap-aging, reports/duplicate-invoices | BL-05
+T: Pelepasan uang oleh orang kedua | pagar penipuan | A | purchasing/purchase-payment-bills | BL-05
+T: Kurs asing terkendali | rugi tak terasa | A | reports/foreign-currency-position, accounting/currency-revaluations | JL-11
+T: Fasilitas pinjaman dan bunga | kewajiban besar | B | - | -
+R: Menunda mencatat utang agar kas terlihat sehat.
+L: Tidak ada pembayaran mengejutkan.
+== staf-kas-bank | Staf kas dan bank | Seperti bendahara arisan: tiap lembar punya tujuan.
+D: Mencatat terima, keluar, rekonsiliasi.
+N: Manajer keuangan.
+M: Menerima perintah bayar; menyerahkan bukti.
+I: Harian: mutasi.
+T: Semua mutasi punya pasangan | uang tak dikenal | A | finance/bank-reconciliations, finance/bank-statement-imports, finance/bank-rules | AK-05
+T: Pengeluaran operasional tercatat | uang keluar kecil rawan | A | expense/expenses | -
+T: Pembayaran online dicairkan benar | potongan penyedia | A | finance/payment-settlements, reports/gateway-reconciliation | KS-04
+T: Dana kas kecil dengan batas dan isi ulang | praktik umum | B | - | -
+R: Memakai kas dulu, ganti belakangan.
+L: Saldo buku sama dengan bank setelah pos terbuka.
+== staf-utang | Staf utang | Seperti pengurus tagihan rumah: bayar yang benar, sekali saja.
+D: Mencatat faktur pemasok dan menjadwalkan.
+N: Pemasok dan keuangan.
+M: Menerima faktur; menyerahkan jadwal bayar.
+I: Harian. Bulanan: yang belum ditagih.
+T: Faktur cocok dengan pesanan dan terima | tidak bayar yang tak diterima | A | purchasing/purchase-invoices | BL-04
+T: Tidak dobel | uang hilang | A | reports/duplicate-invoices | BL-04
+T: Diterima belum ditagih terpantau | utang tersembunyi | A | reports/received-not-invoiced | AK-03
+T: Koreksi harga pemasok (nota debit atau kredit) | selisih harga | S | purchasing/purchase-returns | BL-06
+R: Memasukkan faktur tanpa bukti terima.
+L: Kartu utang sama dengan tagihan pemasok.
+== staf-piutang | Staf piutang dan penagih | Seperti penagih iuran: sopan, tapi ingat.
+D: Memastikan faktur dibayar.
+N: Pelanggan dan keuangan.
+M: Menerima faktur; menyerahkan uang masuk.
+I: Harian: jatuh tempo.
+T: Tahu siapa menunggak | prioritas | A | reports/ar-aging, reports/customer-ledger | JL-10
+T: Pembayaran dicocokkan tepat | salah alokasi memicu sengketa | A | sales/sales-payment-bills | JL-04
+T: Pengingat otomatis | hemat tenaga | B | - | JL-10
+T: Uang muka dan lebih bayar | praktik harian | B | - | JL-04
+T: Hapus piutang macet | laporan jujur | B | - | JL-10
+R: Menahan setoran dan menutupinya dengan pembayaran pelanggan lain.
+L: Pelanggan setuju dengan saldo yang lu tunjukkan.
+== akuntan | Staf akuntansi buku besar | Seperti penulis buku harian yang tidak boleh merobek halaman.
+D: Menjaga jurnal dan menutup periode.
+N: Manajer, auditor.
+M: Menerima dokumen semua bagian; menyerahkan laporan.
+I: Harian: jurnal tertahan. Bulanan: tutup.
+T: Semua transaksi berjurnal | laporan utuh | A | accounting/journals, accounting/general-ledger | AK-02
+T: Jurnal berulang | konsisten | A | accounting/recurring-journals | AK-08
+T: Tutup dan kunci periode | angka tetap | A | client-master/accounting-period | AK-03
+T: Rincian sama dengan buku besar | kepercayaan | A | reports/trial-balance | AK-10
+T: Daftar tugas tutup bulan di aplikasi | tidak ada langkah terlupa | B | - | AK-03
+R: Jurnal penyeimbang tanpa penjelasan.
+L: Tidak ada selisih tanpa nama.
+== akuntan-biaya | Akuntan biaya | Seperti ahli gizi: tahu isi sebenarnya tiap porsi.
+D: Menghitung harga pokok dan selisih.
+N: Produksi dan direksi.
+M: Menerima pemakaian; menyerahkan biaya dan margin.
+I: Bulanan.
+T: Metode harga pokok konsisten | laba benar | A | inventory/config, reports/stock-valuation | SK-02
+T: Biaya angkut masuk harga barang | margin jujur | A | reports/landed-cost | BL-07
+T: Selisih produksi | pemborosan | A | reports/production-variance | PR-01
+T: Biaya per pusat biaya | tanggung jawab | A | reports/income-by-cost-center | -
+T: Alokasi biaya tidak langsung ke produk | biaya produk lengkap | S | mining/costing-runs | -
+R: Mengubah biaya standar supaya selisih hilang.
+L: Margin satu produk bisa diurai.
+== staf-pajak | Staf pajak | Seperti pengisi lapor pajak keluarga, tapi tiap bulan.
+D: Menghitung dan melaporkan pajak.
+N: Kantor pajak.
+M: Menerima faktur; menyerahkan laporan dan setoran.
+I: Bulanan dan tahunan.
+T: PPN masukan dan keluaran | kewajiban | A | reports/vat-detail, reports/tax-summary, client-master/taxes | AK-07
+T: Pemotongan | kewajiban | A | reports/withholding-register | AK-07
+T: Berkas sesuai format pelaporan resmi | menghindari ketik ulang | S | reports/tax-summary | -
+T: Pengingat tenggat | denda | S | dashboard/tax | -
+R: Menggeser tanggal faktur antar masa.
+L: Angka lapor sama dengan buku.
+== akuntan-aset | Akuntan aset tetap | Seperti pencatat harta rumah yang nilainya menyusut.
+D: Mencatat perolehan, penyusutan, pelepasan.
+N: Auditor.
+M: Menerima pembelian; menyerahkan jurnal.
+I: Bulanan.
+T: Daftar aset cocok dengan buku | aset hantu | A | fixed-assets/assets, reports/fixed-asset-register | AK-06
+T: Penyusutan tidak dobel | beban benar | A | fixed-assets/depreciation-runs, reports/depreciation-schedule | AK-06
+T: Pembelian aset otomatis terdaftar | cegah catat dobel | B | - | AK-06
+T: Unit berlabel bisa dicek fisik | memastikan masih ada | S | ga/units | GA-01
+R: Tetap menyusutkan aset yang sudah hilang.
+L: Tiap aset di daftar bisa ditunjuk fisiknya.

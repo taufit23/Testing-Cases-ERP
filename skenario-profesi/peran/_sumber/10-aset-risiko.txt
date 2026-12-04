@@ -1,0 +1,69 @@
+# 10-aset-risiko-hukum | Aset, risiko, dan hukum | Rangka dan sistem imun: menopang tubuh dan melawan penyakit
+== urusan-umum | Staf urusan umum (GA) | Seperti pengurus rumah tangga kantor: dari lampu mati sampai STNK habis.
+D: Mengurus barang, ATK, kendaraan, fasilitas.
+N: Semua karyawan.
+M: Menerima permintaan; menyerahkan barang dan layanan.
+I: Harian: permintaan. Bulanan: kedaluwarsa.
+T: Permintaan terlacak | tidak lewat pesan pribadi | A | ga/requests, ga/my-requests | GA-02
+T: Tahu barang dipegang siapa | kehilangan | A | ga/units, ga/issues, ga/returns | GA-01
+T: Izin dan pajak kendaraan | denda | A | ga/expiry | GA-02
+T: Pemesanan ruang dan kendaraan | bentrok | A | ga/bookings | GA-02
+T: Kontrak vendor jasa (kebersihan, keamanan, internet) | perpanjangan dan tagihan | B | - | -
+R: Membeli untuk kantor, membawa pulang.
+L: Tiap barang punya pemegang atau lokasi.
+== pengelola-aset | Pengelola aset dan fasilitas | Seperti pengurus gedung: nilai terjaga kalau diurus.
+D: Merencanakan beli, rawat, ganti aset.
+N: Direksi dan pemakai.
+M: Menerima kebutuhan; menyerahkan rencana.
+I: Bulanan dan tahunan.
+T: Riwayat satu aset lengkap | putuskan ganti atau rawat | S | fixed-assets/assets, ga/maintenance-plans | AK-06
+T: Pindah lokasi aset tetap tercatat | aset tidak hilang | B | - | AK-06
+T: Asuransi dan klaim | kerugian besar | B | - | -
+T: Rencana pembelian aset | anggaran | S | accounting/budgets | -
+R: Melepas aset murah ke kenalan.
+L: Tiap pelepasan punya dasar nilai dan penyetuju.
+== auditor-internal | Auditor internal | Seperti sel darah putih: mencari yang tidak beres sebelum jadi penyakit.
+D: Menguji apakah aturan dijalankan.
+N: Komisaris dan direksi.
+M: Menerima data dan jejak; menyerahkan temuan.
+I: Sesuai rencana audit.
+T: Jejak siapa mengubah apa | dasar temuan | A | client-master/branch-logs, reports/journal-audit | AM-09
+T: Menemukan pola janggal | kecurangan berulang | S | reports/expense-exceptions, reports/pos-void-review | AM-08
+T: Memeriksa pemisahan tugas otomatis | satu orang tidak boleh memegang rantai | B | client-master/roles | BL-10
+T: Temuan internal dilacak sampai tuntas | tanpa tindak lanjut sia-sia | S | accounting/accountant-findings | -
+T: Akses baca tanpa mengubah | independensi | S | client-master/roles | AM-03
+R: Diberi akses tulis lalu "memperbaiki" sendiri.
+L: Tiap temuan bisa direproduksi dari data.
+== auditor-eksternal | Akuntan atau auditor luar | Seperti dokter pemeriksa dari rumah sakit lain.
+D: Memeriksa laporan atas undangan.
+N: Pemilik, bank, regulator.
+M: Menerima akses terbatas; menyerahkan pendapat dan temuan.
+I: Tahunan atau bulanan.
+T: Akses terbatas waktu dan cabang | tidak boleh permanen | A | accounting/external-accountants | AM-02
+T: Menelusuri angka laporan ke dokumen | pembuktian | A | accounting/general-ledger, reports/statement-notes | LP-01
+T: Menulis temuan di aplikasi | jejak | A | accounting/accountant-findings | -
+T: Ekspor untuk kertas kerja | bekerja di alatnya | S | reports/trial-balance | AM-07
+R: Akses tidak dicabut setelah selesai.
+L: Akses mati saat tugas berakhir.
+== kepatuhan-privasi | Petugas kepatuhan dan pelindung data | Seperti penjaga rahasia pasien.
+D: Memastikan data pribadi dan izin dipatuhi.
+N: Regulator dan pemilik data.
+M: Menerima permintaan subjek data; menyerahkan jawaban.
+I: Per permintaan; triwulan tinjau akses.
+T: Permintaan akses atau hapus data pribadi | hak orang | A | client-master/data-subject-requests | AM-10
+T: Dokumen wajib usaha | izin usaha | S | client-master/legal-document-types | -
+T: Tinjauan akses berkala terpandu | akses menumpuk | B | client-master/users, client-master/roles | HR-07
+T: Daftar risiko perusahaan | prioritas pencegahan | B | - | -
+R: Menyalin data ke berkas pribadi.
+L: Lu bisa menyebut siapa saja yang melihat data gaji.
+== legal | Staf hukum dan kontrak | Seperti penjaga janji tertulis.
+D: Mengurus kontrak, izin, sengketa.
+N: Direksi.
+M: Menerima kesepakatan; menyerahkan kontrak dan pengingat.
+I: Per kontrak.
+T: Daftar semua kontrak dan tanggal berakhir | perpanjangan otomatis merugikan | B | - | -
+T: Perjanjian mitra | baru ada untuk kerjasama | S | partnerships/agreements | KL-03
+T: Tanda tangan elektronik | kecepatan | B | - | -
+T: Dokumen berversi dengan akses terbatas | rahasia | B | - | -
+R: Versi di laptop berbeda dengan yang ditandatangani.
+L: Tidak ada kontrak habis tanpa diketahui.

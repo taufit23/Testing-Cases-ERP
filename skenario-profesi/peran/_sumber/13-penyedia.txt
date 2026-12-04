@@ -1,0 +1,56 @@
+# 13-penyedia-aplikasi | Penyedia aplikasi (kita) | Pengelola gedung apartemen: banyak penghuni, satu gedung, dinding tidak boleh bocor
+== pemilik-saas | Pemilik aplikasi | Seperti pemilik apartemen: unit terisi, iuran masuk, pintu terpisah.
+D: Menjual dan mengelola aplikasi.
+N: Klien dan diri sendiri.
+M: Menerima pendaftaran; menyerahkan layanan.
+I: Harian: galat. Bulanan: pendapatan dan yang berhenti.
+T: Klien terpisah total | satu kebocoran mengakhiri usaha | S | core/providers | AM-01
+T: Pendapatan langganan dan tunggakan | hidup usaha | A | core/subscriptions, dashboard/subscriptions | SA-03
+T: Klien yang akan pergi terdeteksi | cegah berhenti | S | core/activation-insights, core/trial-monitor | SA-01
+T: Pembukuan pendapatan langganan otomatis | pembukuan sendiri | B | - | SA-03
+R: Membuka data klien tanpa izin.
+L: Tiap pagi lu tahu klien mana bermasalah.
+== sales-saas | Penjual aplikasi | Seperti agen properti yang harus jujur soal atap bocor.
+D: Mencari dan meyakinkan calon klien.
+N: Pemilik dan calon klien.
+M: Menerima calon; menyerahkan ke pemasangan.
+I: Harian.
+T: Calon dari situs tercatat | peluang | A | core/landing-leads | SA-01
+T: Paket dan harga jelas | tidak menjanjikan yang tidak ada | A | core/subscription-plans, core/billing-prices | SA-02
+T: Program ajak teman | tumbuh murah | A | core/referral-programs | -
+T: Demo tanpa data klien lain | kepercayaan | S | core/providers/onboard-client | SA-01
+R: Menjanjikan fitur yang belum ada.
+L: Janji sesuai daftar fitur nyata.
+== implementator | Petugas pemasangan klien | Seperti pemandu pindah rumah.
+D: Menyiapkan klien baru sampai transaksi pertama.
+N: Klien.
+M: Menerima kontrak; menyerahkan sistem siap.
+I: Per klien.
+T: Pengaturan awal lengkap | salah di awal terbawa terus | A | core/providers/activation, core/subscriptions/onboarding | SA-01
+T: Impor data lama | pindah tanpa ketik ulang | S | client-master/products/import | AK-01 AM-07
+T: Saldo awal | buku benar sejak hari pertama | A | client-master/chart-of-accounts-balances | AK-01
+T: Templat per jenis usaha | cepat | A | core/chart-of-account-templates, core/branch-menu-templates | -
+R: Meninggalkan data uji di akun klien.
+L: Klien bertransaksi sendiri pada hari kedua.
+== dukungan-klien | Petugas dukungan klien | Seperti petugas layanan gedung.
+D: Menjawab keluhan klien.
+N: Klien.
+M: Menerima pesan; menyerahkan jawaban atau laporan cacat.
+I: Harian.
+T: Keluhan masuk satu tempat | tidak tercecer | A | chat/support-inbox | KL-01
+T: Melihat galat klien | menjawab dengan fakta | A | core/fail-logs | PN-02
+T: Nomor tiket dan tenggat jawab | janji layanan | B | - | -
+T: Bantuan di halaman mutakhir | mengurangi pertanyaan | A | core/page-educations, core/changelogs | PN-01
+R: Meminta sandi klien.
+L: Tiap keluhan punya akhir.
+== pengembang-operasi | Pengembang dan operasi server | Seperti teknisi gedung yang bekerja saat penghuni tidur.
+D: Merilis, memantau, mencadangkan.
+N: Pemilik dan klien.
+M: Menerima cacat; menyerahkan rilis.
+I: Harian: log. Bulanan: uji pulih.
+T: Rilis tanpa merusak | kepercayaan | S | core/changelogs | KT-05
+T: Cadangan bisa dipulihkan | bencana | S | - | KT-07
+T: Tahu galat sebelum klien melapor | reputasi | S | core/fail-logs, core/login-logs | AM-04
+T: Pekerjaan terjadwal terpantau | gagal diam-diam | S | - | KT-05
+R: Mengubah data produksi langsung tanpa catatan.
+L: Pemulihan pernah dilatih dengan waktu tercatat.

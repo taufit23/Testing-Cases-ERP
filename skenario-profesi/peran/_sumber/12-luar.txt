@@ -1,0 +1,44 @@
+# 12-pihak-luar | Pihak luar | Dunia di luar tubuh: disentuh, tidak bisa diperintah
+== pelanggan | Pelanggan | Seperti tamu: tidak peduli modul apa, peduli dilayani.
+D: Membeli, membayar, mengeluh.
+N: Dirinya.
+M: Menerima tawaran dan tagihan; menyerahkan uang.
+I: Sewaktu-waktu.
+T: Bayar mudah | uang cepat masuk | A | finance/online-payments | KS-04
+T: Lihat tagihan dan status sendiri | tidak perlu menelepon | S | portal/login, client-master/portal-settings | AM-11
+T: Menerima penawaran, memesan ulang, dan mengajukan retur lewat portal | mandiri | A | portal/login | -
+T: Pesan dari meja | restoran | A | restaurant/tables/print-qr | RS-03
+T: Keluhan tersalur | kepercayaan | S | pos/receipt-feedback | -
+R: Menebak tautan milik orang lain.
+L: Hanya melihat miliknya.
+== pemasok | Pemasok | Seperti tetangga pemasok sayur: ingin dibayar tepat waktu.
+D: Menerima pesanan, mengirim, menagih.
+N: Dirinya.
+M: Menerima pesanan; menyerahkan barang dan faktur.
+I: Per pesanan.
+T: Menanggapi pesanan lewat portal (terima atau minta ubah tanggal) | mengurangi telepon | A | portal/login, client-master/portal-requests | -
+T: Mengisi harga penawaran sendiri lewat portal | penawaran cepat | A | portal/login, client-master/portal-settings | BL-02
+T: Mengirim faktur lewat portal | tidak hilang di jalan | A | portal/login, client-master/portal-requests | BL-04
+T: Tahu status pembayaran | hubungan baik | S | client-master/portal-accounts | -
+R: Mengirim faktur ganda.
+L: Tidak perlu menanyakan yang bisa dilihat sendiri.
+== pelamar | Pelamar kerja | Seperti orang mengetuk pintu.
+D: Melamar.
+N: Dirinya.
+M: Menyerahkan data; menunggu kabar.
+I: Sekali.
+T: Melamar dari ponsel | kebanyakan lewat ponsel | A | hrm/career-pages | HR-01
+T: Data aman | privasi | S | client-master/data-subject-requests | AM-10
+T: Mendapat kabar | dihargai | S | hrm/applications | -
+R: Mengunggah berkas berbahaya.
+L: Lamaran terkirim sekali dengan tanda terima.
+== mitra | Mitra bagi hasil | Seperti rekan patungan: ingin hitungan terbuka.
+D: Berbagi modal atau kerja.
+N: Dirinya.
+M: Menyerahkan kontribusi; menerima bagian.
+I: Per periode.
+T: Perjanjian jelas | dasar hitung | A | partnerships/agreements, partnerships/types | KL-03
+T: Hitungan bagian terbuka | percaya | A | partnerships/settlements | KL-03
+T: Hanya melihat miliknya | rahasia mitra lain | S | partnerships/dashboard | AM-01
+R: Meminta hitung ulang dengan data mundur.
+L: Mitra bisa menghitung ulang sendiri.

@@ -1,0 +1,45 @@
+# 11-sistem-informasi | Sistem dan informasi | Saraf: kalau putus, organ sehat pun tidak bergerak
+== admin-sistem | Admin sistem klien | Seperti pemegang kunci gedung: memberi kunci, dan wajib menariknya.
+D: Mengatur pengguna, peran, konfigurasi.
+N: Semua pengguna.
+M: Menerima permintaan akses; menyerahkan akun.
+I: Harian: akses. Bulanan: tinjau.
+T: Akses sesuai pekerjaan | terlalu luas berbahaya, terlalu sempit macet | A | client-master/users, client-master/roles | AM-03
+T: Akses dicabut tuntas saat keluar | lubang utama | S | client-master/users | HR-07 AM-05
+T: Konfigurasi cabang benar | menentukan perilaku aplikasi | A | client-master/business-features, client-master/inventory | KF-01
+T: Menu sesuai peran | tidak membingungkan | A | client-master/branch-menu, client-master/menu-layout | PN-01
+R: Memakai akun orang lain untuk "membantu".
+L: Tiap pengguna aktif punya alasan.
+== dukungan-it | Dukungan TI internal | Seperti tukang listrik kantor.
+D: Perangkat, printer, mesin absen, jaringan.
+N: Pengguna.
+M: Menerima keluhan; menyerahkan perangkat berfungsi.
+I: Harian.
+T: Perangkat kasir terdaftar | mencegah perangkat liar | A | pos/pos-devices | AM-03
+T: Mesin absensi tersambung | data hadir | A | hrm/attendance-devices, hrm/attendance-device-logs | HR-02
+T: Menelusuri kejadian saat ada masalah | cepat pulih | S | client-master/branch-logs | PN-02
+T: Cetak struk dan label | operasional | A | client-master/products/print-labels, client-master/pdf-layout-settings | -
+R: Meminta sandi pengguna.
+L: Tiap gangguan punya catatan sebab.
+== analis-data | Analis data dan laporan | Seperti penerjemah angka menjadi cerita.
+D: Menyusun laporan untuk keputusan.
+N: Manajer.
+M: Menerima pertanyaan; menyerahkan jawaban.
+I: Mingguan.
+T: Laporan buatan sendiri | pertanyaan baru tiap minggu | A | reports/custom, reports/custom/builder | LP-02
+T: Angka konsisten antar layar | satu kebenaran | A | reports/sales-analysis, dashboard/sales | LP-01
+T: Laporan terkirim terjadwal | tidak diminta ulang | S | reports/custom | KT-05
+T: Ekspor aman | data keluar | A | reports/custom | AM-07
+R: Menyebar ekspor berisi data pribadi.
+L: Dua orang menanyakan hal sama mendapat angka sama.
+== integrator | Petugas integrasi | Seperti penyambung pipa antar rumah.
+D: Menghubungkan penyedia pembayaran, pesan antar, bank.
+N: Keuangan dan operasional.
+M: Menerima kunci penyedia; menyerahkan sambungan hidup.
+I: Saat pasang dan saat gagal.
+T: Sambungan pembayaran | uang otomatis | A | client-master/integrations, client-master/payment-routes | KT-06
+T: Tahu pemakaian dan kegagalan | gagal diam-diam | A | client-master/integration-usage | KT-06
+T: Sambungan toko daring dan lokapasar | stok dan pesanan satu | B | - | -
+T: Sambungan keluar untuk sistem lain | ekosistem | S | projects/webhooks | -
+R: Menyimpan kunci di tempat terbuka.
+L: Satu kegagalan terlihat di hari yang sama.

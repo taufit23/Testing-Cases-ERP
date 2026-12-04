@@ -1,0 +1,103 @@
+# 08-orang | Orang | Sel tubuh: tanpa dirawat, organ lain berhenti
+== manajer-hr | Manajer HR | Seperti kepala sekolah: aturan, keadilan, dan suasana.
+D: Menetapkan kebijakan orang.
+N: Direksi dan karyawan.
+M: Menerima rencana usaha; menyerahkan rencana orang.
+I: Bulanan: komposisi. Tahunan: kenaikan.
+T: Struktur dan jumlah orang jelas | dasar anggaran | A | hrm/organization-structure, reports/employee-tenure | -
+T: Promosi dan mutasi tercatat | sejarah karier | A | hrm/employee-status-changes, hrm/employee-transfers, hrm/promotion-recommendations | HR-08
+T: Jalur karier dan kompetensi | menahan orang bagus | A | hrm/career-paths, hrm/competencies | -
+T: Suara karyawan | masalah terbaca sebelum resign | A | hrm/surveys | -
+T: Rencana kebutuhan orang | merekrut sebelum kosong | B | - | -
+R: Membuat pengecualian untuk orang dekat.
+L: Keputusan serupa menghasilkan hasil serupa.
+== rekruter | Rekruter | Seperti mak comblang kerja.
+D: Mengisi posisi kosong.
+N: Atasan peminta dan pelamar.
+M: Menerima kebutuhan; menyerahkan orang diterima ke admin HR.
+I: Harian: lamaran.
+T: Lowongan tayang | tanpa tayang tidak ada pelamar | A | hrm/job-vacancies, hrm/career-pages | HR-01
+T: Tahap pelamar terlacak | pelamar baik jangan menggantung | A | hrm/applications, hrm/job-interviews | HR-01
+T: Penawaran tertulis | janji lisan memicu sengketa | A | hrm/job-offers | HR-01
+T: Tahu sumber pelamar terbaik | hemat biaya | S | reports/recruitment-funnel | -
+R: Menyimpan data pelamar tanpa batas.
+L: Tiap pelamar mendapat kabar akhir.
+== admin-hr | Admin HR | Seperti petugas catatan sipil: masuk, pindah, keluar.
+D: Mengurus berkas, absensi, cuti, surat.
+N: Karyawan dan penggajian.
+M: Menerima orang baru; menyerahkan data bersih ke penggajian.
+I: Harian: koreksi. Bulanan: rekap.
+T: Karyawan baru siap di hari pertama | tanpa data ia tidak bisa absen atau digaji | A | hrm/employees, hrm/employee-lifecycles | HR-01 HR-07
+T: Rekap absensi bersih sebelum gaji | gaji salah | A | hrm/attendance-recaps | HR-02
+T: Saldo cuti benar | hak karyawan | A | hrm/leave-balances | HR-03
+T: Surat resmi bernomor | bukti | A | hrm/hr-letters | -
+T: Pengingat kontrak habis | kontrak lewat jadi masalah hukum | S | hrm/employment-types, reports/license-expiry | -
+R: Mengubah jam absen tanpa bukti.
+L: Tidak ada koreksi tanpa alasan.
+== penggajian | Staf penggajian | Seperti peracik obat: satu salah hitung, satu orang sakit hati.
+D: Menghitung dan membayar gaji.
+N: Karyawan, pajak, keuangan.
+M: Menerima rekap, klaim, komisi, pinjaman; menyerahkan slip dan jurnal.
+I: Bulanan. Tahunan: THR dan 1721-A1.
+T: Gaji tepat | kepercayaan | A | hrm/payroll-periods, hrm/salary-components | HR-04
+T: Pajak dan BPJS | kewajiban | A | hrm/payroll-tax-reference, reports/pph21-recap, reports/bpjs-contributions | HR-04
+T: THR proporsional | kewajiban | A | hrm/thr-periods | HR-05
+T: Lembur disetujui sebelum dikerjakan | biaya terkendali | B | reports/overtime-and-lateness | -
+T: Berkas pelaporan ke instansi | bagian pekerjaan nyata | S | reports/pph21-annual | -
+R: Menambah komponen ke gaji sendiri.
+L: Total slip sama dengan jurnal dan transfer.
+== pelatihan | Petugas pelatihan | Seperti pelatih kebugaran: yang diukur perubahan, bukan kehadiran.
+D: Merencanakan dan mencatat pelatihan.
+N: Atasan dan peserta.
+M: Menerima kebutuhan; menyerahkan catatan dan sertifikat.
+I: Triwulan.
+T: Kursus dan sesi terjadwal | teratur | A | hrm/courses, hrm/course-sessions, hrm/course-assignments | -
+T: Anggaran pelatihan | biaya | A | hrm/training-budgets | -
+T: Sertifikat wajib tidak kedaluwarsa | tidak boleh bekerja tanpa izin | A | reports/license-expiry | GA-02
+T: Pelatihan tersambung kompetensi | membuktikan manfaat | S | hrm/competency-assessments | -
+R: Mencatat hadir untuk yang absen.
+L: Pekerjaan wajib sertifikat hanya dikerjakan yang bersertifikat.
+== hubungan-industrial | Petugas hubungan industrial | Seperti penengah keluarga: adil, tercatat, tidak terburu.
+D: Mengurus pelanggaran, banding, sanksi.
+N: Karyawan, manajemen, mediator.
+M: Menerima laporan; menyerahkan keputusan.
+I: Per kasus.
+T: Proses berurutan dan berbukti | sanksi tanpa proses digugat | A | hrm/employee-violations, hrm/violation-hearings, hrm/employee-sanctions | HR-09
+T: Kasus rahasia | nama baik | A | hrm/violation-reporting-scopes | HR-09
+T: Pengaduan tanpa nama | karyawan takut melapor | B | - | -
+T: Peraturan perusahaan terbaca semua | tidak bisa menghukum aturan yang tak diketahui | S | hrm/announcements | -
+R: Membocorkan identitas pelapor.
+L: Tiap sanksi bisa dibela dari catatannya.
+== k3 | Petugas keselamatan kerja (K3) | Seperti alarm kebakaran: diam saat aman, wajib berbunyi saat bahaya.
+D: Mencegah dan menyelidiki kecelakaan.
+N: Karyawan dan pengawas negara.
+M: Menerima laporan bahaya; menyerahkan tindakan.
+I: Harian: inspeksi. Bulanan: laporan.
+T: Catat insiden dan nyaris celaka | mencegah yang lebih parah | B | - | -
+T: Inspeksi berkala tempat kerja | bahaya ditemukan lebih dulu | S | canvassing/vehicle-inspections | -
+T: Alat pelindung dibagikan dan tercatat | kewajiban | S | ga/issues, ga/quotas | GA-02
+T: Izin dan pelatihan wajib | syarat kerja | S | reports/license-expiry | -
+R: Tidak mencatat kecelakaan ringan demi angka nihil.
+L: Ada catatan insiden; saat ini harus di luar aplikasi.
+== atasan | Atasan langsung | Seperti kapten regu: paling tahu siapa kerja keras.
+D: Menyetujui pengajuan dan menilai tim.
+N: Tim dan atasannya.
+M: Menerima pengajuan; menyerahkan keputusan.
+I: Harian: persetujuan.
+T: Satu tempat untuk yang menunggu | tidak terlewat | A | approvals/approval-requests, today | KL-02
+T: Tahu siapa cuti sebelum menyetujui | tim tidak boleh kosong | S | hrm/leave-requests | HR-03
+T: Menilai dengan bukti | adil | A | hrm/kpi-assignments, hrm/kpi-feedback | HR-08
+T: Hanya melihat timnya | privasi | S | hrm/employees | AM-03
+R: Menyetujui klaim teman tanpa baca.
+L: Tidak ada pengajuan tim menggantung.
+== karyawan | Karyawan | Seperti penumpang yang ingin tahu sendiri posisi busnya.
+D: Mengurus kepentingan sendiri.
+N: Diri sendiri.
+M: Menerima pengumuman; menyerahkan pengajuan.
+I: Harian: absen. Bulanan: slip.
+T: Absen, cuti, klaim, pinjaman sendiri | tanpa bertanya HR | A | hrm/my-attendances, hrm/my-leave-requests, hrm/my-expense-claims, hrm/my-loans | PN-03
+T: Slip dan surat sendiri | hak | A | hrm/my-payslips, hrm/my-letters | AM-10
+T: Mengubah data pribadi lewat persetujuan | alamat dan rekening berubah | S | hrm/employees | -
+T: Mengobrol di dalam aplikasi | tidak pindah ke ponsel pribadi | A | chat/access-rules | KL-01
+R: Absen titip.
+L: Tidak ada data orang lain terlihat.
