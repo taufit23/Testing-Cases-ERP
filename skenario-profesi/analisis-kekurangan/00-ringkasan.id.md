@@ -1,5 +1,7 @@
 # Kekurangan ERP kita dibanding referensi
 
+> **Sudah dijadikan rencana:** temuan di folder ini dipindahkan ke `erpApiServices/docs/plan/celah-kompetitor/37-kontrol-inti-dan-ketahanan-dari-analisis-uji.id.md` (2026-12-06), digabung dengan rencana celah kompetitor. Perkembangan dicatat di sana. Catatan: pemeriksaan mutu sudah ada (rencana 30), jadi baris itu di bidang 2 usang.
+
 ## Cara membaca
 
 - **Sumber pembanding:** Dynamics 365, ERPNext, silabus ISTQB, panduan OWASP. Rincian di [catatan riset](99-catatan-riset.id.md).
