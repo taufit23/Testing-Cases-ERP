@@ -1,4 +1,4 @@
-# Bab 6. Bimo menjaga gudang
+# Bab 6. Bayu menjaga gudang
 
 ## Cerita
 Barang sudah masuk. Sekarang ia berpindah, rusak, hilang, dititipkan, dan harus tetap terhitung.

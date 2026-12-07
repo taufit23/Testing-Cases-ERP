@@ -1,7 +1,7 @@
-# Grup Cahaya Nusantara: satu cerita untuk menguji seluruh ERP
+# Grup Bintang Khatulistiwa: satu cerita untuk menguji seluruh ERP
 
 ## Ceritanya
-Pak Arif punya usaha yang tumbuh ke mana-mana. Berawal dari toko, lalu punya dapur, pabrik keripik, tim sales keliling, penyewaan alat, jasa proyek, dan konsesi tambang kecil. Selama ini semuanya dicatat di buku dan lembar kerja. Mulai bulan ini semuanya pindah ke satu aplikasi.
+Pak Hendra punya usaha yang tumbuh ke mana-mana. Berawal dari toko, lalu punya dapur, pabrik keripik, tim sales keliling, penyewaan alat, jasa proyek, dan konsesi tambang kecil. Selama ini semuanya dicatat di buku dan lembar kerja. Mulai bulan ini semuanya pindah ke satu aplikasi.
 
 Kamu yang mengujinya, dengan **menjadi orang-orang di dalam cerita itu**.
 
@@ -13,29 +13,29 @@ Kamu yang mengujinya, dengan **menjadi orang-orang di dalam cerita itu**.
 | Toko dan Dapur | toko ritel, restoran, kasir | TKO |
 | Lapangan | sales keliling, sewa alat, proyek, tambang | LPG |
 
-Klien kedua untuk uji kebocoran: **Warung Bu Tini** (satu cabang, paket paling kecil).
+Klien kedua untuk uji kebocoran: **Warung Bu Sri** (satu cabang, paket paling kecil).
 
 ## Pemainnya
 
 | Nama | Jabatan | Muncul di bab |
 | --- | --- | --- |
 | Kamu sebagai penyedia | pemilik aplikasi | 01, 22 |
-| Pak Arif | pemilik usaha | 02, 20 |
-| Dewi | admin sistem | 02, 04 |
-| Bimo | pengelola data dan gudang | 03, 06 |
-| Citra | pembelian | 05 |
-| Eko | produksi dan mutu | 07 |
-| Fajar | penjualan | 08 |
-| Gita | sales lapangan; Hadi supervisornya | 09 |
-| Indah | kasir; Joko kepala toko | 10 |
-| Kiki | pelayan; Lala koki | 11 |
-| Mira | HR; Nanda penggajian; Oka karyawan | 12, 13 |
-| Putra | urusan umum | 14 |
-| Qori | manajer proyek | 15 |
-| Rudi | admin sewa | 16 |
-| Sari | pengawas tambang | 17 |
-| Tono | pengelola kerjasama | 18 |
-| Uli | keuangan dan akuntansi; Vino akuntan luar | 19 |
+| Pak Hendra | pemilik usaha | 02, 20 |
+| Dian | admin sistem | 02, 04 |
+| Bayu | pengelola data dan gudang | 03, 06 |
+| Clara | pembelian | 05 |
+| Edo | produksi dan mutu | 07 |
+| Farhan | penjualan | 08 |
+| Galuh | sales lapangan; Heri supervisornya | 09 |
+| Intan | kasir; Jaka kepala toko | 10 |
+| Kania | pelayan; Laras koki | 11 |
+| Maya | HR; Nadia penggajian; Okta karyawan | 12, 13 |
+| Panji | urusan umum | 14 |
+| Qonita | manajer proyek | 15 |
+| Rama | admin sewa | 16 |
+| Sinta | pengawas tambang | 17 |
+| Teguh | pengelola kerjasama | 18 |
+| Umar | keuangan dan akuntansi; Vikri akuntan luar | 19 |
 
 Buat **satu akun per orang** dengan perannya sendiri. Menguji semuanya dengan akun pemilik tidak membuktikan apa-apa.
 

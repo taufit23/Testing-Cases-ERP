@@ -1,7 +1,7 @@
-# Bab 1. Pak Arif menemukan aplikasi kita
+# Bab 1. Pak Hendra menemukan aplikasi kita
 
 ## Cerita
-Pak Arif membaca halaman depan, mencoba gratis, lalu berlangganan. Di sisi lain, kamu sebagai penyedia menyiapkan semuanya.
+Pak Hendra membaca halaman depan, mencoba gratis, lalu berlangganan. Di sisi lain, kamu sebagai penyedia menyiapkan semuanya.
 
 ## Target
 - [ ] Orang asing bisa mendaftar sampai punya akun tanpa dibantu.
@@ -25,7 +25,7 @@ Pak Arif membaca halaman depan, mencoba gratis, lalu berlangganan. Di sisi lain,
 - **Kerjakan:** `core/modules`, `core/module-packages`, `core/subscription-plans`, `core/billing-prices`. Buat paket "Lengkap" (semua modul) dan "Mini". Coba harga berdasarkan jumlah karyawan (**BARU**), lalu lihat `core/provider-headcount`.
 - **Harus:** modul di luar paket tidak muncul di klien. Chat dan asisten AI hanya untuk paket yang menyebutnya.
 
-### 4. Pak Arif mendaftar
+### 4. Pak Hendra mendaftar
 - **Kerjakan:** dari halaman depan, `subscribe`, lalu pantau di `subscribe/status`. Pakai email milikmu dan kode ajakan (**BARU**, `referral`).
 - **Harus:** pendaftaran masuk `core/subscriptions/onboarding`; persetujuannya diproses di antrean (**BARU**) dengan status yang terlihat.
 
@@ -34,7 +34,7 @@ Pak Arif membaca halaman depan, mencoba gratis, lalu berlangganan. Di sisi lain,
 - **Harus:** klien baru langsung punya data awal sesuai paketnya (**BARU**), termasuk data SDM dan katalog pelanggaran; nama dan logo benar.
 
 ### 6. Klien melihat langganannya (**BARU**)
-- **Kerjakan:** sebagai Pak Arif: `subscription`, `settings/subscription`. Tambah satu tagihan, bayar lewat mode uji.
+- **Kerjakan:** sebagai Pak Hendra: `subscription`, `settings/subscription`. Tambah satu tagihan, bayar lewat mode uji.
 - **Harus:** sisa hari percobaan tampil; tagihan, status, dan potongan ajakan benar.
 
 ### 7. Pantau klien baru (**BARU**)
@@ -42,7 +42,7 @@ Pak Arif membaca halaman depan, mencoba gratis, lalu berlangganan. Di sisi lain,
 - **Harus:** terlihat langkah mana klien berhenti, tanpa menampilkan identitas orang.
 
 ### 8. Program ajak klien (**BARU**)
-- **Kerjakan:** `core/referral-programs`; pakai kode Pak Arif untuk mendaftarkan Warung Bu Tini.
+- **Kerjakan:** `core/referral-programs`; pakai kode Pak Hendra untuk mendaftarkan Warung Bu Sri.
 - **Harus:** potongan tampil di tagihan; program yang sudah dipakai tidak bisa dihapus.
 
 ## Coba salah
@@ -70,7 +70,7 @@ Pak Arif membaca halaman depan, mencoba gratis, lalu berlangganan. Di sisi lain,
 | `getting-started`, `help`, `auth/login`, `public` | bisa dibuka sesuai haknya |
 
 ## Bukti selesai
-1. Klien Grup Cahaya Nusantara dan Warung Bu Tini aktif.
+1. Klien Grup Bintang Khatulistiwa dan Warung Bu Sri aktif.
 2. Tagihan, potongan ajakan, dan masa percobaan terlihat dari dua sisi.
 3. Daftar menu klien tidak memuat satu pun menu penyedia.
 

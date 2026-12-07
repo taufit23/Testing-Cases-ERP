@@ -1,7 +1,7 @@
 # Bab 21. Cara orang berbicara dan dibantu
 
 ## Cerita
-Joko bertanya ke Citra soal satu pesanan lewat aplikasi. Mira bertanya ke asisten. Dewi butuh bantuan penyedia.
+Jaka bertanya ke Clara soal satu pesanan lewat aplikasi. Maya bertanya ke asisten. Dian butuh bantuan penyedia.
 
 ## Target
 - [ ] Chat tidak membocorkan dokumen.
@@ -52,10 +52,10 @@ Prasyarat: paket klien punya fitur `live_chat`, modul chat aktif, dan `chat/conf
 
 | Langkah | Isian | Hasil yang harus terlihat |
 | --- | --- | --- |
-| 1 Chat | Joko membuka percakapan ke Citra; kirim kartu pesanan penjualan (nomor SO bab 8). Citra tidak punya izin penjualan | Citra hanya melihat nomor dan judul, isi kartu terkunci; Joko "hapus pesan": hilang hanya di tampilannya, Citra tetap melihat |
+| 1 Chat | Jaka membuka percakapan ke Clara; kirim kartu pesanan penjualan (nomor SO bab 8). Clara tidak punya izin penjualan | Clara hanya melihat nomor dan judul, isi kartu terkunci; Jaka "hapus pesan": hilang hanya di tampilannya, Clara tetap melihat |
 | 2 Darurat | `chat/audit` | Mati bawaan; saat dinyalakan butuh dua orang berbeda dan tercatat di log |
-| 3 Dukungan | Dewi kirim pesan ke pemilik aplikasi | Muncul di `chat/support-inbox` penyedia; klien membuka alamat itu: ditolak |
-| 4 Asisten | Mira tanya "berapa karyawan aktif" (jawab = jumlah karyawan bab 13); minta "buat tugas"; Mira tanya "gaji Nanda" | Angka sama dengan layar; pembuatan butuh konfirmasi; gaji ditolak tanpa izin |
+| 3 Dukungan | Dian kirim pesan ke pemilik aplikasi | Muncul di `chat/support-inbox` penyedia; klien membuka alamat itu: ditolak |
+| 4 Asisten | Maya tanya "berapa karyawan aktif" (jawab = jumlah karyawan bab 13); minta "buat tugas"; Maya tanya "gaji Nadia" | Angka sama dengan layar; pembuatan butuh konfirmasi; gaji ditolak tanpa izin |
 | 5 Bantuan | Cari "saldo awal" di `help` | Muncul bab Pemandu Persiapan saldo awal; tur `getting-started/opening-setup` berjalan dan sesuai layar |
 | 6 Ponsel | Pasang sebagai aplikasi (PWA); absen foto bercap lokasi | Foto dan lokasi tersimpan; unggah di atas batas ditolak |
 | 7 Galat | 20 penolakan (lihat bab 22) | Tiap pesan: sebab + langkah; tidak ada jejak teknis |

@@ -1,7 +1,7 @@
-# Bab 5. Citra belanja
+# Bab 5. Clara belanja
 
 ## Cerita
-Air mineral menipis, singkong dan minyak dibutuhkan pabrik. Citra harus membeli dengan harga wajar dan membayar hanya yang benar-benar diterima.
+Air mineral menipis, singkong dan minyak dibutuhkan pabrik. Clara harus membeli dengan harga wajar dan membayar hanya yang benar-benar diterima.
 
 ## Target
 - [ ] Satu rantai penuh: permintaan sampai lunas.
@@ -64,7 +64,7 @@ Air mineral menipis, singkong dan minyak dibutuhkan pabrik. Citra harus membeli 
 `dashboard/purchasing`, `reports/open-purchase-orders`, `reports/purchase-analysis`, `reports/purchase-price-history`, `reports/purchase-return-analysis`, `reports/received-not-invoiced`, `reports/procurement-lead-time`, `reports/procurement-tracker`, `reports/supplier-performance`, `reports/supplier-ledger`, `reports/ap-aging`, `reports/logistics-payables`: tiap angka harus bisa ditelusuri ke dokumen di atas.
 
 ## Bukti selesai
-`reports/supplier-ledger` CV Sumber Air = faktur - bayar - retur, dan sama dengan akun utang.
+`reports/supplier-ledger` CV Mata Air = faktur - bayar - retur, dan sama dengan akun utang.
 
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
 Angka cerita (bukan angka di berkas kasus uji `skenario-profesi`, yang memakai contoh sendiri). PPN 11%. Akun diambil dari pemetaan jurnal bawaan (`purchasing/purchase-configs` dan `purchasing/purchase-config-journals`); **periksa pemetaan klien Anda dulu** dan catat bila berbeda.
@@ -83,7 +83,7 @@ Angka cerita (bukan angka di berkas kasus uji `skenario-profesi`, yang memakai c
 | Langkah | Isi | Hitungan |
 | --- | --- | --- |
 | 3 Permintaan | Air mineral 20 dus (= 480 botol), Singkong 100 kg, Minyak goreng 40 liter | |
-| 4 RFQ | Kirim ke CV Sumber Air dan dua pemasok lain; harga pemenang air 2.000 per botol, singkong 5.000 per kg, minyak 18.000 per liter | |
+| 4 RFQ | Kirim ke CV Mata Air dan dua pemasok lain; harga pemenang air 2.000 per botol, singkong 5.000 per kg, minyak 18.000 per liter | |
 | 5 Pesanan | PO-1 air 480 botol x 2.000; PO-2 singkong 100 kg x 5.000 dan minyak 40 liter x 18.000; PPN 11% | PO-1 960.000 + 105.600 = 1.065.600; PO-2 1.220.000 + 134.200 = 1.354.200 |
 | 6 Penerimaan | Air 480 diterima penuh; singkong datang 90 (5 ditolak rusak); minyak 40 | Nilai masuk air 960.000; singkong+minyak 90 x 5.000 + 40 x 18.000 = 1.170.000 |
 | 7 Faktur | Faktur air 1.065.600; faktur singkong+minyak atas yang diterima | 1.170.000 + PPN 128.700 = 1.298.700 |
@@ -105,6 +105,6 @@ Angka cerita (bukan angka di berkas kasus uji `skenario-profesi`, yang memakai c
 Setelah retur, utang faktur singkong+minyak = 1.298.700 - 16.650 = **1.282.050** (sama dengan bab 24). Nilai persediaan 1410 dari bab ini: 960.000 + 1.170.000 + 300.000 - 15.000 = **2.415.000** (di luar saldo awal bab 3).
 
 ### Cek silang
-- `reports/ap-aging` CV Sumber Air dan pemasok singkong = saldo akun 2102 setelah dikurangi saldo awal pemasok (bab 3).
+- `reports/ap-aging` CV Mata Air dan pemasok singkong = saldo akun 2102 setelah dikurangi saldo awal pemasok (bab 3).
 - `reports/received-not-invoiced` kosong setelah semua faktur masuk; akun 2105 bersaldo 0.
 - `reports/landed-cost`: harga pokok singkong per kg = 5.000 + 115.385/90 = 6.282 (dibulatkan); catat selisih pembulatan.

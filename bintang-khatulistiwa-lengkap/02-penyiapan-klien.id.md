@@ -1,7 +1,7 @@
-# Bab 2. Dewi menyiapkan rumah
+# Bab 2. Dian menyiapkan rumah
 
 ## Cerita
-Akun sudah ada, isinya masih kosong. Dewi diberi waktu satu hari supaya besok semua orang bisa bekerja.
+Akun sudah ada, isinya masih kosong. Dian diberi waktu satu hari supaya besok semua orang bisa bekerja.
 
 ## Target
 - [ ] Tiga cabang siap dengan aturannya masing-masing.

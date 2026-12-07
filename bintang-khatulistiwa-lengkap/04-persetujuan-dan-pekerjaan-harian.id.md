@@ -1,7 +1,7 @@
 # Bab 4. Siapa boleh memutuskan apa
 
 ## Cerita
-Pak Arif berkata: "Belanja di atas sepuluh juta harus lewat gue." Dewi harus menerjemahkan kalimat itu ke aplikasi.
+Pak Hendra berkata: "Belanja di atas sepuluh juta harus lewat gue." Dian harus menerjemahkan kalimat itu ke aplikasi.
 
 ## Target
 - [ ] Aturan persetujuan sesuai nilai.

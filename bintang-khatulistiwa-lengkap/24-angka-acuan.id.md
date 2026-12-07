@@ -15,7 +15,7 @@ Inilah kunci jawaban. Isi kolom "Di aplikasi" setelah tiap bab. PPN 11%.
 | 07 | Bahan 100 bungkus | 100.000 + 72.000 + 20.000 | 192.000 | |
 | 07 | Barang jadi bila 5 bungkus rusak dibukukan rugi | 95 x 1.920 | 182.400 | |
 | 07 | Kerugian | 5 x 1.920 | 9.600 | |
-| 08 | Penawaran Toko Berkah | 2.750.000 + 302.500 | 3.052.500 | |
+| 08 | Penawaran Toko Makmur | 2.750.000 + 302.500 | 3.052.500 | |
 | 08 | Retur 5 bungkus | 40.000 + 4.400 | 44.400 | |
 | 08 | Tagihan bersih | 3.052.500 - 44.400 | 3.008.100 | |
 | 10 | Uang laci seharusnya | 200.000 + 350.000 - 20.000 - 300.000 | 230.000 | |

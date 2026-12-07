@@ -1,7 +1,7 @@
-# Bab 19. Uli menutup bulan
+# Bab 19. Umar menutup bulan
 
 ## Cerita
-Semua kejadian di bab sebelumnya bermuara di buku Uli. Ia harus membuktikan angkanya, lalu menguncinya.
+Semua kejadian di bab sebelumnya bermuara di buku Umar. Ia harus membuktikan angkanya, lalu menguncinya.
 
 ## Target
 - [ ] Semua transaksi berjurnal.
@@ -45,8 +45,8 @@ Semua kejadian di bab sebelumnya bermuara di buku Uli. Ia harus membuktikan angk
 - **Kerjakan:** `accounting/consolidation-groups`, `accounting/consolidation-runs`. [AK-09](../skenario-profesi/kasus-uji/akuntansi/AK-09-konsolidasi.id.md)
 
 ### 12. Akuntan luar (**BARU**)
-- **Kerjakan:** `accounting/external-accountants` undang Vino; Vino membaca, mencatat temuan di `accounting/accountant-findings`, mengunduh paket akhir tahun; cabut aksesnya.
-- **Harus:** Vino tidak bisa mengubah apa pun; aksesnya tercatat; setelah dicabut langsung tertutup.
+- **Kerjakan:** `accounting/external-accountants` undang Vikri; Vikri membaca, mencatat temuan di `accounting/accountant-findings`, mengunduh paket akhir tahun; cabut aksesnya.
+- **Harus:** Vikri tidak bisa mengubah apa pun; aksesnya tercatat; setelah dicabut langsung tertutup.
 
 ### 13. Tutup tahun
 - **Kerjakan:** `client-master/fiscal-year` (paling akhir, di data uji). [AK-04](../skenario-profesi/kasus-uji/akuntansi/AK-04-tutup-tahun.id.md)
@@ -73,14 +73,14 @@ Akun yang dipakai (kode dari buku akun klien; periksa ada): 1102 Kas Kecil, 1103
 | 1 Jurnal manual | Beban listrik yang belum ditagih 750.000 | Dr 5322: 750.000 / Cr 2195 Beban yang Masih Harus Dibayar: 750.000; balik di bulan depan; coba jurnal tidak seimbang (ditolak) |
 | 2 Berulang | Sewa dibayar di muka 12.000.000 (Dr 1421 / Cr 1103) lalu jurnal berulang bulanan | Tiap bulan Dr 5315 Beban Sewa 1.000.000 / Cr 1421 1.000.000; dijalankan dua kali bulan yang sama tidak menggandakan |
 | 3 Biaya | `expense/expenses` pulsa kantor 200.000 tunai | Dr 5322: 200.000 / Cr 1102: 200.000 |
-| 4 Bank | Impor koran: -649.350 (bayar termin pemasok, bab 5), +1.526.250 (Toko Berkah, bab 8), -15.000 (biaya admin), +5.000 (bunga). Aturan bank: "biaya admin" otomatis ke 5322, "bunga" ke 4511 | Saldo koran = 20.000.000 - 649.350 + 1.526.250 - 15.000 + 5.000 = **20.866.900**; setelah rekonsiliasi selisih 0 (sesuaikan bila pembayaran bab 5 dan 8 Anda tidak lewat bank) |
+| 4 Bank | Impor koran: -649.350 (bayar termin pemasok, bab 5), +1.526.250 (Toko Makmur, bab 8), -15.000 (biaya admin), +5.000 (bunga). Aturan bank: "biaya admin" otomatis ke 5322, "bunga" ke 4511 | Saldo koran = 20.000.000 - 649.350 + 1.526.250 - 15.000 + 5.000 = **20.866.900**; setelah rekonsiliasi selisih 0 (sesuaikan bila pembayaran bab 5 dan 8 Anda tidak lewat bank) |
 | 5 Anggaran | Anggaran Beban Umum bulan ini 1.000.000 | Realisasi 5322 = 750.000 + 200.000 + 15.000 = 965.000 (96,5%) |
 | 6 Aset tetap | Laptop 9.000.000 (bab 14), 4 tahun garis lurus, residu 1.000.000: (9.000.000 - 1.000.000)/48 = **166.667** per bulan. Genset 12.000.000, 8 tahun, residu 0: 12.000.000/96 = **125.000** per bulan | Susut bulan ini 291.667: Dr 5314 / Cr 1530. Jalankan dua kali bulan sama: ditolak. Jual Laptop 6.000.000 sesudah 1 bulan: nilai buku 9.000.000 - 166.667 = 8.833.333; rugi 2.833.333 ke 5405 |
 | 7 Valas | Faktur kedua 50 USD kurs 16.000 (belum dibayar); revaluasi akhir bulan kurs 16.300 | Selisih belum terealisasi 50 x 300 = **15.000** (keuntungan); jurnal dibalik di awal bulan depan |
-| 8 Pajak | `reports/vat-detail`: keluaran = penjualan Toko Berkah 302.500 - retur 4.400 + kasir 49.550 + proyek 341.000 + sewa 385.000; masukan = 105.600 + 128.700 - 1.650 | Keluaran **1.073.650**; masukan **232.650**; kurang bayar **841.000** |
+| 8 Pajak | `reports/vat-detail`: keluaran = penjualan Toko Makmur 302.500 - retur 4.400 + kasir 49.550 + proyek 341.000 + sewa 385.000; masukan = 105.600 + 128.700 - 1.650 | Keluaran **1.073.650**; masukan **232.650**; kurang bayar **841.000** |
 | 10 Tutup | Tutup periode bulan ini lalu coba transaksi bertanggal bulan itu dari tiap modul | Semua ditolak; buka kembali butuh izin khusus dan alasan |
-| 11 Konsolidasi | Grup Cahaya Nusantara: Pusat, Toko, Pabrik. Penjualan antar cabang 1.000.000 (Pabrik ke Toko) | Dieliminasi: penjualan dan pembelian antar perusahaan 1.000.000 hilang dari laporan konsolidasi |
-| 12 Akuntan luar | Vino diundang, hanya baca | Semua tombol ubah mati; unduh paket akhir tahun sukses; setelah dicabut akses ditolak |
+| 11 Konsolidasi | Grup Bintang Khatulistiwa: Pusat, Toko, Pabrik. Penjualan antar cabang 1.000.000 (Pabrik ke Toko) | Dieliminasi: penjualan dan pembelian antar perusahaan 1.000.000 hilang dari laporan konsolidasi |
+| 12 Akuntan luar | Vikri diundang, hanya baca | Semua tombol ubah mati; unduh paket akhir tahun sukses; setelah dicabut akses ditolak |
 
 Angka PPN di atas mengasumsikan semua bab 5, 8, 10, 15, 16 dikerjakan persis; bila ada yang dilewati, hitung ulang dan catat. Pembulatan beda satu rupiah = temuan Ringan.
 

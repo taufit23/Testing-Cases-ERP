@@ -1,4 +1,4 @@
-# Bab 3. Bimo mengisi rak data
+# Bab 3. Bayu mengisi rak data
 
 ## Cerita
 Sebelum menjual satu botol pun, aplikasi harus tahu: akun mana, barang apa, satuan apa, harga berapa, siapa pelanggan dan pemasok. Bab ini dikerjakan **berurutan dari atas ke bawah**. Urutannya sengaja mengikuti ketergantungan data, jadi tidak ada halaman yang dikunjungi dua kali.
@@ -85,7 +85,7 @@ Daftar harga **Eceran**: Air mineral 2.500. Daftar harga **Grosir**: Air mineral
 - **Harus:** harga tidak tertukar antar daftar harga (perbaikan **BARU**).
 
 ### 8. Mitra dan rekening, `client-master/contacts`, lalu `client-master/contact-addresses`, `client-master/contact-bank-accounts`, lalu `finance/bank-accounts`
-Kontak: Toko Berkah (pelanggan, batas kredit 5.000.000, termin 30 hari), CV Sumber Air (pemasok **dan** pelanggan), tiga pelanggan lain, dua pemasok lain. Rekening Bank perusahaan: nama bank BCA, atas nama perusahaan, **akun 1103 Bank**, **saldo awal 20.000.000** tanggal hari pertama periode.
+Kontak: Toko Makmur (pelanggan, batas kredit 5.000.000, termin 30 hari), CV Mata Air (pemasok **dan** pelanggan), tiga pelanggan lain, dua pemasok lain. Rekening Bank perusahaan: nama bank BCA, atas nama perusahaan, **akun 1103 Bank**, **saldo awal 20.000.000** tanggal hari pertama periode.
 - **Harus:** satu kontak bisa pelanggan sekaligus pemasok; saldo awal bank memunculkan satu jurnal ke 1103 dengan lawan 3103.
 
 ### 9. Saldo awal akun, `client-master/chart-of-accounts-balances`
@@ -146,3 +146,6 @@ Satu unit usaha per lini (Toko, Produksi, Sewa, Jasa, Tambang) dan satu pusat bi
 - `reports/trial-balance` seimbang sebelum ada transaksi apa pun, dan `3103 Ekuitas Saldo Awal` bersaldo 0 (bila tidak 0, tulis selisih dan akunnya).
 - Tidak ada saldo di akun `5008` dan `5009`.
 - Pencarian "air" menemukan satu barang saja.
+
+## Catatan kode SKU
+Kode SKU unik di **seluruh sistem**, bukan per klien. Kode umum seperti `OBT-001` bisa sudah dipakai klien lain dan barisnya dilewati saat impor (pratinjau menyebut alasannya). Awali semua kode barang uji dengan `BK-` (contoh `BK-AIR-001`, `BK-OBT-001`, `BK-BU-002`), dan periksa pratinjau impor: jumlah baris valid harus 20.

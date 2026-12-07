@@ -1,4 +1,4 @@
-# Bab 18. Tono dan mitra bagi hasil
+# Bab 18. Teguh dan mitra bagi hasil
 
 ## Cerita
 Seorang rekan menanam modal untuk dapur kedua dan minta 30% laba.
@@ -38,7 +38,7 @@ Pemetaan jurnal kerjasama (`partnerships/config`) bawaan **kosong**; isi dulu at
 | Langkah | Isi | Hitungan |
 | --- | --- | --- |
 | 1 Jenis dan tarif | Jenis "Bagi hasil usaha"; tarif porsi mitra 30%; wajib penerimaan tertulis | |
-| 2 Usulan sampai perjanjian | Mitra "Ibu Rina" (kontak baru), modal 50.000.000 untuk Dapur 2; usulan disetujui; perjanjian aktif **hanya setelah** penerimaan tertulis diunggah | |
+| 2 Usulan sampai perjanjian | Mitra "Ibu Wati" (kontak baru), modal 50.000.000 untuk Dapur 2; usulan disetujui; perjanjian aktif **hanya setelah** penerimaan tertulis diunggah | |
 | 3 Penyelesaian | Periode bulan ini laba dapur 10.000.000 | Bagian mitra 30% x 10.000.000 = **3.000.000**; bagian kita 7.000.000 |
 | 4 Terlambat | Jatuh tempo bayar 14 hari, tenggang 3 hari; lewati 20 hari | Ditandai terlambat setelah hari ke-17; tenggang tercatat |
 

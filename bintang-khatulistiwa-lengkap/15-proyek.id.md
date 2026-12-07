@@ -1,4 +1,4 @@
-# Bab 15. Qori mengerjakan proyek pemasangan
+# Bab 15. Qonita mengerjakan proyek pemasangan
 
 ## Cerita
 Pelanggan memesan pemasangan instalasi: dua bulan, empat orang, ditagih per jam dan per biaya.
@@ -47,8 +47,8 @@ Akun bawaan (`projects/config` dan pemetaan jurnal): 1121 Piutang Usaha, pendapa
 | Langkah | Isi | Hitungan |
 | --- | --- | --- |
 | 1 Pengaturan | Peran: Teknisi, Penyelia. Rate card (tarif tagih) Teknisi **200.000 per jam**; tarif biaya internal Teknisi **100.000 per jam**; jam minimum per entri 0,5 jam; markup biaya 10% | |
-| 2 Rencana | Proyek "Pemasangan Instalasi Toko Berkah", klien Toko Berkah, 2 bulan, 4 anggota (Oka, Gita, dua staf), anggaran 60 jam, tugas A (4 jam) dan B (6 jam) dengan B bergantung pada A | |
-| 3 Waktu | Oka mencatat 4 jam di A dan 6 jam di B, diajukan lalu disetujui Penyelia | Total 10 jam |
+| 2 Rencana | Proyek "Pemasangan Instalasi Toko Makmur", klien Toko Makmur, 2 bulan, 4 anggota (Okta, Galuh, dua staf), anggaran 60 jam, tugas A (4 jam) dan B (6 jam) dengan B bergantung pada A | |
+| 3 Waktu | Okta mencatat 4 jam di A dan 6 jam di B, diajukan lalu disetujui Penyelia | Total 10 jam |
 | 4 Tagih | Jam: 10 x 200.000 = 2.000.000. Biaya material yang ditagih ulang 1.000.000 + markup 10% = 1.100.000 | Subtotal **3.100.000**; PPN 11% = 341.000; total **3.441.000** |
 | 5 Peringatan | Catat 52 jam lagi sehingga total 62 jam melewati anggaran 60 | Peringatan melewati anggaran jam muncul |
 

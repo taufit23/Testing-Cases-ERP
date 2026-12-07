@@ -1,4 +1,4 @@
-# Bab 7. Eko membuat keripik
+# Bab 7. Edo membuat keripik
 
 ## Cerita
 Pesanan keripik datang. Singkong harus berubah jadi bungkusan, dengan biaya yang diketahui.
@@ -63,7 +63,7 @@ Akun bawaan (`manufacturing/config`, pemetaan jurnal produksi): 1410 Persediaan 
 | 5 Hasil | 95 baik, 5 rusak, susut di atas toleransi dibukukan ke akun kerugian produksi | Barang jadi: Dr 1410: 95 x 1.920 = **182.400**; kerugian: Dr akun kerugian produksi **9.600**; Cr 1416: 192.000. Saldo 1416 kembali 0 |
 | 6 Hampers | Paket "Hampers" = 2 bungkus keripik + 1 dus air; rakit 2 paket lalu bongkar 1 | Stok komponen turun 4 bungkus + 2 dus saat rakit; bongkar 1 mengembalikan 2 bungkus + 1 dus dengan nilai harga pokok awal |
 
-**Catatan untuk bab 8:** penjualan ke Toko Berkah butuh 200 bungkus. Setelah langkah 5 stok baru 95. **Buat perintah produksi kedua 120 bungkus tanpa susut** (bahan: singkong 24 kg, minyak 4,8 liter, plastik 120) sehingga stok 215 dan harga pokok tetap 1.920 per bungkus. Pastikan stok singkong dan minyak cukup (beli lagi di bab 5 bila perlu).
+**Catatan untuk bab 8:** penjualan ke Toko Makmur butuh 200 bungkus. Setelah langkah 5 stok baru 95. **Buat perintah produksi kedua 120 bungkus tanpa susut** (bahan: singkong 24 kg, minyak 4,8 liter, plastik 120) sehingga stok 215 dan harga pokok tetap 1.920 per bungkus. Pastikan stok singkong dan minyak cukup (beli lagi di bab 5 bila perlu).
 
 ### Cek silang
 Nilai bahan keluar 192.000 = nilai barang jadi 182.400 + kerugian 9.600 (bab 24). `reports/work-in-progress` kosong; `reports/production-variance` memuat selisih biaya bila ada.

@@ -1,7 +1,7 @@
 # Bab 22. Hari terburuk
 
 ## Cerita
-Warung Bu Tini ternyata iseng, seorang karyawan keluar dengan marah, internet putus saat menyimpan, dan Grup Cahaya Nusantara telat membayar.
+Warung Bu Sri ternyata iseng, seorang karyawan keluar dengan marah, internet putus saat menyimpan, dan Grup Bintang Khatulistiwa telat membayar.
 
 ## Target
 - [ ] Tidak ada kebocoran antar klien.
@@ -9,7 +9,7 @@ Warung Bu Tini ternyata iseng, seorang karyawan keluar dengan marah, internet pu
 - [ ] Ada jalan kembali.
 
 ## Langkah
-### 1. Warung Bu Tini mengintip
+### 1. Warung Bu Sri mengintip
 [AM-01](../skenario-profesi/kasus-uji/keamanan/AM-01-isolasi-antar-klien.id.md) lengkap: alamat dokumen, id di permintaan, ekspor, pencarian, asisten. **Satu kebocoran = hentikan dan laporkan.**
 ### 2. Cabang mengintip cabang
 [AM-02](../skenario-profesi/kasus-uji/keamanan/AM-02-isolasi-antar-cabang.id.md) [AM-03](../skenario-profesi/kasus-uji/keamanan/AM-03-izin-tiap-peran.id.md)

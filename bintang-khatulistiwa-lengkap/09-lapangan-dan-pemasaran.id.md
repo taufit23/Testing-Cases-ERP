@@ -1,7 +1,7 @@
-# Bab 9. Gita di jalan, Hadi memantau
+# Bab 9. Galuh di jalan, Heri memantau
 
 ## Cerita
-Gita membawa mobil berisi barang, berkeliling, menjual, menagih. Sementara itu tim pemasaran mencari toko baru.
+Galuh membawa mobil berisi barang, berkeliling, menjual, menagih. Sementara itu tim pemasaran mencari toko baru.
 
 ## Target
 - [ ] Barang dibawa = terjual + kembali.
@@ -62,17 +62,17 @@ Gita membawa mobil berisi barang, berkeliling, menjual, menagih. Sementara itu t
 Penyelesaian harian tanpa selisih yang tidak bernama.
 
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Nilai uji untuk satu hari kerja Gita (Sales: akun lapangan dengan izin terbatas, bukan pemilik).
+Nilai uji untuk satu hari kerja Galuh (Sales: akun lapangan dengan izin terbatas, bukan pemilik).
 
 | Langkah | Isi | Hitungan dan jurnal |
 | --- | --- | --- |
-| 1 Wilayah | Wilayah "Kota Utara"; rute Senin berisi 4 toko (Toko Berkah dan tiga pelanggan lain dari bab 3) | Urutan hasil optimasi terlihat di peta |
-| 2 Muat | Titipan 5 dus Air mineral (120 botol) dari Gudang Pusat ke mobil Gita | 120 x 2.000 = 240.000 pindah dari 1410 ke persediaan titipan (akun sesuai pemetaan kanvas); `balance` 120 botol |
-| 3 Hari kerja | Check-in 4 toko; jual tunai 3 dus ke dua toko (72 botol x 2.500 = 180.000); tagih Toko Berkah 500.000 tunai; satu toko tutup; matikan internet saat toko ke-3 lalu nyalakan | Antrean offline terkirim satu kali; tidak ada dokumen ganda |
+| 1 Wilayah | Wilayah "Kota Utara"; rute Senin berisi 4 toko (Toko Makmur dan tiga pelanggan lain dari bab 3) | Urutan hasil optimasi terlihat di peta |
+| 2 Muat | Titipan 5 dus Air mineral (120 botol) dari Gudang Pusat ke mobil Galuh | 120 x 2.000 = 240.000 pindah dari 1410 ke persediaan titipan (akun sesuai pemetaan kanvas); `balance` 120 botol |
+| 3 Hari kerja | Check-in 4 toko; jual tunai 3 dus ke dua toko (72 botol x 2.500 = 180.000); tagih Toko Makmur 500.000 tunai; satu toko tutup; matikan internet saat toko ke-3 lalu nyalakan | Antrean offline terkirim satu kali; tidak ada dokumen ganda |
 | 5 Penyelesaian | Uang disetor 180.000 + 500.000 = **680.000**; barang kembali 2 dus (48 botol); terjual 72 | Harus: bawa 120 = terjual 72 + kembali 48; selisih uang 0 |
 | 7 Target | Target bulan ini 3.000.000 penjualan | Capaian 180.000 = 6% |
-| 9 Prospek | Prospek "Toko Mawar" diimpor, kampanye email berisi 1 penerima = email Anda sendiri | Kirim hanya ke emailmu; berhenti langganan menahan pengiriman berikutnya |
-| 10 Prospek jadi uang | Jadikan "Toko Mawar" pelanggan, jual 1 dus air | 1 x 60.000 (eceran 2.500 x 24); aplikasi belum menyebut omzet per kampanye (catat) |
+| 9 Prospek | Prospek "Toko Melati" diimpor, kampanye email berisi 1 penerima = email Anda sendiri | Kirim hanya ke emailmu; berhenti langganan menahan pengiriman berikutnya |
+| 10 Prospek jadi uang | Jadikan "Toko Melati" pelanggan, jual 1 dus air | 1 x 60.000 (eceran 2.500 x 24); aplikasi belum menyebut omzet per kampanye (catat) |
 
 ### Cek silang
 Persediaan titipan akhir = 0 setelah penyelesaian; stok Gudang Pusat turun 72 botol (yang terjual) dan 48 botol kembali. Uang setor 680.000 masuk kas/bank sesuai pemetaan; `reports/field-collections` memuat 500.000.

@@ -1,4 +1,4 @@
-# Bab 17. Sari di konsesi (**BARU**: rantai batubara)
+# Bab 17. Sinta di konsesi (**BARU**: rantai batubara)
 
 ## Cerita
 Batubara digali, diangkut ke pelabuhan, dicampur, dikapalkan, lalu ditagih sesuai hasil laboratorium.
@@ -56,7 +56,7 @@ Akun bawaan (`mining/config` pemetaan jurnal): 1410 Persediaan Barang Dagang (st
 | 2 Produksi | Log produksi P1 hari ini 1.000 ton, kalori 5.000 | Stok Pit-A 1.000 ton |
 | 3 Bahan bakar | Pengeluaran Solar 5.000 liter @12.000 untuk alat berat | 60.000.000; kuota 6.000 liter, pengeluaran kedua 2.000 liter diperingatkan atau diblokir |
 | 4 Angkut | Hauling 950 ton Pit-A ke Pelabuhan-1; campur dua tumpukan dalam satu perintah proses; survei menemukan 1.000 - 950 = 50 ton belum terkirim | Tonase pit 1.000 = pelabuhan 950 + sisa pit 50 (bila selisih survei, menjadi draf penyesuaian stok) |
-| 5 Kapal | Kontrak: pembeli PT Pembeli Energi, kalori 5.000, 800.000 per ton; kapal MV-01 memuat 900 ton | 900 x 800.000 = **720.000.000**; sisa di pelabuhan 950 - 900 = **50 ton** |
+| 5 Kapal | Kontrak: pembeli PT Pembeli Daya, kalori 5.000, 800.000 per ton; kapal MV-01 memuat 900 ton | 900 x 800.000 = **720.000.000**; sisa di pelabuhan 950 - 900 = **50 ton** |
 | 6 Mutu | Hasil lab 4.900 kalori. Aturan kontrak (nilai uji): setiap 100 kalori di bawah 5.000 harga turun 2% | Kredit mutu 2% x 720.000.000 = **14.400.000**; tagihan bersih 705.600.000 |
 | 7 Biaya dan royalti | Costing run: biaya solar 60.000.000 dialokasi ke 1.000 ton = 60.000 per ton; royalti hanya atas 900 ton yang dikapalkan | Royalti 3% x 720.000.000 = **21.600.000** |
 

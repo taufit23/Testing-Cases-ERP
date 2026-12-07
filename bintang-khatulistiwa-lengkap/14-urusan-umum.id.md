@@ -1,4 +1,4 @@
-# Bab 14. Putra mengurus kantor
+# Bab 14. Panji mengurus kantor
 
 ## Cerita
 Laptop untuk operator baru, ATK menipis, STNK mobil sales hampir habis, dan satu printer rusak.
@@ -48,8 +48,8 @@ Semua unit punya pemegang atau lokasi.
 | --- | --- |
 | 1 Pengaturan | Barang kantor: Laptop (nilai 9.000.000), ATK Pulpen (nilai 3.000), Printer (nilai 2.000.000). Aturan kapitalisasi: nilai **di atas 5.000.000** menjadi aset tetap, di bawahnya beban. Jatah: pulpen 2 per orang per bulan. Kategori kerusakan: Elektronik, Kendaraan |
 | 2 Pengadaan | Permintaan pengadaan 1 Laptop 9.000.000 dan 20 pulpen. Penerimaan memasukkan Laptop sebagai unit berseri dan **membuat aset tetap** (nilai 9.000.000, bukan beban); pulpen jadi stok kantor beban atau persediaan kantor sesuai pemetaan. Laptop **tidak** muncul di daftar barang dagang |
-| 3 Serah terima | Laptop diserahkan ke Oka (bab 12); Oka meminta 3 pulpen (jatah 2): ditolak atau butuh izin sesuai kebijakan; kembalikan laptop lewat `ga/returns` |
-| 4 Pemesanan | Ruang rapat 10.00 sampai 11.00; pesanan kedua 10.30 sampai 11.30 ditolak (beririsan); mobil sales untuk Gita 13.00 sampai 17.00 diterima |
+| 3 Serah terima | Laptop diserahkan ke Okta (bab 12); Okta meminta 3 pulpen (jatah 2): ditolak atau butuh izin sesuai kebijakan; kembalikan laptop lewat `ga/returns` |
+| 4 Pemesanan | Ruang rapat 10.00 sampai 11.00; pesanan kedua 10.30 sampai 11.30 ditolak (beririsan); mobil sales untuk Galuh 13.00 sampai 17.00 diterima |
 | 5 Perawatan | Mobil sales: servis tiap 5.000 km; STNK kedaluwarsa 30 hari lagi memunculkan peringatan di `ga/expiry` |
 | 6 Rusak | Printer rusak karena kelalaian; ganti rugi 50% x 2.000.000 = **1.000.000** dipotong lewat gaji atau tunai; bebas tanggungan karyawan keluar tertahan selama masih memegang barang |
 

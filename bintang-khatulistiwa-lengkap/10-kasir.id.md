@@ -1,4 +1,4 @@
-# Bab 10. Indah di meja kasir
+# Bab 10. Intan di meja kasir
 
 ## Cerita
 Toko buka pukul delapan. Antrean datang, internet sempat mati, seorang pelanggan minta uang kembali.
@@ -65,7 +65,7 @@ Penjualan = uang laci + nontunai + setoran, dan jurnal penjualannya ada.
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
 Akun bawaan (`pos/pos-configs` pemetaan jurnal kasir): kas kasir, 1427 Kliring Pembayaran Online (QRIS), 4001 Penjualan, 2190 Utang Pajak (PPN Keluaran), 5010 Beban Pokok Penjualan, 1410 Persediaan Barang Dagang, 5541 Selisih Kas (Lebih/Kurang), 2113 Utang Deposit Kasir. **Periksa pemetaan dulu**; bila akun kas kasir memakai `1101 Kas dan Setara Kas` (induk) catat sebagai temuan. Angka memakai harga eceran yang **sudah termasuk PPN 11%** (atur di `pos/pos-configs`); bila harga belum termasuk pajak, tambahkan 11% dan hitung ulang kolom jurnal.
 
-### Satu shift Indah (ikuti persis agar kunci jawaban bab 24 cocok)
+### Satu shift Intan (ikuti persis agar kunci jawaban bab 24 cocok)
 | Langkah | Isi | Hitungan |
 | --- | --- | --- |
 | 3 Buka sesi | Modal awal 200.000 | |

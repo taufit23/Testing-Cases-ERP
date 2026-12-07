@@ -1,4 +1,4 @@
-# Bab 16. Rudi menyewakan genset
+# Bab 16. Rama menyewakan genset
 
 ## Cerita
 Genset disewa tujuh hari dengan jaminan, kembali terlambat dua hari dan lecet.
@@ -45,7 +45,7 @@ Akun bawaan (`rental/rental-configs` pemetaan jurnal): 1121 Piutang Usaha, 4002 
 | Langkah | Isi | Hitungan |
 | --- | --- | --- |
 | 1 Armada | Genset 5 kVA (aset sewa, tarif 500.000 per hari); kelompok Kursi 50 unit (tarif 5.000 per hari per kursi) | |
-| 2 Pesanan | Pelanggan CV Sumber Air menyewa Genset 7 hari mulai hari ini; jaminan 1.000.000; PPN 11% | 7 x 500.000 = **3.500.000**; PPN 385.000; total 3.885.000 |
+| 2 Pesanan | Pelanggan CV Mata Air menyewa Genset 7 hari mulai hari ini; jaminan 1.000.000; PPN 11% | 7 x 500.000 = **3.500.000**; PPN 385.000; total 3.885.000 |
 | 3 Tagih dan bayar | Faktur sewa 3.885.000 dibayar penuh; jaminan 1.000.000 diterima terpisah | Jaminan **bukan pendapatan**: utang 2107 |
 | 4 Kembali | Kembali **terlambat 2 hari** dengan lecet; kerusakan 300.000; denda keterlambatan diset 50% tarif harian per hari | Denda 2 x 250.000 = 500.000 |
 | 5 Bentrok | Pesan Genset yang sama untuk hari ke-3 sampai ke-5 (beririsan) lalu untuk mulai hari ke-9 (setelah kembali) | Yang pertama ditolak (bila `rental_availability_by_date` menyala), yang kedua diterima |

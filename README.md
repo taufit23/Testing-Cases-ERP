@@ -14,9 +14,9 @@ Uji dengan menjadi pemegang jabatan (HRD, kasir, gudang, dan seterusnya): ada ta
 
 Salinan lengkap suite di bawah dengan **nama usaha baru**, dibuat supaya tiap langkah mudah dipahami tujuannya: setiap file diawali kotak *Kenapa bagian ini diuji*, README memuat cara membaca dalam bahasa sehari-hari, dan file baru `26` sampai `29` (Live Chat, KPI Karyawan, Laporan Baru dan Laporan Keuangan, Fitur Terbaru Lintas Modul) menjelaskan alasan di setiap baris. Mulai dari [`medika-nusantara-sejahtera/README.md`](./medika-nusantara-sejahtera/README.md). Sebelum mulai, ajukan langganan baru lewat `/subscribe` dengan nama usaha ini dan isi tanggal uji milikmu. Status Testing: **Belum ditest**.
 
-### `cahaya-nusantara-lengkap/` — satu cerita untuk seluruh aplikasi
+### `bintang-khatulistiwa-lengkap/` — satu cerita untuk seluruh aplikasi
 
-Grup usaha fiktif dengan semua modul, termasuk fitur terbaru, ditulis dengan gaya `skenario-profesi`. Mulai dari [`cahaya-nusantara-lengkap/README.md`](./cahaya-nusantara-lengkap/README.md). Belum ditest.
+Grup usaha fiktif dengan semua modul, termasuk fitur terbaru, ditulis dengan gaya `skenario-profesi`. Mulai dari [`bintang-khatulistiwa-lengkap/README.md`](./bintang-khatulistiwa-lengkap/README.md). Belum ditest.
 
 ### `sehat-sentosa-farma/` — PT Sehat Sentosa Farma (grup usaha kesehatan, SEMUA modul dan SEMUA bab manual book)
 

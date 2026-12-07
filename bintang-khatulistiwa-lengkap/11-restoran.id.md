@@ -1,4 +1,4 @@
-# Bab 11. Kiki dan Lala di dapur
+# Bab 11. Kania dan Laras di dapur
 
 ## Cerita
 Jam makan siang. Tamu memesan dari meja, dari QR, dan dari aplikasi pesan antar sekaligus.
