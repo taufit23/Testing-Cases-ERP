@@ -5,7 +5,9 @@ Inilah kunci jawaban. Isi kolom "Di aplikasi" setelah tiap bab. PPN 11%.
 
 | Bab | Kejadian | Hitungan | Seharusnya | Di aplikasi |
 | --- | --- | --- | --- | --- |
-| 03 | Saldo awal aset | 5 jt + 20 jt + 15 jt + 4 jt | 44.000.000 | |
+| 03 | Saldo awal aset (1102 + 1103 + 1410 + 1121) | 5 jt + 20 jt + 15 jt + 4 jt | 44.000.000 | |
+| 03 | Utang + modal (2102 + 3101) | 9 jt + 35 jt | 44.000.000 | |
+| 03 | Saldo 3103 Ekuitas Saldo Awal setelah semua terisi | 0 | 0 | |
 | 05 | Beli air, total | 480 x 2.000 + PPN 105.600 | 1.065.600 | |
 | 05 | Singkong diterima baik dan minyak | 90 x 5.000 + 40 x 18.000 | 1.170.000 | |
 | 05 | Faktur singkong dan minyak | 1.170.000 + 128.700 | 1.298.700 | |

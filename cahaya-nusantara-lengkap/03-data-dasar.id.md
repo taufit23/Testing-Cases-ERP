@@ -1,12 +1,31 @@
 # Bab 3. Bimo mengisi rak data
 
 ## Cerita
-Sebelum menjual satu botol pun, aplikasi harus tahu: barang apa, satuan apa, harga berapa, siapa pelanggan dan pemasok, akun mana.
+Sebelum menjual satu botol pun, aplikasi harus tahu: akun mana, barang apa, satuan apa, harga berapa, siapa pelanggan dan pemasok. Bab ini dikerjakan **berurutan dari atas ke bawah**. Urutannya sengaja mengikuti ketergantungan data, jadi tidak ada halaman yang dikunjungi dua kali.
 
 ## Target
 - [ ] 20 barang, 5 pelanggan, 3 pemasok, 3 gudang.
-- [ ] Saldo awal seimbang.
+- [ ] Saldo awal seimbang dan masuk ke akun yang benar (lihat Peta akun).
 - [ ] Harga benar per pelanggan.
+
+## Aturan baca dokumen ini
+- Satu langkah = satu halaman. Nilai yang harus diisi ditulis lengkap di tabel langkah. Bila angka tidak tertulis, jangan mengarang: catat sebagai kekurangan dokumen.
+- Nama akun ditulis **kode + nama persis** seperti di daftar akun. Pilih dari daftar, jangan mengetik akun baru kecuali langkah menyuruh.
+- Tanda **BARU** = fitur yang baru dibuat dan perlu perhatian ekstra.
+
+## Peta akun (rujukan tunggal untuk seluruh paket uji)
+
+| Peran | Kode dan nama akun | Diisi lewat |
+| --- | --- | --- |
+| Kas tunai toko | **1102 Kas Kecil** | Saldo awal akun (langkah 9) |
+| Bank | **1103 Bank** | Rekening Bank (langkah 8), jangan lewat saldo awal akun |
+| Piutang pelanggan | **1121 Piutang Usaha** | Saldo awal akun |
+| Persediaan barang dagang | **1410 Persediaan Barang Dagang** | Lihat catatan persediaan di langkah 9 |
+| Utang pemasok | **2102 Utang Usaha** | Saldo awal akun |
+| Modal pemilik | **3101 Modal Disetor** | Saldo awal akun |
+| Penampung saldo awal | **3103 Ekuitas Saldo Awal** | Otomatis oleh sistem; harus bersaldo 0 di akhir |
+
+Akun yang **tidak boleh** dipakai untuk saldo awal: `5008 Persediaan - Awal` dan `5009 Persediaan - Akhir` (bertipe Beban, untuk metode persediaan berkala), `1101 Kas dan Setara Kas` (induk), serta semua akun penghubung sistem (`1425 Landed Cost Clearing`, `2105 GR/IR Clearing`, `1427 Kliring Pembayaran Online`).
 
 ## Data cerita
 
@@ -17,48 +36,86 @@ Sebelum menjual satu botol pun, aplikasi harus tahu: barang apa, satuan apa, har
 | Minyak goreng | liter | 18.000 | - | bahan |
 | Keripik 100 g | bungkus | - | 8.000 | hasil produksi |
 | Kopi bubuk | gram | 200 | - | bahan dapur |
+| Susu cair | ml | 20 | - | bahan dapur (untuk resep es kopi) |
+| Gula pasir | gram | 15 | - | bahan dapur (untuk resep es kopi) |
 | Es kopi susu | porsi | - | 22.000 | menu |
 | Obat batuk | botol | 12.000 | 17.000 | berlot dan kedaluwarsa |
 | Genset 5 kVA | unit | 12.000.000 | sewa 500.000/hari | aset sewa |
 | Laptop | unit | 9.000.000 | - | barang kantor |
 | Jasa pasang | jam | - | 200.000 | jasa tanpa stok |
+| Barang uji 01 sampai 08 | pcs | 1.000 sampai 8.000 (naik 1.000) | 1.500 sampai 12.000 | pelengkap agar total 20; dibuat lewat impor |
 
-## Langkah
+Barang uji 01 sampai 08 + 12 barang di atas = 20 barang.
 
-### 1. Satuan, kategori, gudang
-- **Kerjakan:** `client-master/product-units`, `client-master/product-categories`, `client-master/warehouses`.
-- **Harus:** satuan punya jenis barang atau waktu (**BARU**).
+## Langkah (berurutan)
 
-### 2. Barang: satu per satu, massal, dan impor
-- **Kerjakan:** `client-master/products`, `client-master/product-skus`, `client-master/products/create-bulk`, `client-master/products/import` (unduh templat; ada lembar petunjuk, **BARU**), `client-master/products/bulk-images`, `client-master/products/suggest-images`, `client-master/products/print-labels`.
-- **Harus:** 20 barang masuk; impor ulang tidak menggandakan; label tercetak dan bisa dipindai.
+### 1. Tahun fiskal dan periode, `client-master/fiscal-year` lalu `client-master/accounting-period`
+Buat tahun fiskal tahun berjalan (1 Januari sampai 31 Desember) dan pastikan periode bulan berjalan berstatus **terbuka**. Tanpa periode terbuka, saldo awal akan ditolak.
+- **Harus:** satu tahun fiskal aktif dan bulan berjalan terbuka.
 
-### 3. Pilihan menu dan resep
-- **Kerjakan:** `client-master/product-modifier-groups`, `client-master/product-modifiers` (level pedas, tambah shot), `client-master/product-recipes` (resep es kopi: 18 g kopi, 150 ml susu, 20 g gula).
+### 2. Buku akun, `client-master/chart-of-accounts`
+Pakai **templat akun** bawaan (jangan membuat akun satu per satu). Setelah templat terpasang, periksa tujuh akun di Peta akun ada dengan kode dan nama yang sama. Akun `3103 Ekuitas Saldo Awal` harus bertanda **akun penampung saldo awal**.
+- **Coba BARU:** pada formulir akun, minta rekomendasi kode dan isian AI. Saran hanya mengisi formulir, tidak menyimpan sendiri.
+- **Harus:** pemasangan templat tidak galat; tujuh akun peta ada.
+
+### 3. Pajak dan mata uang, `client-master/taxes`, `client-master/currencies`, `client-master/exchange-rates`
+PPN 11 persen; mata uang dasar IDR; kurs USD 16.000.
+- **Harus:** satu pajak PPN 11% aktif; kurs USD tercatat.
+
+### 4. Satuan, kategori, gudang, `client-master/product-units`, `client-master/product-categories`, `client-master/warehouses`
+Satuan: botol, dus, kg, liter, gram, ml, bungkus, porsi, unit, jam, pcs. Konversi: 1 dus = 24 botol. Setiap satuan diberi jenis **barang** atau **waktu** (jam = waktu; **BARU**). Kategori: Minuman, Bahan baku, Barang jadi, Aset, Jasa. Gudang: Gudang Pusat (tipe pusat), Toko, Gudang Bahan.
+- **Harus:** satuan punya jenis; tiga gudang ada dengan satu bertipe pusat.
+
+### 5. Barang, `client-master/products/import` dahulu, sisanya sesudahnya
+1. Unduh templat impor. Baca **lembar petunjuk** (**BARU**) sebelum mengisi.
+2. Isi 20 barang dari tabel Data cerita (kolom Beli sebagai Harga Modal, Jual sebagai Harga Jual). Kolom **Qty Awal** dibiarkan **kosong** di langkah ini (lihat catatan persediaan di langkah 9).
+3. Impor. Impor ulang berkas yang sama tidak boleh menggandakan.
+4. Cek satu barang lewat `client-master/product-skus`; uji satu barang manual lewat `client-master/products`; uji `client-master/products/create-bulk` dengan dua barang tambahan lalu hapus keduanya.
+5. Gambar: `client-master/products/bulk-images` untuk beberapa barang dan `client-master/products/suggest-images` untuk satu barang.
+6. Cetak label satu barang lewat `client-master/products/print-labels`.
+- **Harus:** 20 barang; impor ulang tidak menggandakan; label tercetak dan bisa dipindai; pencarian "air" menemukan satu barang.
+
+### 6. Pilihan menu dan resep, `client-master/product-modifier-groups`, `client-master/product-modifiers`, `client-master/product-recipes`
+Grup pilihan "Level pedas" (tidak pedas, sedang, pedas) dan "Tambahan" (tambah shot kopi). Resep **Es kopi susu**: 18 g Kopi bubuk + 150 ml Susu cair + 20 g Gula pasir (ketiganya sudah ada dari langkah 5).
 - **Harus:** pilihan tersambung ke kasir dan dapur (**BARU**).
 
-### 4. Harga, diskon, promo, member
-- **Kerjakan:** `client-master/price-lists` (eceran 2.500, grosir 2.300), `client-master/discounts`, `client-master/promotions`, `client-master/product-sku-promotions`, `client-master/member-tiers`, `client-master/cashback-rules`.
+### 7. Harga, diskon, promo, member, `client-master/price-lists` dahulu
+Daftar harga **Eceran**: Air mineral 2.500. Daftar harga **Grosir**: Air mineral 2.300. Lalu `client-master/discounts`, `client-master/promotions`, `client-master/product-sku-promotions`, `client-master/member-tiers`, `client-master/cashback-rules` (satu contoh tiap halaman; angka bebas, catat yang dipakai).
 - **Harus:** harga tidak tertukar antar daftar harga (perbaikan **BARU**).
 
-### 5. Mitra
-- **Kerjakan:** `client-master/contacts`, `client-master/contact-addresses`, `client-master/contact-bank-accounts`. Toko Berkah (batas kredit 5.000.000, termin 30 hari), CV Sumber Air.
-- **Harus:** satu kontak bisa pelanggan sekaligus pemasok.
+### 8. Mitra dan rekening, `client-master/contacts`, lalu `client-master/contact-addresses`, `client-master/contact-bank-accounts`, lalu `finance/bank-accounts`
+Kontak: Toko Berkah (pelanggan, batas kredit 5.000.000, termin 30 hari), CV Sumber Air (pemasok **dan** pelanggan), tiga pelanggan lain, dua pemasok lain. Rekening Bank perusahaan: nama bank BCA, atas nama perusahaan, **akun 1103 Bank**, **saldo awal 20.000.000** tanggal hari pertama periode.
+- **Harus:** satu kontak bisa pelanggan sekaligus pemasok; saldo awal bank memunculkan satu jurnal ke 1103 dengan lawan 3103.
 
-### 6. Buku akun, pajak, mata uang
-- **Kerjakan:** `client-master/chart-of-account-type`, `client-master/chart-of-accounts` (coba rekomendasi kode dan isian AI, **BARU**), `client-master/taxes` (11%), `client-master/currencies`, `client-master/exchange-rates` (USD 16.000).
-- **Harus:** pakai templat akun tidak galat; saran AI hanya mengisi, tidak menyimpan sendiri.
+### 9. Saldo awal akun, `client-master/chart-of-accounts-balances`
+Isi **tepat** tabel berikut (tanggal sama dengan tanggal saldo bank di langkah 8):
 
-### 7. Cara bayar dan saluran
-- **Kerjakan:** `client-master/payment-methods`, `client-master/payment-routes`, `client-master/sales-channels`, `client-master/order-types`, `client-master/charge-types`, `client-master/cash-registers`, `client-master/cash-denominations`, `finance/bank-accounts`.
+| Akun | Debit | Kredit |
+| --- | --- | --- |
+| 1102 Kas Kecil | 5.000.000 | |
+| 1121 Piutang Usaha | 4.000.000 | |
+| 2102 Utang Usaha | | 9.000.000 |
+| 3101 Modal Disetor | | 35.000.000 |
+
+(Bank 20.000.000 sudah masuk lewat langkah 8; jangan diisi lagi di sini.)
+
+**Catatan persediaan 15.000.000 (temuan terbuka T-PERSEDIAAN):** persediaan **tidak** dimasukkan sebagai baris saldo awal akun dan **jangan** memakai `5008`. Jalur yang benar belum final (lihat rencana 39). Sampai diputuskan, kerjakan begini dan catat hasilnya:
+1. Impor ulang barang dengan **Qty Awal** dan harga modal untuk barang stok sehingga nilai persediaan 15.000.000 (air mineral, singkong, minyak, kopi, susu, gula, obat batuk; angka bebas asal berjumlah 15.000.000).
+2. Buka `reports/trial-balance`. Catat akun lawan persediaan: bila lawannya `4502 Pendapatan Selisih Persediaan` (pendapatan), itu **temuan Sedang**: stok awal tidak boleh menjadi pendapatan.
+3. Jangan mengoreksi sendiri; lanjut bab berikutnya dengan catatan temuan.
+
+- **Harus (sebelum transaksi apa pun):**
+  - 1103 Bank = 20.000.000; 1102 Kas Kecil = 5.000.000; 1121 Piutang Usaha = 4.000.000; 2102 Utang Usaha = 9.000.000; 3101 Modal Disetor = 35.000.000.
+  - `1410 Persediaan Barang Dagang` = 15.000.000 (dari langkah persediaan).
+  - Total aset 44.000.000 sama dengan utang plus modal.
+  - Saldo awal tidak bisa diisi dua kali untuk akun yang sama (**BARU**). [AK-01](../skenario-profesi/kasus-uji/akuntansi/AK-01-saldo-awal.id.md)
+
+### 10. Cara bayar dan saluran, `client-master/payment-methods` lalu berikutnya
+`client-master/payment-methods` (Tunai, Transfer BCA, QRIS), `client-master/payment-routes`, `client-master/sales-channels` (Toko, Online), `client-master/order-types`, `client-master/charge-types`, `client-master/cash-registers` (Kasir 1), `client-master/cash-denominations`.
 - **Harus:** akun pendapatan per saluran terlihat di barisnya.
 
-### 8. Saldo awal
-- **Kerjakan:** `client-master/fiscal-year`, `client-master/accounting-period`, `client-master/chart-of-accounts-balances`: kas 5.000.000; bank 20.000.000; persediaan 15.000.000; piutang 4.000.000; utang 9.000.000; modal 35.000.000.
-- **Harus:** total aset 44.000.000 sama dengan utang plus modal. Saldo awal tidak bisa diisi dua kali (**BARU**). [AK-01](../skenario-profesi/kasus-uji/akuntansi/AK-01-saldo-awal.id.md)
-
-### 9. Organisasi akuntansi
-- **Kerjakan:** `client-master/business-units`, `finance/cost-centers`, `client-master/statuses`.
+### 11. Organisasi akuntansi, `client-master/business-units`, `finance/cost-centers`, `client-master/statuses`
+Satu unit usaha per lini (Toko, Produksi, Sewa, Jasa, Tambang) dan satu pusat biaya per lini.
 
 ## Coba salah
 | Coba | Harus |
@@ -69,6 +126,9 @@ Sebelum menjual satu botol pun, aplikasi harus tahu: barang apa, satuan apa, har
 | Unggah gambar 50 MB atau berkas `.exe` | ditolak sebelum diunggah (**BARU**) |
 | Impor dengan satu baris rusak | baris disebut; jelas nasib baris lain |
 | Harga jual di bawah beli | diperingatkan atau tercatat |
+| Saldo awal persediaan ke `5008 Persediaan - Awal` | seharusnya ditolak atau diperingatkan (akun bertipe Beban); catat bila lolos (temuan, rencana 39 fase A) |
+| Isi saldo awal akun yang sama dua kali | ditolak (**BARU**) |
+| Isi saldo awal tanpa periode terbuka | ditolak dengan pesan jelas |
 
 ## Sapu halaman
 | Halaman | Periksa |
@@ -80,4 +140,6 @@ Sebelum menjual satu botol pun, aplikasi harus tahu: barang apa, satuan apa, har
 | `client-master/portal-accounts`, `client-master/portal-settings` | dipakai di bab 8 |
 
 ## Bukti selesai
-`reports/trial-balance` seimbang sebelum ada transaksi apa pun, dan pencarian "air" menemukan satu barang saja.
+- `reports/trial-balance` seimbang sebelum ada transaksi apa pun, dan `3103 Ekuitas Saldo Awal` bersaldo 0 (bila tidak 0, tulis selisih dan akunnya).
+- Tidak ada saldo di akun `5008` dan `5009`.
+- Pencarian "air" menemukan satu barang saja.
