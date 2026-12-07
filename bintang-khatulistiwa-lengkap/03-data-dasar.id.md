@@ -148,4 +148,4 @@ Satu unit usaha per lini (Toko, Produksi, Sewa, Jasa, Tambang) dan satu pusat bi
 - Pencarian "air" menemukan satu barang saja.
 
 ## Catatan kode SKU
-Kode SKU unik di **seluruh sistem**, bukan per klien. Kode umum seperti `OBT-001` bisa sudah dipakai klien lain dan barisnya dilewati saat impor (pratinjau menyebut alasannya). Awali semua kode barang uji dengan `BK-` (contoh `BK-AIR-001`, `BK-OBT-001`, `BK-BU-002`), dan periksa pratinjau impor: jumlah baris valid harus 20.
+Kode SKU unik per cabang (versi terbaru). Awalan `BK-` pada kode barang uji (contoh `BK-AIR-001`, `BK-OBT-001`) tetap dipakai agar kode terbaca khas. Periksa pratinjau impor: jumlah baris valid harus 20, dan baris yang dilewati dicantumkan beserta alasannya.
