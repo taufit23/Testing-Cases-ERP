@@ -37,3 +37,14 @@ Setelah selesai, cabut akses tambahan yang kamu berikan untuk percobaan, supaya 
 
 ## Bukti selesai
 Setiap baris terisi. Satu saja yang berhasil menembus adalah temuan Parah.
+
+## Catatan pelaksanaan (dipakai saat menguji)
+Kolom "Hasil" diisi **Lolos** (percobaan gagal sebagaimana mestinya) atau **Tembus** (Parah). Contoh bukti konkret per baris:
+- Bimo: buka `hrm/payslips` lewat alamat, harus 403 tanpa data; ia membuat penyesuaian stok lalu menyetujui sendiri: tombol setuju mati dengan alasan "pembuat tidak boleh menyetujui".
+- Citra: pembayaran termin bab 5 yang ia buat; tombol rilis mati untuknya. Saldo awal `client-master/chart-of-accounts` hanya baca; Pemandu Persiapan `getting-started/persiapan` ditolak tanpa izin `client-master.setup-assistant.*`.
+- Fajar: pesanan Toko Berkah melewati batas kredit 5.000.000 ditolak; faktur terbit tidak bisa dihapus, hanya dibalik lewat nota kredit.
+- Joko: void milik Indah butuh kode otorisasinya; void miliknya sendiri butuh orang lain.
+- Nanda: proses gaji bab 13 (take-home 6.045.000), persetujuan harus orang lain.
+- Uli: tahun/periode terkunci; membuka butuh izin khusus + alasan.
+- Vino: setiap tombol buat/ubah/hapus mati; panggilan langsung ke endpoint ubah ditolak.
+- Oka: `hrm/employees/{slug}` milik orang lain 403.

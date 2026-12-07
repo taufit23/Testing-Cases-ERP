@@ -50,7 +50,7 @@ Toko Berkah minta penawaran 20 dus air dan 200 bungkus keripik. Mereka juga ingi
 ## Coba salah
 | Coba | Harus |
 | --- | --- |
-| Terima bayaran lebih dari tagihan | ditolak (uang muka belum didukung) |
+| Terima bayaran lebih dari tagihan | bawaan ditolak (`overpayment_policy` = reject); bila diubah ke "uang muka", kelebihan tercatat sebagai uang muka pelanggan di `finance/party-advances` |
 | Pelanggan portal mengubah alamat ke tagihan pelanggan lain | tidak ditemukan |
 | Tanggal sepakat sebelum tanggal penawaran | ditolak |
 | Retur dua kali melebihi kiriman | ditolak |
@@ -61,3 +61,21 @@ Toko Berkah minta penawaran 20 dus air dan 200 bungkus keripik. Mereka juga ingi
 
 ## Bukti selesai
 Saldo Toko Berkah di aplikasi sama dengan yang terlihat di portalnya.
+
+## Rincian angka, akun, dan jurnal (dipakai saat menguji)
+Akun bawaan (`sales/sales-journal-configuration`): 1121 Piutang Usaha, 4001 Penjualan, 4012 Retur Penjualan, 2190 Utang Pajak (PPN Keluaran), 5010 Beban Pokok Penjualan, 1410 Persediaan Barang Dagang, selisih kurs ke akun yang dipetakan. **Periksa pemetaan klien dulu**; bila akun kas pemetaan penjualan mengarah ke `1101 Kas dan Setara Kas` (induk), catat sebagai temuan karena bab 3 melarang akun induk.
+
+| Langkah | Isi | Hitungan |
+| --- | --- | --- |
+| 2 Penawaran | Toko Berkah; Air mineral 20 dus @57.500 (harga khusus yang diketik, sengaja beda dari daftar harga Grosir 2.300 x 24 = 55.200); Keripik 200 @8.000; PPN 11% | 1.150.000 + 1.600.000 = 2.750.000; PPN 302.500; **3.052.500** |
+| 3 Batas kredit | Pesanan kedua 2.500.000 | 3.052.500 + 2.500.000 melewati batas 5.000.000: tertahan persetujuan |
+| 4 Kirim | Pengiriman 1: 12 dus air + 120 bungkus (60%); pengiriman 2: sisanya | Dr 5010 / Cr 1410 sebesar harga pokok: air 480 x 2.000 = 960.000 + keripik 200 x 1.920 = 384.000 = **1.344.000** untuk seluruh pesanan |
+| 6 Faktur | Faktur penuh atas yang terkirim | Dr 1121: 3.052.500; Cr 4001: 2.750.000; Cr 2190: 302.500 |
+| 6 Bayar | Bayar 1: 1.526.250 tunai/transfer; Bayar 2 lewat tautan bayar: 1.526.250 | Dr 1103 Bank (atau kas); Cr 1121. Status sebagian lalu lunas |
+| 7 Retur | 5 bungkus | 5 x 8.000 = 40.000 + PPN 4.400 = **44.400**: Dr 4012: 40.000; Dr 2190: 4.400; Cr 1121: 44.400; stok kembali Dr 1410 / Cr 5010: 9.600 |
+| 8 Valuta | Faktur 100 USD kurs 16.000 (= 1.600.000); dibayar saat kurs 16.200 | Dibayar 1.620.000; selisih 20.000 ke akun keuntungan selisih kurs; piutang USD nol |
+
+Tagihan bersih Toko Berkah setelah retur: 3.052.500 - 44.400 = **3.008.100** (bab 24). Jangan lupa: **stok keripik harus 215 sebelum langkah ini** (lihat catatan bab 7).
+
+### Cek silang
+`reports/ar-aging` Toko Berkah dan saldo piutang pelanggan = akun 1121 dikurangi saldo awal (bab 3: 4.000.000 piutang pelanggan lama). `reports/customer-ledger` sama dengan portal Toko Berkah.

@@ -42,3 +42,18 @@ Laptop untuk operator baru, ATK menipis, STNK mobil sales hampir habis, dan satu
 
 ## Bukti selesai
 Semua unit punya pemegang atau lokasi.
+
+## Rincian angka dan nilai (dipakai saat menguji)
+| Langkah | Isi |
+| --- | --- |
+| 1 Pengaturan | Barang kantor: Laptop (nilai 9.000.000), ATK Pulpen (nilai 3.000), Printer (nilai 2.000.000). Aturan kapitalisasi: nilai **di atas 5.000.000** menjadi aset tetap, di bawahnya beban. Jatah: pulpen 2 per orang per bulan. Kategori kerusakan: Elektronik, Kendaraan |
+| 2 Pengadaan | Permintaan pengadaan 1 Laptop 9.000.000 dan 20 pulpen. Penerimaan memasukkan Laptop sebagai unit berseri dan **membuat aset tetap** (nilai 9.000.000, bukan beban); pulpen jadi stok kantor beban atau persediaan kantor sesuai pemetaan. Laptop **tidak** muncul di daftar barang dagang |
+| 3 Serah terima | Laptop diserahkan ke Oka (bab 12); Oka meminta 3 pulpen (jatah 2): ditolak atau butuh izin sesuai kebijakan; kembalikan laptop lewat `ga/returns` |
+| 4 Pemesanan | Ruang rapat 10.00 sampai 11.00; pesanan kedua 10.30 sampai 11.30 ditolak (beririsan); mobil sales untuk Gita 13.00 sampai 17.00 diterima |
+| 5 Perawatan | Mobil sales: servis tiap 5.000 km; STNK kedaluwarsa 30 hari lagi memunculkan peringatan di `ga/expiry` |
+| 6 Rusak | Printer rusak karena kelalaian; ganti rugi 50% x 2.000.000 = **1.000.000** dipotong lewat gaji atau tunai; bebas tanggungan karyawan keluar tertahan selama masih memegang barang |
+
+Jurnal (periksa `ga/configs` pemetaan): kapitalisasi Laptop Dr aset tetap 9.000.000 / Cr utang usaha atau kas; ganti rugi Dr piutang karyawan atau kas 1.000.000 / Cr beban kerusakan 1.000.000. Kehilangan barang dapat menjadi draf pelanggaran (bab 13).
+
+### Cek silang
+`reports/ga-custody`: tiap unit punya pemegang atau lokasi; `reports/fixed-asset-register` memuat Laptop 9.000.000 (bab 19).

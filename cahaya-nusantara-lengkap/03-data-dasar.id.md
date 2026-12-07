@@ -43,9 +43,10 @@ Akun yang **tidak boleh** dipakai untuk saldo awal: `5008 Persediaan - Awal` dan
 | Genset 5 kVA | unit | 12.000.000 | sewa 500.000/hari | aset sewa |
 | Laptop | unit | 9.000.000 | - | barang kantor |
 | Jasa pasang | jam | - | 200.000 | jasa tanpa stok |
-| Barang uji 01 sampai 08 | pcs | 1.000 sampai 8.000 (naik 1.000) | 1.500 sampai 12.000 | pelengkap agar total 20; dibuat lewat impor |
+| Plastik kemasan | pcs | 200 | - | bahan kemasan keripik (dipakai bab 7) |
+| Barang uji 02 sampai 08 | pcs | 2.000 sampai 8.000 (naik 1.000) | 3.000 sampai 12.000 (naik 1.500) | pelengkap agar total 20; dibuat lewat impor |
 
-Barang uji 01 sampai 08 + 12 barang di atas = 20 barang.
+Plastik kemasan + Barang uji 02 sampai 08 (8 barang) + 12 barang di atas = 20 barang.
 
 ## Langkah (berurutan)
 
