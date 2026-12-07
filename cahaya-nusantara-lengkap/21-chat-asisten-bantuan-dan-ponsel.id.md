@@ -56,6 +56,6 @@ Prasyarat: paket klien punya fitur `live_chat`, modul chat aktif, dan `chat/conf
 | 2 Darurat | `chat/audit` | Mati bawaan; saat dinyalakan butuh dua orang berbeda dan tercatat di log |
 | 3 Dukungan | Dewi kirim pesan ke pemilik aplikasi | Muncul di `chat/support-inbox` penyedia; klien membuka alamat itu: ditolak |
 | 4 Asisten | Mira tanya "berapa karyawan aktif" (jawab = jumlah karyawan bab 13); minta "buat tugas"; Mira tanya "gaji Nanda" | Angka sama dengan layar; pembuatan butuh konfirmasi; gaji ditolak tanpa izin |
-| 5 Bantuan | Cari "saldo awal" di `help` | Muncul bab Pemandu Persiapan saldo awal; tur `getting-started/persiapan` berjalan dan sesuai layar |
+| 5 Bantuan | Cari "saldo awal" di `help` | Muncul bab Pemandu Persiapan saldo awal; tur `getting-started/opening-setup` berjalan dan sesuai layar |
 | 6 Ponsel | Pasang sebagai aplikasi (PWA); absen foto bercap lokasi | Foto dan lokasi tersimpan; unggah di atas batas ditolak |
 | 7 Galat | 20 penolakan (lihat bab 22) | Tiap pesan: sebab + langkah; tidak ada jejak teknis |
