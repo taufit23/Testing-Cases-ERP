@@ -99,10 +99,12 @@ Isi **tepat** tabel berikut (tanggal sama dengan tanggal saldo bank di langkah 8
 
 (Bank 20.000.000 sudah masuk lewat langkah 8; jangan diisi lagi di sini.)
 
-**Catatan persediaan 15.000.000 (temuan terbuka T-PERSEDIAAN):** persediaan **tidak** dimasukkan sebagai baris saldo awal akun dan **jangan** memakai `5008`. Jalur yang benar belum final (lihat rencana 39). Sampai diputuskan, kerjakan begini dan catat hasilnya:
-1. Impor ulang barang dengan **Qty Awal** dan harga modal untuk barang stok sehingga nilai persediaan 15.000.000 (air mineral, singkong, minyak, kopi, susu, gula, obat batuk; angka bebas asal berjumlah 15.000.000).
-2. Buka `reports/trial-balance`. Catat akun lawan persediaan: bila lawannya `4502 Pendapatan Selisih Persediaan` (pendapatan), itu **temuan Sedang**: stok awal tidak boleh menjadi pendapatan.
-3. Jangan mengoreksi sendiri; lanjut bab berikutnya dengan catatan temuan.
+**Catatan persediaan 15.000.000 (temuan T-PERSEDIAAN, diperbaiki di rencana 39 fase F; berlaku setelah versi itu terpasang):** persediaan **tidak** dimasukkan sebagai baris saldo awal akun dan **jangan** memakai `5008` (kini bernama Persediaan Awal Periode, metode berkala; sistem menolak saldo awalnya). Kerjakan begini:
+1. Impor barang dengan **Qty Awal** dan harga modal untuk barang stok sehingga nilai persediaan 15.000.000 (air mineral, singkong, minyak, kopi, susu, gula, obat batuk; angka bebas asal berjumlah 15.000.000).
+2. Buka `reports/trial-balance`. Harapan: `1410 Persediaan Barang Dagang` 15.000.000 (debit) dan `3103 Ekuitas Saldo Awal` bertambah 15.000.000 (kredit). Bila lawannya `4502 Pendapatan Selisih Persediaan`, versi yang dipasang belum memuat perbaikan: catat sebagai **temuan Sedang**.
+3. Bila Anda mencoba mengisi saldo awal akun 1410 setelah stok awal masuk, sistem menolak dengan pesan "stok awal sudah dimasukkan lewat penyesuaian stok": itu perilaku yang benar.
+
+**Jalur cepat (alternatif langkah 8 dan 9, Pemandu Persiapan):** impor barang dengan Qty Awal lebih dulu (persediaan 15.000.000, lihat atas), lalu buka **Mulai Cepat > Buka Pemandu Persiapan**. Pilih tanggal mulai, lalu isi satu halaman: rekening bank BCA 20.000.000 (akun 1103), akun lain (1102 Kas Kecil 5.000.000, 3101 Modal Disetor 35.000.000), pelanggan dan pemasok dengan faktur terbuka (total piutang 4.000.000, total utang 9.000.000). Tekan **Coba dulu**: baris **Saldo Ekuitas Saldo Awal setelah simpan** harus **0** (20 jt + 5 jt + 4 jt + 15 jt stok - 9 jt - 35 jt). Bila tidak nol, ada angka yang kurang atau berlebih; perbaiki sebelum menekan **Simpan semua**. Hasil akhir neraca saldo harus sama dengan tabel di atas. Pilih salah satu jalur, jangan keduanya.
 
 - **Harus (sebelum transaksi apa pun):**
   - 1103 Bank = 20.000.000; 1102 Kas Kecil = 5.000.000; 1121 Piutang Usaha = 4.000.000; 2102 Utang Usaha = 9.000.000; 3101 Modal Disetor = 35.000.000.
