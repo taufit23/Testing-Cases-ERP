@@ -1,7 +1,5 @@
 # ERP untuk usaha jasa acara dan kegiatan: mengapa layak dikembangkan bersama aplikasi ERP kita
 
-**Untuk:** Direksi dan pengambil keputusan (tanpa latar belakang IT)
-**Tanggal:** 8 Desember 2026 · **Status:** rencana dan riset awal. Belum ada program yang dibuat khusus untuk ini; belum ada klien pilot.
 **Waktu baca:** sekitar 10 menit.
 
 ---
