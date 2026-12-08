@@ -1,41 +1,30 @@
 # Bab 18. Teguh dan mitra bagi hasil
 
+Akun: Teguh (pengelola kerjasama, **teguh@bintang.test**; beri peran Kerjasama), Umar (keuangan), Dian (admin). Sandi **Bintang#2026**. Fitur **Kerjasama** menyala.
+
 ## Target
 - Perjanjian jelas dan hitungan terbuka.
 
 ## Langkah
 
-| # | Menu dan isian | Hasil yang diharapkan |
-| --- | --- | --- |
-| 1 | **Jenis, tarif, pengaturan**<br>**Kerjasama > Konfigurasi**, **Kerjasama > Jenis Kerjasama**, **Kerjasama > Kartu Tarif**. | - |
-| 2 | **Usulan sampai perjanjian**<br>**Kerjasama > Usulan**, **Kerjasama > Perjanjian**, **Kerjasama > Permintaan Kerja**. | jenis yang butuh penerimaan tertulis tidak bisa aktif tanpanya. |
-| 3 | **Penyelesaian**<br>**Kerjasama > Penyelesaian**, **Kerjasama > Dasbor**. Laba 10.000.000, bagian 3.000.000. | berjurnal; ditolak bila pemetaan akun belum lengkap. |
-| 4 | **Terlambat bayar**<br>lewati jatuh tempo. | ditandai atau ditangguhkan sesuai aturan, dengan tenggang yang dicatat. |
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
+| 1 | **Kerjasama > Konfigurasi** (Dian) | Pemetaan jurnal (bawaan **kosong**): Beban bagi hasil **5399 Beban Usaha Lainnya**; Utang bagi hasil **2228 Liabilitas Jangka Pendek Lainnya**. Dulu coba buat penyelesaian saat pemetaan masih kosong (langkah 5). | Pemetaan tersimpan. |
+| 2 | **Kerjasama > Jenis Kerjasama**, **Kartu Tarif** | Jenis **Bagi hasil usaha**; porsi mitra **30%**; **wajib penerimaan tertulis**. Kartu tarif **Bagi Hasil Standar**: 30%. | Tersimpan. |
+| 3 | **Manajemen Cabang > Kontak** lalu **Kerjasama > Usulan**, **Perjanjian**, **Permintaan Kerja** | Kontak baru **Ibu Wati**. Usulan: mitra **Ibu Wati**, modal **50.000.000** untuk **Dapur 2**, jenis Bagi hasil usaha. Setujui. Buat perjanjian lalu coba **aktifkan sebelum** mengunggah penerimaan tertulis; lalu unggah berkas **penerimaan.pdf** dan aktifkan. Buat satu permintaan kerja uji. | Perjanjian **tidak bisa aktif** tanpa penerimaan tertulis; setelah diunggah, aktif. |
+| 4 | **Kerjasama > Penyelesaian**, **Dasbor** | Periode **bulan ini**, laba Dapur 2 **10.000.000**. Hitung penyelesaian. | Bagian mitra 30% × 10.000.000 = **3.000.000**; bagian kita **7.000.000**. Jurnal: Dr 5399 3.000.000 / Cr 2228 3.000.000. Bayar: Dr 2228 / Cr 1103 3.000.000. |
+| 5 | **Kerjasama > Penyelesaian** (pemetaan kosong) | Pada klien uji lain (Warung Bu Sri) atau sebelum langkah 1: hitung penyelesaian tanpa pemetaan. | Ditolak karena pemetaan akun belum lengkap. |
+| 6 | **Kerjasama > Penyelesaian** (terlambat) | Jatuh tempo bayar **14 hari**, tenggang **3 hari**; biarkan lewat **20 hari**. | Ditandai terlambat setelah hari ke-17; tenggang tercatat. |
 
 ## Coba salah
-| Isian | Hasil yang diharapkan |
+| Isi | Hasil yang diharapkan |
 | --- | --- |
-| Porsi total lebih dari 100% | ditolak |
-| Hitung periode sama dua kali | ditolak |
-| Mitra membuka milik mitra lain | ditolak |
+| Porsi mitra **60%** + usaha **60%** (total 120%) | Ditolak |
+| Hitung periode bulan ini **dua kali** | Ditolak |
+| Mitra membuka perjanjian mitra lain | Ditolak |
 
-## Cek laporan dan dasbor
-**Dasbor > Kerjasama**, **Laporan > Penyelesaian Kerjasama**.
+## Periksa laporan dan dasbor
+**Dasbor > Kerjasama**, **Laporan > Penyelesaian Kerjasama** (bagian mitra 3.000.000).
 
 ## Bukti akhir
-Mitra bisa menghitung ulang bagiannya sendiri.
-
-## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Pemetaan jurnal kerjasama (**Kerjasama > Konfigurasi**) bawaan **kosong**; isi dulu atau penyelesaian ditolak (itu perilaku yang diuji). Isi: beban bagi hasil (5399 Beban Usaha Lainnya) dan utang bagi hasil (2228 Liabilitas Jangka Pendek Lainnya).
-
-| Langkah | Isi | Hitungan |
-| --- | --- | --- |
-| 1 Jenis dan tarif | Jenis "Bagi hasil usaha"; tarif porsi mitra 30%; wajib penerimaan tertulis | |
-| 2 Usulan sampai perjanjian | Mitra "Ibu Wati" (kontak baru), modal 50.000.000 untuk Dapur 2; usulan disetujui; perjanjian aktif **hanya setelah** penerimaan tertulis diunggah | |
-| 3 Penyelesaian | Periode bulan ini laba dapur 10.000.000 | Bagian mitra 30% x 10.000.000 = **3.000.000**; bagian kita 7.000.000 |
-| 4 Terlambat | Jatuh tempo bayar 14 hari, tenggang 3 hari; lewati 20 hari | Ditandai terlambat setelah hari ke-17; tenggang tercatat |
-
-Jurnal penyelesaian: Dr 5399 Beban bagi hasil 3.000.000 / Cr 2228 Utang bagi hasil 3.000.000; pembayaran Dr 2228 / Cr bank 1103 3.000.000.
-
-### Cek silang
-**Laporan > Penyelesaian Kerjasama** bagian mitra 3.000.000; mitra dapat menghitung ulang: 30% x 10.000.000. Periode yang sama dihitung dua kali ditolak.
+Mitra bisa menghitung ulang bagiannya sendiri: 30% × 10.000.000 = 3.000.000.

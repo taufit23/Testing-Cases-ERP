@@ -1,5 +1,7 @@
 # Bab 10. Intan di meja kasir
 
+Akun: Intan (kasir, **intan@bintang.test**), Jaka (kepala toko, peran supervisor), Dian (admin). Sandi **Bintang#2026**. Cabang **Toko dan Dapur**. Syarat: bab 3 selesai; harga eceran **sudah termasuk PPN 11%** (atur di **Point of Sale > Konfigurasi POS**).
+
 ## Target
 - Uang laci cocok.
 - Tetap berjualan saat jaringan putus.
@@ -7,56 +9,41 @@
 
 ## Langkah
 
-| # | Menu dan isian | Hasil yang diharapkan |
-| --- | --- | --- |
-| 1 | **Wizard mulai berjualan**<br>**Kasir > Mulai Berjualan**: kasir sederhana, impor dari aplikasi kasir lain. Lalu **Point of Sale > Konfigurasi POS**. | bisa menjual dalam beberapa menit tanpa membaca manual. |
-| 2 | **Perangkat**<br>**Point of Sale > Perangkat Titik Penjualan**, **Kasir > Layar Pelanggan**: printer USB, Bluetooth, atau serial; laci; pemindai. | pindai barcode masuk tanpa fokus di kolom; antrean cetak terlihat bila printer mati. |
-| 3 | **Buka sesi**<br>**Point of Sale > Sesi Uang Tunai** modal 200.000. | gudang terkunci dijelaskan di formulir. |
-| 4 | **Berjualan**<br>**Point of Sale > Transaksi POS**: tunai, QRIS, campur; member dengan kartu; diskon kode; promo bertumpuk; produk jasa tanpa stok. | stok turun; poin atau cashback benar. |
-| 5 | **Struk**<br>cetak; kirim struk digital lewat QR, WhatsApp, email di **Point of Sale > Pengiriman Struk**; isi penilaian, lihat **Point of Sale > Umpan Balik Struk**. | tautan hanya menampilkan struk itu; bisa dicabut. |
-| 6 | **Kas masuk keluar dan setoran**<br>keluar 20.000; **Manajemen Cabang > Deposit Kasir**. | - |
-| 7 | **Void dan refund**<br> | kasir tidak bisa sendiri; atasan tidak bisa menyetujui tindakannya sendiri. |
-| 8 | **Internet mati**<br>nyalakan mode offline; jual 3 transaksi; muat ulang; sambungkan. | terkirim sekali. |
-| 9 | **Dua kasir, satu barang**<br> | stok tidak pernah minus. |
-| 10 | **Tutup sesi**<br>Data: 200.000 + tunai 350.000 - keluar 20.000 - setor 300.000 = 230.000. Hitung 225.000. | selisih -5.000 bernama. |
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
+| 1 | **Kasir > Mulai Berjualan**, **Point of Sale > Konfigurasi POS** (Dian) | Ikuti wizard kasir sederhana (coba juga impor dari aplikasi kasir lain dengan berkas contoh). Pemetaan jurnal: Kas kasir **1102 Kas Kecil**, QRIS **1427 Kliring Pembayaran Online**, Penjualan **4001**, PPN **2190**, Beban pokok **5010**, Persediaan **1410**, Selisih kas **5541**, Deposit kasir **2113**. Jangan pakai induk 1101 (catat bila bawaan memakainya). | Bisa menjual dalam beberapa menit tanpa membaca manual. |
+| 2 | **Point of Sale > Perangkat Titik Penjualan**, **Kasir > Layar Pelanggan** | Daftarkan printer (USB atau Bluetooth), laci kas, dan pemindai barcode. Buka layar pelanggan di jendela kedua. | Pindai barcode masuk tanpa fokus di kolom; antrean cetak terlihat bila printer dimatikan. |
+| 3 | **Point of Sale > Sesi Uang Tunai** (Intan) | Buka sesi: kasir **Kasir 1**, gudang **Gudang Toko**, modal awal **200.000**. | Sesi terbuka; gudang terkunci dijelaskan di formulir. |
+| 4 | **Point of Sale > Transaksi POS** | Tunai: **Air mineral 20 botol × 2.500 = 50.000**; **Keripik 100 g 25 bungkus × 8.000 = 200.000**; **Jasa pasang 0,5 jam × 200.000 = 100.000** (jasa tanpa stok) → **350.000** tunai. QRIS: **Air mineral 60 botol × 2.500 = 150.000**. Satu transaksi atas nama **member Silver**. Coba kode diskon dan dua promo bertumpuk (Air Hemat bab 3 dan Diskon Akhir Pekan). | Stok air turun **80**, keripik turun **25**; poin atau cashback sesuai aturan bab 3. Total penjualan **500.000**. |
+| 5 | **Point of Sale > Pengiriman Struk**, **Umpan Balik Struk** | Cetak struk satu transaksi. Kirim struk digital via QR, WhatsApp, email (**emailmu**). Isi penilaian **5 bintang**, komentar **Bagus**. | Tautan hanya menampilkan struk itu; bisa dicabut. Penilaian muncul di Umpan Balik Struk. |
+| 6 | **Point of Sale > Sesi Uang Tunai** (kas keluar dan setoran), **Manajemen Cabang > Deposit Kasir** | Kas keluar **20.000** alasan **Beli es batu**. Setoran ke pemilik **300.000**. Catat satu deposit kasir **50.000** lalu batalkan. | Kas keluar dijurnal sebagai beban; setoran Dr bank/kas besar, Cr kas kasir. |
+| 7 | **Point of Sale > Transaksi POS** (void dan refund) | Buat transaksi uji **Air mineral 1 botol 2.500** lalu **void**: Intan mencoba sendiri (ditolak), Jaka (supervisor) menyetujui. Buat transaksi uji **Keripik 1 bungkus 8.000** lalu **refund**; Jaka mencoba menyetujui refund buatannya sendiri. | Kasir tidak bisa void sendiri; atasan tidak bisa menyetujui tindakannya sendiri; keduanya berjejak di **Laporan > Audit Pengembalian Dana Pembatalan POS**. Penjualan bersih tetap 500.000. |
+| 8 | **Point of Sale > Transaksi POS** (dua kasir) | Buka **Kasir 2** di Gudang Toko (perangkat kedua). Dua kasir menjual **botol air terakhir** bersamaan (stok uji 1 botol). | Hanya satu berhasil; stok tidak pernah minus. |
+| 9 | **Point of Sale > Sesi Uang Tunai** (tutup) | Uang di laci dihitung **225.000**. Tutup sesi. | Seharusnya 200.000 + 350.000 − 20.000 − 300.000 = **230.000**; selisih **−5.000** dengan nama pada akun 5541. |
+| 10 | **Point of Sale > Transaksi POS** (offline, sesi baru) | Buka sesi baru modal **100.000**. Nyalakan mode offline. Jual **3 transaksi**, masing-masing **Air mineral 2 botol = 5.000** tunai. Muat ulang halaman, lalu sambungkan internet. | Tiga transaksi terkirim **sekali** (ID unik). (Di luar angka shift Intan.) Tutup sesi: uang seharusnya 115.000. |
 
-## Coba salah
-| Isian | Hasil yang diharapkan |
-| --- | --- |
-| Ambil kas melebihi isi laci | ditolak |
-| Jual setelah sesi ditutup | ditolak |
-| Dua sesi untuk satu mesin | ditolak |
-| Kode promo habis kuota | ditolak |
-| Kasir membuka laporan keuntungan | ditolak |
+### Jurnal shift Intan yang harus terbentuk (sesi langkah 3 sampai 9)
+Penjualan 500.000 sudah termasuk PPN: dasar **450.450** + PPN **49.550**.
 
-## Cek laporan dan dasbor
-**Dasbor > Pos**, **Laporan > Penutupan Harian Pos**, **Laporan > Ringkasan Penjualan POS**, **Laporan > Penjualan POS Berdasarkan Toko**, **Laporan > Penjualan POS Berdasarkan Waktu**, **Laporan > Kinerja Produk POS**, **Laporan > Kinerja Kasir Pos**, **Laporan > Pergerakan Kas POS**, **Laporan > Varian Kas Pos**, **Laporan > Rekonsiliasi Pembayaran Pos**, **Laporan > Pajak Pos**, **Laporan > Audit Pengembalian Dana Pembatalan POS**, **Laporan > Tinjauan Void dan Refund di POS**, **Laporan > Audit Pos Override**, **Laporan > Audit Event POS**, **Laporan > Pesanan Tertahan**, **Laporan > KPI Keranjang**, **Laporan > Buku Harian**, **Laporan > Deposit Kasir**.
-
-## Bukti akhir
-Penjualan = uang laci + nontunai + setoran, dan jurnal penjualannya ada.
-
-## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Akun bawaan (**Point of Sale > Konfigurasi POS** pemetaan jurnal kasir): kas kasir, 1427 Kliring Pembayaran Online (QRIS), 4001 Penjualan, 2190 Utang Pajak (PPN Keluaran), 5010 Beban Pokok Penjualan, 1410 Persediaan Barang Dagang, 5541 Selisih Kas (Lebih/Kurang), 2113 Utang Deposit Kasir. **Periksa pemetaan dulu**; bila akun kas kasir memakai `1101 Kas dan Setara Kas` (induk) catat sebagai temuan. Angka memakai harga eceran yang **sudah termasuk PPN 11%** (atur di **Point of Sale > Konfigurasi POS**); bila harga belum termasuk pajak, tambahkan 11% dan hitung ulang kolom jurnal.
-
-### Satu shift Intan (ikuti persis agar kunci jawaban bab 24 cocok)
-| Langkah | Isi | Hitungan |
-| --- | --- | --- |
-| 3 Buka sesi | Modal awal 200.000 | |
-| 4 Penjualan tunai | Air mineral 20 botol @2.500 = 50.000; Keripik 25 bungkus @8.000 = 200.000; Jasa pasang 0,5 jam @200.000 = 100.000 | **350.000** tunai |
-| 4 Penjualan QRIS | Air mineral 60 botol @2.500 | **150.000** QRIS |
-| 4 Member | Satu transaksi atas nama member Silver (bab 3) | Poin atau cashback sesuai aturan yang diisi di bab 3 |
-| 6 Kas keluar | Beli es batu | 20.000 |
-| 6 Setoran | Setor ke pemilik | 300.000 |
-| 10 Tutup | Uang di laci dihitung 225.000 | Seharusnya 200.000 + 350.000 - 20.000 - 300.000 = **230.000**; selisih **-5.000** |
-
-### Jurnal yang harus terbentuk (saat sesi ditutup atau per transaksi sesuai mode)
 | Kejadian | Debit | Kredit |
 | --- | --- | --- |
-| Penjualan 500.000 (tunai 350.000 + QRIS 150.000), dasar 450.450 + PPN 49.550 | Kas kasir 350.000; 1427: 150.000 | 4001: 450.450; 2190: 49.550 |
-| Harga pokok: air 80 x 2.000 + keripik 25 x 1.920 = 208.000 (jasa tanpa stok) | 5010: 208.000 | 1410: 208.000 |
-| Kas keluar 20.000 | Beban sesuai alasan (mis. 5322 Beban Umum dan Administrasi) | Kas kasir |
-| Setoran 300.000 | Bank atau kas besar | Kas kasir |
-| Selisih -5.000 | 5541 Selisih Kas: 5.000 | Kas kasir: 5.000 |
+| Penjualan 500.000 (tunai 350.000 + QRIS 150.000) | 1102: 350.000; 1427: 150.000 | 4001: 450.450; 2190: 49.550 |
+| Harga pokok: air 80 × 2.000 + keripik 25 × 1.920 = **208.000** (jasa tanpa stok) | 5010: 208.000 | 1410: 208.000 |
+| Kas keluar 20.000 | Beban umum (mis. 5322) 20.000 | 1102: 20.000 |
+| Setoran 300.000 | Bank atau kas besar 300.000 | 1102: 300.000 |
+| Selisih −5.000 | 5541: 5.000 | 1102: 5.000 |
 
-### Cek silang
-**Laporan > Penutupan Harian Pos**: penjualan 500.000 = tunai 350.000 + nontunai 150.000; laci seharusnya 230.000; selisih -5.000. Stok air turun 80, keripik turun 25. Pada langkah 8, tiga transaksi offline senilai bebas masuk **sekali** (ID transaksi unik).
+## Coba salah
+| Isi | Hasil yang diharapkan |
+| --- | --- |
+| Ambil kas keluar **500.000** (melebihi isi laci) | Ditolak |
+| Jual setelah sesi ditutup | Ditolak |
+| Buka dua sesi untuk satu mesin kasir | Ditolak |
+| Pakai kode promo yang kuotanya sudah habis | Ditolak |
+| Intan membuka **Laporan > Margin Kotor** | Ditolak |
+
+## Periksa laporan dan dasbor
+**Dasbor > POS**, **Laporan > Penutupan Harian POS** (penjualan 500.000 = tunai 350.000 + nontunai 150.000; laci seharusnya 230.000; selisih −5.000), **Ringkasan Penjualan POS, Penjualan POS Berdasarkan Toko, Penjualan POS Berdasarkan Waktu, Kinerja Produk POS, Kinerja Kasir POS, Pergerakan Kas POS, Varian Kas POS, Rekonsiliasi Pembayaran POS, Pajak POS, Audit Pengembalian Dana Pembatalan POS, Tinjauan Void dan Refund di POS, Audit POS Override, Audit Event POS, Pesanan Tertahan, KPI Keranjang, Buku Harian, Deposit Kasir**.
+
+## Bukti akhir
+Penjualan = uang laci + nontunai + setoran, dan jurnal penjualannya ada. Stok air turun 80, keripik turun 25.

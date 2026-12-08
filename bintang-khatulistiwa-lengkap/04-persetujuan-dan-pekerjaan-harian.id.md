@@ -1,5 +1,7 @@
 # Bab 4. Siapa boleh memutuskan apa
 
+Akun: Dian (admin), Clara (pembelian, pemohon), Umar (keuangan, penyetuju). Sandi **Bintang#2026**.
+
 ## Target
 - Aturan persetujuan sesuai nilai.
 - Penyetuju tahu ada yang menunggu.
@@ -7,30 +9,28 @@
 
 ## Langkah
 
-| # | Menu dan isian | Hasil yang diharapkan |
-| --- | --- | --- |
-| 1 | **Alur dan ambang**<br>**Manajemen Cabang > Alur Persetujuan**, **Manajemen Cabang > Alur Persetujuan > Ubah Banyak**, **Manajemen Cabang > Batas Nominal Persetujuan** (di atas 10.000.000 dua tingkat). | nilai 9.999.999 satu tingkat, 10.000.001 dua tingkat. |
-| 2 | **Kotak persetujuan dan persetujuan cepat**<br>ajukan permintaan pembelian, cuti, dan klaim. Sebagai penyetuju buka **Persetujuan > Permintaan Persetujuan**; setujui dari daftar, tolak satu dengan alasan, minta revisi satu. | pemohon diberi tahu; tolak tanpa alasan ditolak sistem. |
-| 3 | **Halaman Hari Ini**<br>buka `today` dengan tiga akun berbeda. | tiap orang hanya melihat pekerjaannya; hilang setelah dikerjakan. |
-| 4 | **Notifikasi**<br>**Dasbor > Notifikasi**; buka tautannya. | mengantar tepat ke dokumen; teks tidak mentah. |
-| 5 | **Tingkat konfirmasi aksi**<br>hapus, setujui, balik jurnal, ubah status meja. | aksi berisiko meringkas dampaknya; tombol mati menyebut alasannya saat diarahkan. |
-| 6 | **Cara mengisi dan bantuan**<br>di halaman buat dokumen, buka panduan prasyarat dan "cara mengisi". Klik ikon tanda tanya. Jalankan tur halaman. | isi sesuai layar dan bahasa aktif. |
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
+| 1 | **Manajemen Cabang > Alur Persetujuan** dan **Batas Nominal Persetujuan** (Dian) | Alur **Permintaan Pembelian**: tingkat 1 peran **Pembelian**; tingkat 2 peran **Keuangan**. Batas nominal: di atas **10.000.000** wajib dua tingkat. Coba juga **Ubah Banyak** pada dua alur sekaligus. | Dokumen senilai **9.999.999** satu tingkat; **10.000.001** dua tingkat. |
+| 2 | **Pembelian > Permintaan Pembelian** (Clara) | Buat permintaan: barang **Air mineral**, jumlah **20 dus**, tujuan **Gudang Pusat**. Ajukan. | Status menunggu persetujuan; nomor berawalan PST. |
+| 3 | **Persetujuan > Permintaan Persetujuan** (Umar) | Setujui permintaan Clara dari daftar. Ajukan dua permintaan lagi dari Clara: **tolak** satu dengan alasan **Anggaran belum ada**; **minta revisi** satu dengan catatan **Kurangi jumlah**. Coba tolak tanpa alasan. | Clara diberi tahu; tolak tanpa alasan ditolak sistem. |
+| 4 | **Hari Ini** (Clara, Umar, Dian bergantian) | Buka halaman Hari Ini dengan tiga akun. | Tiap orang hanya melihat pekerjaannya; butir hilang setelah dikerjakan. |
+| 5 | **Dasbor > Notifikasi** (Clara) | Buka notifikasi persetujuan, klik tautannya. | Mengantar tepat ke dokumen; teks tidak mentah. |
+| 6 | Konfirmasi aksi (Dian) | Coba: hapus satu master, setujui dokumen, balik satu jurnal, ubah status satu meja. | Aksi berisiko menampilkan ringkasan dampak; tombol mati menyebut alasannya saat diarahkan. |
+| 7 | Halaman buat dokumen (Clara) | Buka **Pembelian > Pesanan Pembelian > Tambah**: lihat panel prasyarat dan "cara mengisi"; klik ikon **?**; jalankan tur halaman. | Isi sesuai layar dan bahasa aktif. |
 
 ## Coba salah
-| Isian | Hasil yang diharapkan |
+| Isi | Hasil yang diharapkan |
 | --- | --- |
-| Menyetujui buatan sendiri dengan pemisahan tugas aktif | ditolak |
-| Tingkat dua menyetujui lebih dulu | ditolak |
-| Ubah dokumen yang sudah disetujui | ditolak |
-| Ubah status lewat isian buatan sendiri | diabaikan; status hanya lewat alurnya |
-| Hapus dokumen yang sudah berdampak | ditolak |
-| Matikan alur saat ada dokumen menunggu | dokumen tidak macet selamanya |
+| Clara menyetujui permintaan buatannya sendiri (pemisahan tugas aktif) | Ditolak |
+| Penyetuju tingkat 2 menyetujui sebelum tingkat 1 | Ditolak |
+| Ubah dokumen yang sudah disetujui | Ditolak |
+| Kirim status lewat isian buatan sendiri | Diabaikan; status hanya lewat alurnya |
+| Hapus dokumen yang sudah berdampak | Ditolak |
+| Matikan alur saat ada dokumen menunggu | Dokumen tidak macet selamanya |
 
-## Cek laporan dan dasbor
-| Halaman | Periksa |
-| --- | --- |
-| **Laporan > Turnaround Persetujuan** | lama persetujuan cocok dengan uji tadi |
-| **Dasbor > Karyawan** | ringkasan milik pribadi |
+## Periksa halaman
+**Laporan > Turnaround Persetujuan** (lama persetujuan cocok dengan uji tadi); **Dasbor > Karyawan** (ringkasan milik pribadi).
 
 ## Bukti akhir
-Satu dokumen bisa diceritakan lengkap: siapa membuat, siapa menyetujui, kapan, dan apa catatannya.
+Satu dokumen bisa diceritakan lengkap: siapa membuat, siapa menyetujui, kapan, dan catatannya.

@@ -1,5 +1,7 @@
 # Bab 13. Akhir bulan: gaji, pinjaman, disiplin, kinerja
 
+Akun: Nadia (penggajian; beri peran SDM, **nadia@bintang.test**), Maya (SDM), Okta (karyawan), Umar (keuangan). Syarat: bab 12 selesai (Okta karyawan, PTKP **TK/0**, gaji pokok 6.000.000). Bila langkah 6 dan lembur memakai selisih kas −5.000 dari bab 10, bab 10 harus selesai.
+
 ## Target
 - Satu slip cocok dengan hitungan tangan.
 - Disiplin berjalan berurutan.
@@ -7,74 +9,49 @@
 
 ## Langkah
 
-| # | Menu dan isian | Hasil yang diharapkan |
-| --- | --- | --- |
-| 1 | **Aturan gaji**<br>**SDM > Komponen Gaji**, **SDM > Pengaturan BPJS**, **SDM > Referensi Pajak Penggajian**, **SDM > Konfigurasi Jurnal Penggajian**. | - |
-| 2 | **Pinjaman**<br>**SDM > Jenis Pinjaman**, **SDM > Pinjaman Saya**, **SDM > Pinjaman Karyawan**: 3.000.000 dicicil 10. | - |
-| 3 | **Klaim biaya dan perjalanan**<br>**SDM > Jenis Klaim Biaya**, **SDM > Tarif Perjalanan Bisnis**, **SDM > Klaim Pengeluaran Saya**, **SDM > Klaim Biaya**. | - |
-| 4 | **Proses gaji**<br>**SDM > Periode Penggajian**, **SDM > Slip Gaji**, **SDM > Slip Gaji Saya**. Pokok 6.000.000 + makan 500.000 + klaim 150.000 - cicilan 300.000, dikurangi pajak dan BPJS. | cocok dengan hitungan tangan; absensi terkunci setelah diproses. |
-| 5 | **THR dan bukti potong**<br>**SDM > Periode Thr**, **SDM > Sertifikat Pajak Karyawan**. | - |
-| 6 | **Pelanggaran dan sanksi**<br>**SDM > Jenis Pelanggaran**, **SDM > Tingkat Keparahan Pelanggaran**, **SDM > Tingkat Sanksi**, **SDM > Konfigurasi Pelanggaran**, **SDM > Aturan Eskalasi Pelanggaran**, **SDM > Cakupan Pelaporan Pelanggaran**, **SDM > Pemetaan Sumber Pelanggaran**, **SDM > Pelanggaran Penyelesaian Pemetaan**; kasus di **SDM > Pelanggaran Karyawan**, **SDM > Dengar Pendapat Pelanggaran**, **SDM > Sanksi Karyawan**, **SDM > Pelanggaran Saya**. | selisih kas kasir (bab 10) atau selisih opname (bab 6) bisa menjadi draf pelanggaran; surat sanksi PDF terbit. |
-| 7 | **Penilaian kinerja**<br>**SDM > Pengaturan KPI**, **Manajemen Cabang > Kpi Criteria**, **SDM > Kpi Indicators**, **SDM > Kpi Plans**, **SDM > Kpi Assignments**, **SDM > Kpi Goals**, **SDM > Umpan Balik KPI**, **SDM > Kpi Ticket Ratings**, **SDM > Hasil KPI**, **SDM > Hasil KPI Saya**, **SDM > Kpi Development Plans**. | - |
-| 8 | **Sasaran bertingkat**<br>**SDM > Okr Cycles**, **SDM > Okr Objectives**, **SDM > OKR Saya**: check-in dan sumber angka otomatis. | - |
-| 9 | **Karier dan pelatihan**<br>**SDM > Kompetensi**, **SDM > Penilaian Kompetensi**, **SDM > Jalur Karier**, **SDM > Profil Promosi**, **SDM > Rekomendasi Promosi**, **SDM > Kursus**, **SDM > Course Sessions**, **SDM > Penugasan Kursus** (berkas materi, **BARU**), **SDM > Kursus Saya**, **SDM > Anggaran Pelatihan**, **SDM > Arsip pelatihan**. | - |
-| 10 | **Survei**<br>**SDM > Survei** (bagian, aturan tampil, duplikat), **SDM > Survei Saya**. | hasil menjaga kerahasiaan penjawab; kelompok terlalu kecil tidak membuka identitas. |
-| 11 | **Offboarding**<br>keluarkan satu karyawan; periksa semua butir . | - |
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
+| 1 | **SDM > Komponen Gaji**, **Pengaturan BPJS**, **Referensi Pajak Penggajian**, **Konfigurasi Jurnal Penggajian** (Nadia) | Komponen: **Gaji pokok 6.000.000** (tetap), **Tunjangan makan 500.000** (tetap, kena pajak). BPJS karyawan: **Kesehatan 1%**, **JHT 2%**, **JP 1%** dari gaji pokok. Referensi pajak: tarif efektif bulanan kategori **TK/0**. Pemetaan jurnal: Beban gaji **5501**, Utang gaji **2108**, Utang PPh 21 **2109**, Utang BPJS **2110**, Potongan lain **2111**, bank transfer **1103** (bukan induk 1101). | Tersimpan; pemetaan sesuai. |
+| 2 | **SDM > Jenis Pinjaman**, **Pinjaman Karyawan**, **Pinjaman Saya** | Jenis **Pinjaman karyawan**, tanpa bunga. Pinjaman Okta **3.000.000**, cicilan **10 bulan** = **300.000 per bulan**. Setujui. | Jadwal 10 cicilan; Okta melihatnya di Pinjaman Saya. |
+| 3 | **SDM > Jenis Klaim Biaya**, **Tarif Perjalanan Bisnis**, **Klaim Pengeluaran Saya**, **Klaim Biaya** | Jenis **Transport**, dibayar lewat gaji. Tarif perjalanan: **Bandung–Jakarta 150.000**. Okta mengajukan klaim **150.000**; Maya menyetujui. | Klaim 150.000 disetujui dan akan ikut slip. |
+| 4 | **SDM > Periode Penggajian**, **Slip Gaji**, **Slip Gaji Saya** (Nadia) | Buat periode gaji **bulan ini**, proses untuk Okta. Setujui, lalu posting. | Slip Okta sesuai tabel di bawah; absensi terkunci setelah diproses; Okta melihat slipnya sendiri. |
+| 5 | **SDM > Periode THR**, **Sertifikat Pajak Karyawan** | Periode THR: gaji pokok 1 bulan, proporsional masa kerja. Terbitkan sertifikat pajak untuk Okta. | THR Okta (masa kerja 1 bulan) = 1/12 × 6.000.000 = **500.000**. Sertifikat tampil. |
+| 6 | **SDM > Jenis Pelanggaran**, **Tingkat Keparahan Pelanggaran**, **Tingkat Sanksi**, **Konfigurasi Pelanggaran**, **Pemetaan Sumber Pelanggaran**, **Pelanggaran Karyawan**, **Dengar Pendapat Pelanggaran**, **Sanksi Karyawan**, **Pelanggaran Saya** | Jenis **Selisih kas**; keparahan **Ringan**; sanksi **Teguran lisan**. Petakan sumber **selisih kas kasir** ke jenis Selisih kas. Dari selisih kas **−5.000** (bab 10) buat draf pelanggaran untuk Intan, proses, terbitkan sanksi. Ajukan **banding** lalu coba terbitkan sanksi berikutnya. | Surat sanksi **PDF terbit**. Sanksi saat banding tertunda **ditolak**. Intan melihatnya di Pelanggaran Saya. |
+| 7 | **SDM > Pengaturan KPI**, **KPI Plans**, **KPI Assignments**, **KPI Goals**, **Umpan Balik KPI**, **Hasil KPI**, **Hasil KPI Saya**, **KPI Development Plans** | Rencana **Operator**: **Kehadiran bobot 40%** (skor **90**), **Hasil produksi tanpa cacat bobot 40%** (skor **80**), **Penilaian tiket bobot 20%** (skor **100**). Tetapkan ke Okta. Coba bobot total **99%** (harus ditolak). Isi umpan balik dan satu rencana pengembangan. | Skor akhir 36 + 32 + 20 = **88**. Bobot 99% ditolak. |
+| 8 | **SDM > OKR Cycles**, **OKR Objectives**, **OKR Saya** | Siklus **Kuartal ini**. Sasaran **Susut produksi di bawah 5%**; angka kunci otomatis dari **Laporan > Sisa Bahan Dan Hasil** (5 dari 100 = **5%**). Check-in Okta. | Check-in memperbarui otomatis. |
+| 9 | **SDM > Kompetensi**, **Penilaian Kompetensi**, **Jalur Karier**, **Profil Promosi**, **Rekomendasi Promosi**, **Kursus**, **Course Sessions**, **Penugasan Kursus**, **Kursus Saya**, **Anggaran Pelatihan**, **Arsip Pelatihan** | Kompetensi **Kerja sama tim**. Jalur karier **Operator → Penyelia Produksi**. Kursus **K3 Dasar** (satu sesi, berkas materi PDF terlampir), tugaskan ke Okta. Anggaran pelatihan **5.000.000**. | Okta melihat kursus di Kursus Saya dan membuka berkas; anggaran berkurang saat dipakai. |
+| 10 | **SDM > Survei**, **Survei Saya** | Survei **Kepuasan Kerja**: dua bagian, satu pertanyaan tampil hanya bila jawaban sebelumnya **Tidak puas**; duplikatkan survei. Isi sebagai Okta. | Hasil merahasiakan penjawab; kelompok terlalu kecil tidak membuka identitas. |
+| 11 | **SDM > Perintah Lembur** | Nyalakan fitur **Perintah Lembur** di **Manajemen Cabang > Fitur yang Dipakai**. Perintah lembur Okta **2 jam** (hari Sabtu), disetujui atasan. Absensi hari itu **18.00–20.30** (2,5 jam). | Jam lembur yang dihitung hanya **2 jam**; 0,5 jam sisanya tidak dibayar kecuali perintah diubah. |
+| 12 | **SDM > Siklus Hidup Karyawan** (offboarding) | **Kerjakan setelah bab 15 selesai** (Okta masih dipakai di bab 14 dan 15). Keluarkan Okta akhir bulan: alat kembali, akun nonaktif, gaji akhir, surat. | Semua butir offboarding selesai. |
 
-## Coba salah
-| Isian | Hasil yang diharapkan |
-| --- | --- |
-| Gaji tanpa status PTKP | ditolak |
-| Bayar sebelum disetujui | ditolak |
-| Sanksi saat banding tertunda | ditolak |
-| Bobot penilaian 99% | ditolak |
-| Karyawan membuka slip orang lain | ditolak |
-| Lembur melebihi perintah yang disetujui | jam di atas perintah tidak dihitung (**SDM > Perintah Lembur**, fitur `overtime_orders`) |
-
-## Cek laporan dan dasbor
-**Laporan > Daftar Penggajian**, **Laporan > Iuran BPJS**, **Laporan > Rekap Pph21**, **Laporan > Pph21 Tahunan**, **Laporan > Register THR**, **Laporan > Saldo Pinjaman Karyawan**, **Laporan > Daftar Klaim Beban**, **Laporan > Pengecualian Biaya**, **Laporan > Ringkasan Pelanggaran**, **Laporan > Distribusi Skor KPI**.
-
-## Bukti akhir
-Total register gaji = jurnal gaji = uang yang ditransfer + potongan terutang.
-
-## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Akun bawaan (**SDM > Konfigurasi Jurnal Penggajian**): 5501 Beban Gaji, 2108 Utang Gaji, 2109 Utang PPh 21, 2110 Utang BPJS, 2111 Utang Potongan Karyawan Lainnya, kas atau bank untuk transfer (periksa pemetaan; bila mengarah ke induk `1101`, catat sebagai temuan). Karyawan uji: Okta (bab 12), PTKP TK/0.
-
-### Pengaturan yang harus diisi dulu
-| Pengaturan | Nilai uji |
-| --- | --- |
-| Komponen | Gaji pokok 6.000.000 (tetap); Tunjangan makan 500.000 (tetap, kena pajak) |
-| BPJS karyawan | Kesehatan 1%, JHT 2%, JP 1% dari gaji pokok |
-| Pinjaman | Jenis "Pinjaman karyawan", 3.000.000 dicicil 10 bulan, tanpa bunga = **300.000 per bulan** |
-| Klaim biaya | Jenis "Transport" disetujui 150.000 (dibayar lewat gaji) |
-| PPh 21 | Ikuti **SDM > Referensi Pajak Penggajian** (tarif efektif bulanan menurut kategori TK/0) |
-
-### Hitungan tangan slip Okta (bulan pertama)
+### Slip Okta bulan pertama
 | Baris | Hitungan | Nilai |
 | --- | --- | --- |
 | Pendapatan | 6.000.000 + 500.000 + klaim 150.000 | 6.650.000 |
-| BPJS karyawan | (1% + 2% + 1%) x 6.000.000 | 240.000 |
-| PPh 21 | Tarif efektif kategori A untuk bruto 6.500.000 (1% bila tabel referensi sesuai) | 65.000 (catat angka tabel Anda bila berbeda) |
+| BPJS karyawan | (1% + 2% + 1%) × 6.000.000 | 240.000 |
+| PPh 21 | Tarif efektif kategori A untuk bruto 6.500.000 (1% bila tabel sesuai; catat angka tabel Anda bila beda) | 65.000 |
 | Cicilan pinjaman | | 300.000 |
-| **Dibawa pulang** | 6.650.000 - 240.000 - 65.000 - 300.000 | **6.045.000** |
+| **Dibawa pulang** | 6.650.000 − 240.000 − 65.000 − 300.000 | **6.045.000** |
 
-### Jurnal yang harus terbentuk saat periode gaji diposting
+### Jurnal saat periode gaji diposting
 | Debit | Kredit |
 | --- | --- |
-| 5501 Beban Gaji 6.500.000; beban klaim 150.000 | 2108 Utang Gaji 6.045.000; 2110 Utang BPJS 240.000; 2109 Utang PPh 21 65.000; 2111 Potongan lain (cicilan) 300.000 |
-Total debit 6.650.000 = total kredit 6.650.000. Bagian BPJS perusahaan (bila diatur) menambah beban dan utang BPJS terpisah. Transfer gaji: Dr 2108 6.045.000 / Cr bank 1103.
+| 5501 Beban Gaji 6.500.000; beban klaim 150.000 | 2108 Utang Gaji 6.045.000; 2110 Utang BPJS 240.000; 2109 Utang PPh 21 65.000; 2111 Potongan lain 300.000 |
 
-### Nilai bab lain
-| Langkah | Nilai |
+Total debit 6.650.000 = total kredit 6.650.000. Transfer gaji: Dr 2108 6.045.000 / Cr 1103.
+
+## Coba salah
+| Isi | Hasil yang diharapkan |
 | --- | --- |
-| 5 THR | THR 1 bulan gaji pokok setelah masa kerja 12 bulan; untuk Okta yang baru, proporsional: masa kerja 1 bulan = 1/12 x 6.000.000 = 500.000 |
-| 6 Pelanggaran | Draf dari selisih kas -5.000 (bab 10): jenis "Selisih kas", tingkat Ringan, sanksi Teguran lisan; surat sanksi PDF terbit; banding menahan sanksi berikutnya |
-| 7 KPI | Rencana "Operator": Kehadiran 40% (skor 90), Hasil produksi tanpa cacat 40% (skor 80), Penilaian tiket 20% (skor 100); bobot total harus 100% | Skor akhir 36 + 32 + 20 = **88** |
-| 8 OKR | Sasaran "Susut produksi di bawah 5%", angka kunci dari **Laporan > Sisa Bahan Dan Hasil** (5 dari 100 = 5%); check-in memperbarui otomatis |
-| 11 Keluar | Okta keluar akhir bulan: semua butir offboarding (alat kembali, akun nonaktif, gaji akhir, surat) selesai |
+| Proses gaji karyawan yang status PTKP-nya kosong | Ditolak |
+| Bayar gaji sebelum disetujui | Ditolak |
+| Terbitkan sanksi saat banding tertunda | Ditolak |
+| Bobot penilaian total **99%** | Ditolak |
+| Okta membuka slip karyawan lain | Ditolak |
+| Lembur 2,5 jam padahal perintah 2 jam | Hanya 2 jam dihitung |
 
-### Lembur (fitur baru, rencana 37)
-Aktifkan `overtime_orders` di Fitur yang dipakai. Buat perintah lembur Okta 2 jam (tanggal Sabtu), disetujui atasan. Absensi mencatat 18.00 sampai 20.30 (2,5 jam). **Harus:** jam lembur yang dihitung hanya 2 jam sesuai perintah; 0,5 jam sisanya tidak dibayar kecuali perintah diubah.
+## Periksa laporan dan dasbor
+**Laporan > Daftar Penggajian** (total = jumlah jurnal gaji), **Iuran BPJS**, **Rekap PPh21** (memuat 65.000), **PPh21 Tahunan**, **Register THR**, **Saldo Pinjaman Karyawan** (Okta sisa **2.700.000** setelah satu cicilan), **Daftar Klaim Beban**, **Pengecualian Biaya**, **Ringkasan Pelanggaran**, **Distribusi Skor KPI**.
 
-### Cek silang
-**Laporan > Daftar Penggajian** total = jumlah jurnal gaji; **Laporan > Saldo Pinjaman Karyawan** Okta sisa 2.700.000 setelah satu cicilan; **Laporan > Rekap Pph21** memuat 65.000.
+## Bukti akhir
+Total register gaji = jurnal gaji = uang yang ditransfer + potongan terutang.

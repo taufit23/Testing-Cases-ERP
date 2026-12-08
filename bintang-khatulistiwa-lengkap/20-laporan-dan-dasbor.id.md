@@ -1,42 +1,28 @@
 # Bab 20. Pak Hendra ingin tahu keadaannya
 
+Akun: Pak Hendra (**hendra@mail.com**), Intan (kasir, untuk uji hak data). Syarat: bab 5 sampai 19 selesai; angka di bawah mengikutinya, jadi bila ada bab yang dilewati selisihnya bukan temuan.
+
 ## Target
-- Tiga pertanyaan itu terjawab dalam dua menit.
+- Tiga pertanyaan terjawab dalam dua menit.
 - Satu angka sama di semua layar.
 
 ## Langkah
 
-| # | Menu dan isian | Hasil yang diharapkan |
-| --- | --- | --- |
-| 1 | **Jawab tiga pertanyaan**<br>`today`, **Laporan > Laporan Laba Rugi**, **Laporan > Prakiraan Kas**, **Laporan > Umur Piutang**. Catat waktunya. | - |
-| 2 | **Cocokkan satu angka**<br>omzet dari dasbor, laporan, buku besar, Excel, PDF. | - |
-| 3 | **Saringan**<br>tanggal tepi, kosong, terbalik; saringan tanggal di dasbor. | - |
-| 4 | **Pilih kolom dan simpan tampilan**<br>simpan satu tampilan, bagikan ke cabang. | orang tanpa izin data itu tidak ikut melihat isinya. |
-| 5 | **Laporan buatan sendiri dan terjadwal**<br>**Laporan > Laporan Kustom**, **Laporan > Laporan Kustom > Pembuat Laporan**; jadwalkan ke emailmu. | PDF terkirim; hanya data yang boleh kamu lihat. |
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
+| 1 | **Hari Ini**, **Laporan > Laporan Laba Rugi**, **Prakiraan Kas**, **Umur Piutang** | Jawab sambil menghitung waktu: **(a) untung bulan ini berapa**, **(b) kas berapa**, **(c) siapa yang menunggak**. Rentang: bulan ini. | Ketiganya terjawab dalam **2 menit**. Laba rugi: pendapatan = penjualan bersih bab 8, 10, 15, 16 (tanpa PPN); laba = pendapatan − HPP − beban; sama dengan **Dasbor > Akunting**. Kas: awal bank 20.000.000 + kas 5.000.000 (bab 3) ditambah mutasi bab 5–19. Umur Piutang: jumlah = saldo 1121; Toko Makmur sesuai bab 8 (**3.008.100** sebelum dibayar; setelah bayar 3.052.500 dan retur sesuai riwayat). |
+| 2 | **Dasbor > Penjualan**, **Laporan > Analisis Penjualan**, **Akunting > Buku Besar** (akun 4001), Excel, PDF | Ambil angka **omzet bulan ini** dari lima tempat: dasbor, laporan, buku besar akun **4001**, ekspor **Excel**, ekspor **PDF**. | Angka **sama**. Selisih 1 rupiah = Ringan; beda ribuan = Sedang. |
+| 3 | Saringan tanggal (dasbor dan laporan) | Uji: **01-01-2026 s.d. 31-12-2026** penuh; tanggal **akhir sebelum awal** (31-01 s.d. 01-01); rentang **tanpa data** (01-01-2020 s.d. 31-01-2020). | Rentang terbalik ditolak dengan pesan jelas; rentang kosong menampilkan **nol**, bukan galat. |
+| 4 | Tampilan laporan (pilih kolom, simpan tampilan) | Di **Laporan > Analisis Penjualan** pilih kolom **Tanggal, Pelanggan, Total**, simpan tampilan **Ringkas Hendra**, bagikan ke cabang **Toko dan Dapur**. Buka sebagai pengguna Toko tanpa izin data itu. | Orang tanpa izin data itu tidak ikut melihat isinya. |
+| 5 | **Laporan > Laporan Kustom**, **Pembuat Laporan** | Laporan **Penjualan per Pelanggan**: sumber **Penjualan**, kolom **Pelanggan, Total**, urut Total menurun. Jadwalkan **setiap hari 07.00** ke **emailmu**, format PDF. Coba menambah kolom gaji sebagai Intan. | PDF terkirim, hanya berisi data yang boleh dilihat pemilik jadwal; kolom gaji tidak tersedia bagi Intan. |
+| 6 | **Dasbor** (semua) | Buka berurutan: **Dasbor** utama, **Penjualan, Pembelian, Persediaan, Akunting, SDM**. Buka halaman beranda **index**. | Tiap dasbor tampil tanpa galat; beranda mengarahkan sesuai peran. |
 
 ## Coba salah
-| Isian | Hasil yang diharapkan |
+| Isi | Hasil yang diharapkan |
 | --- | --- |
-| Peran tanpa hak gaji membuat laporan gaji sendiri | kolomnya tidak tersedia |
-| Pengguna cabang Toko meminta data cabang lain | ditolak |
-| Jadwal milik karyawan yang sudah keluar | berhenti |
-
-## Cek laporan dan dasbor
-Setiap dasbor: `dashboard`, **Dasbor > Penjualan**, **Dasbor > Pembelian**, **Dasbor > Persediaan**, **Dasbor > Akunting**, **Dasbor > Hrm**. Laporan lain sudah disapu di tiap bab; halaman berandanya `index` harus mengarahkan sesuai peran.
+| Intan (tanpa hak gaji) membuat laporan gaji sendiri | Kolom gaji tidak tersedia |
+| Pengguna cabang Toko meminta data cabang Lapangan | Ditolak |
+| Jadwal laporan milik karyawan yang sudah keluar (Okta) | Berhenti |
 
 ## Bukti akhir
-Pak Hendra menjawab sendiri tanpa bertanya.
-
-## Rincian angka dan pencocokan (dipakai saat menguji)
-Bab ini membaca angka dari bab 5-19. Semua angka harus sama dengan 24-angka-acuan; bila bab sebelumnya dilewati, angkanya ikut berbeda dan itu bukan temuan.
-
-| Pertanyaan Pak Hendra | Layar | Harus |
-| --- | --- | --- |
-| Untung bulan ini | **Laporan > Laporan Laba Rugi** | Pendapatan = penjualan bersih bab 8, 10, 15, 16 (tanpa PPN); laba = pendapatan - HPP - beban. Sama dengan **Dasbor > Akunting** |
-| Kas berapa | **Laporan > Prakiraan Kas**, **Laporan > Arus Kas** | Saldo kas+bank awal = bank 20.000.000 + kas 5.000.000 (bab 3), ditambah mutasi bab 5-19 |
-| Siapa nunggak | **Laporan > Umur Piutang** | Termasuk faktur awal bab 3 (bila diisi lewat Pemandu Persiapan); jumlah = saldo 1121; Toko Makmur sesuai bab 8 |
-| Piutang pihak (uang muka/lebih bayar) | **Laporan > Umur Piutang**, buku besar | Uang muka pihak muncul sebagai kredit, bukan mengurangi faktur lain tanpa alokasi |
-
-Pencocokan omzet (LP-01): angka yang sama dari `today`, dasbor, laporan, buku besar akun 4001, Excel, PDF. Selisih satu rupiah = Ringan; beda ribuan = Sedang.
-Saringan (LP-02): 1 Jan - 31 Des penuh; tanggal akhir sebelum awal ditolak dengan pesan jelas; rentang kosong menampilkan nol, bukan galat.
-Hak data: laporan buatan sendiri tidak pernah menambah akses; PDF terjadwal hanya berisi yang boleh dilihat pemilik jadwal.
+Pak Hendra menjawab ketiga pertanyaan sendiri tanpa bertanya; omzet sama di dasbor, laporan, buku besar, Excel, dan PDF.

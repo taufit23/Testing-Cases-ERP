@@ -1,49 +1,41 @@
 # Bab 15. Qonita mengerjakan proyek pemasangan
 
+Akun: Qonita (manajer proyek, **qonita@bintang.test**; beri peran Proyek), Okta (teknisi), Galuh (anggota), dua staf lain (pakai Bayu dan Edo). Sandi **Bintang#2026**. Cabang **Lapangan** atau Pusat.
+
 ## Target
 - Setiap jam ditagih tepat sekali.
 - Margin proyek diketahui.
 
 ## Langkah
 
-| # | Menu dan isian | Hasil yang diharapkan |
-| --- | --- | --- |
-| 1 | **Pengaturan**<br>**Proyek dan tugas > Konfigurasi**, **Proyek dan tugas > Peran**, **Proyek dan tugas > Jenis tugas**, **Proyek dan tugas > Alur kerja**, **Proyek dan tugas > Kolom Kustom**, **Proyek dan tugas > Label** (templat dan dua bahasa, **BARU**), **Proyek dan tugas > Kartu Tarif**, **Proyek dan tugas > Kebijakan SLA**, **Proyek dan tugas > Template**, **Proyek dan tugas > Aturan Otomasi**, **Proyek dan tugas > Webhook**, **Proyek dan tugas > Koneksi SCM**. | - |
-| 2 | **Rencana**<br>**Proyek dan tugas > Proyek**, **Proyek dan tugas > Tugas**, **Proyek dan tugas > Papan**, **Proyek dan tugas > Linimasa**, **Proyek dan tugas > Kalender**, **Proyek dan tugas > Rilis**, **Proyek dan tugas > Alokasi**, **Proyek dan tugas > Beban kerja**. | - |
-| 3 | **Kerja dan waktu**<br>**Proyek > Tugas Saya**, **Proyek dan tugas > Catatan waktu**, **Proyek > Catatan Waktu > Mingguan**; ajukan dan setujui. | - |
-| 4 | **Tagih**<br>jam minimum per entri, lembur, markup per kategori, tagih ulang biaya, tambahan anggaran, jurnal pekerjaan dalam proses, persetujuan klien lewat portal proyek.<br>Data: 10 jam x 200.000 = 2.000.000; biaya 1.000.000 + markup 10% = 1.100.000. | total 3.100.000 sebelum pajak; jam yang sudah ditagih tidak bisa ditagih lagi. |
-| 5 | **Peringatan dan jurnal**<br>lampaui anggaran jam; **Proyek dan tugas > Jurnal yang Ditahan**. | peringatan muncul. |
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
+| 1 | **Proyek dan tugas > Konfigurasi**, **Proyek dan tugas > Peran**, **Kartu Tarif** | Pemetaan jurnal: Piutang **1121**, Pendapatan jasa **4001**, PPN Keluaran **2190** (periksa dan catat bila beda). Peran: **Teknisi**, **Penyelia**. Kartu tarif: Teknisi tarif tagih **200.000 per jam**, tarif biaya internal **100.000 per jam**; jam minimum per entri **0,5 jam**; markup biaya **10%**. | Tersimpan. |
+| 2 | **Proyek dan tugas > Jenis Tugas**, **Alur Kerja**, **Label**, **Kebijakan SLA**, **Template** | Jenis tugas **Pemasangan**. Alur kerja **Baru → Dikerjakan → Selesai**. Label **Mendesak** (id) / **Urgent** (en). SLA **Respons 4 jam**. Templat proyek **Instalasi Standar**. (Kolom Kustom, Aturan Otomasi, Webhook, Koneksi SCM: buka layarnya, tambah satu contoh bila mau, tidak wajib.) | Tersimpan; label tampil dua bahasa. |
+| 3 | **Proyek dan tugas > Proyek**, **Tugas**, **Alokasi** | Proyek **Pemasangan Instalasi Toko Makmur**: klien **Toko Makmur**, durasi **2 bulan**, anggaran **60 jam**. Anggota: **Okta, Galuh, Bayu, Edo**. Tugas **A** (**4 jam**), tugas **B** (**6 jam**) dengan **B bergantung pada A**. Alokasikan Okta ke kedua tugas. Lihat **Papan**, **Linimasa**, **Kalender**, **Rilis**, **Beban Kerja**. | Tugas B baru bisa dimulai setelah A selesai; papan dan linimasa tampil. |
+| 4 | **Proyek > Tugas Saya**, **Catatan Waktu**, **Catatan Waktu > Mingguan** (Okta, lalu Qonita) | Okta mencatat **4 jam di tugas A** dan **6 jam di tugas B**, ajukan; Qonita (penyelia) **menyetujui**. | Total **10 jam**. |
+| 5 | **Proyek dan tugas > Faktur Proyek** (tagih) | Tagih jam: **10 × 200.000 = 2.000.000**. Tagih ulang biaya material **1.000.000 + markup 10% = 1.100.000**. Kirim ke klien lewat portal proyek untuk persetujuan. PPN 11%. | Subtotal **3.100.000**; PPN **341.000**; total **3.441.000**. Jam yang sudah ditagih tidak bisa ditagih lagi (tombol tagih ulang menolak). |
+| 6 | **Proyek dan tugas > Catatan Waktu**, **Jurnal yang Ditahan** | Catat **52 jam** tambahan (total 62 jam). Lihat Jurnal yang Ditahan. | Peringatan **melewati anggaran 60 jam** muncul. |
 
-## Coba salah
-| Isian | Hasil yang diharapkan |
-| --- | --- |
-| Ketergantungan berputar | ditolak |
-| Ubah waktu yang sudah disetujui | ditolak |
-| Faktur proyek mata uang asing | ditolak bila belum didukung |
-| Hapus status atau orang yang dipakai | ditolak |
-
-## Cek laporan dan dasbor
-**Proyek > Dasbor**, **Proyek dan tugas > Laporan**, **Dasbor > Proyek**, **Laporan > Kemajuan Proyek**, **Laporan > Umur Penagihan Proyek**, **Laporan > Beban Kerja Tugas**.
-
-## Bukti akhir
-Margin = tagihan - biaya, dan cocok dengan buku besar.
-
-## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Akun bawaan (**Proyek dan tugas > Konfigurasi** dan pemetaan jurnal): 1121 Piutang Usaha, pendapatan jasa (4001 Penjualan atau akun jasa yang dipetakan), 2190 Utang Pajak (PPN Keluaran), pekerjaan dalam proses bila dinyalakan. **Periksa pemetaan dulu.**
-
-| Langkah | Isi | Hitungan |
-| --- | --- | --- |
-| 1 Pengaturan | Peran: Teknisi, Penyelia. Rate card (tarif tagih) Teknisi **200.000 per jam**; tarif biaya internal Teknisi **100.000 per jam**; jam minimum per entri 0,5 jam; markup biaya 10% | |
-| 2 Rencana | Proyek "Pemasangan Instalasi Toko Makmur", klien Toko Makmur, 2 bulan, 4 anggota (Okta, Galuh, dua staf), anggaran 60 jam, tugas A (4 jam) dan B (6 jam) dengan B bergantung pada A | |
-| 3 Waktu | Okta mencatat 4 jam di A dan 6 jam di B, diajukan lalu disetujui Penyelia | Total 10 jam |
-| 4 Tagih | Jam: 10 x 200.000 = 2.000.000. Biaya material yang ditagih ulang 1.000.000 + markup 10% = 1.100.000 | Subtotal **3.100.000**; PPN 11% = 341.000; total **3.441.000** |
-| 5 Peringatan | Catat 52 jam lagi sehingga total 62 jam melewati anggaran 60 | Peringatan melewati anggaran jam muncul |
-
-### Jurnal yang harus terbentuk
+### Jurnal
 | Kejadian | Debit | Kredit |
 | --- | --- | --- |
-| Faktur proyek | 1121: 3.441.000 | Pendapatan jasa: 3.100.000; 2190: 341.000 |
-| Biaya jam internal (bila jurnal pekerjaan dalam proses dinyalakan) | Pekerjaan dalam proses atau beban: 10 x 100.000 = 1.000.000 | Beban gaji dialokasikan atau akun alokasi: 1.000.000 |
+| Faktur proyek | 1121: 3.441.000 | Pendapatan jasa 3.100.000; 2190: 341.000 |
+| Biaya jam internal (bila jurnal pekerjaan dalam proses menyala) | Pekerjaan dalam proses atau beban: 10 × 100.000 = 1.000.000 | Alokasi beban gaji: 1.000.000 |
 
 ### Margin
-Tagihan jasa dan biaya 3.100.000 - biaya internal jam 1.000.000 - biaya material 1.000.000 = **1.100.000** (35,5% dari 3.100.000). Angka ini harus sama dengan **Laporan > Kemajuan Proyek** dan dengan selisih akun pendapatan dan beban proyek di buku besar. Jam yang sudah masuk faktur tidak bisa ditagih lagi (tombol tagih ulang menolak).
+Tagihan jasa dan biaya **3.100.000** − biaya internal jam **1.000.000** − biaya material **1.000.000** = **1.100.000** (35,5% dari 3.100.000). Harus sama dengan **Laporan > Kemajuan Proyek** dan dengan selisih akun pendapatan dan beban proyek di buku besar.
+
+## Coba salah
+| Isi | Hasil yang diharapkan |
+| --- | --- |
+| Buat ketergantungan berputar (A butuh B, B butuh A) | Ditolak |
+| Ubah catatan waktu yang sudah disetujui | Ditolak |
+| Faktur proyek berkurs asing (USD) | Ditolak bila belum didukung |
+| Hapus status alur kerja atau anggota yang sedang dipakai | Ditolak |
+
+## Periksa laporan dan dasbor
+**Proyek > Dasbor**, **Proyek dan tugas > Laporan**, **Dasbor > Proyek**, **Laporan > Kemajuan Proyek**, **Umur Penagihan Proyek**, **Beban Kerja Tugas**.
+
+## Bukti akhir
+Margin proyek **1.100.000** = tagihan − biaya, dan cocok dengan buku besar.

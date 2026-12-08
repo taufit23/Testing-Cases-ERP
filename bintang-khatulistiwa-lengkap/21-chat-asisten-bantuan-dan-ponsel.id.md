@@ -1,5 +1,7 @@
 # Bab 21. Cara orang berbicara dan dibantu
 
+Akun: Jaka (kepala toko, **jaka@bintang.test**), Clara (pembelian), Maya (SDM), Dian (admin), dan kamu sebagai penyedia. Sandi **Bintang#2026**. Prasyarat: paket klien punya fitur **Live Chat**, modul **Obrolan** aktif, dan **Obrolan > Pengaturan** dinyalakan di cabang (bab 2 langkah 13); setelah deploy, penyedia menjalankan penyelarasan paket.
+
 ## Target
 - Chat tidak membocorkan dokumen.
 - Asisten tidak melampaui izin.
@@ -7,36 +9,23 @@
 
 ## Langkah
 
-| # | Menu dan isian | Hasil yang diharapkan |
-| --- | --- | --- |
-| 1 | **Chat karyawan**<br>**Obrolan > Pengaturan**, **Obrolan > Aturan Akses**, `chat`; percakapan, grup, berkas, pesan suara, pencarian, kartu data ERP. | penerima tanpa izin tidak bisa membuka isi kartu; "hapus" hanya menyembunyikan menurut kebijakan bawaan. |
-| 2 | **Akses darurat**<br>**Obrolan > Audit** (mati bawaan). | butuh dua orang dan tercatat. |
-| 3 | **Dukungan ke penyedia**<br>dari klien "Hubungi pemilik aplikasi"; dari penyedia **Obrolan > Kotak Masuk Bantuan**, **Obrolan > Kotak Masuk Bantuan > Pengaturan**. | klien tidak bisa membuka kotak masuk penyedia. |
-| 4 | **Asisten AI**<br>tanya angka, minta dibuatkan dokumen, minta ia mengisi layar; jendela mengambang dan terpisah. | izin dari penyedia, saklar dari admin klien; konfirmasi sebelum mengubah data; pekerjaan tidak berhenti di tengah. |
-| 5 | **Bantuan, tur, manual, suara**<br>`help`: cari, lihat diagram, perbesar, baca dengan suara. Jalankan tur di lima halaman berbeda. | - |
-| 6 | **Ponsel**<br>pasang sebagai aplikasi dari peramban; absen, kunjungan, persetujuan, slip. Aplikasi ponsel terpisah bila dipakai: masuk, menu, persetujuan, kanvasing (pengembangannya sedang dijeda). | - |
-| 7 | **Pesan galat**<br>picu 20 penolakan. | menyebut sebab dan jalan keluar; tombol perbaikan juga muncul pada pesan validasi; galat teknis tidak tampil ke pengguna. |
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
+| 1 | **Obrolan > Pengaturan**, **Aturan Akses**, **Obrolan** (Jaka dan Clara) | Jaka membuka percakapan ke **Clara**; kirim pesan teks **Halo Clara**, satu berkas PDF kecil, satu pesan suara, lalu **kartu pesanan penjualan** (nomor SO dari bab 8). Clara **tidak punya izin penjualan**. Cari kata **Halo** di pencarian. Buat grup **Tim Toko** (Jaka, Clara, Intan). Jaka memilih **hapus** pesan kartu. | Clara hanya melihat **nomor dan judul**; isi kartu terkunci. Hapus oleh Jaka hanya menyembunyikan di tampilannya; Clara tetap melihat (kebijakan bawaan). |
+| 2 | **Obrolan > Audit** (Dian) | Buka halaman Audit. Nyalakan akses darurat. | Mati bawaan; saat dinyalakan butuh **dua orang berbeda** dan tercatat di log. |
+| 3 | Klien: **Hubungi pemilik aplikasi** (Dian); Penyedia: **Obrolan > Kotak Masuk Bantuan**, **Pengaturan** | Dian kirim pesan **Mohon bantuan pengaturan pajak**. Sebagai penyedia buka Kotak Masuk Bantuan dan balas. Sebagai Dian ketik alamat Kotak Masuk Bantuan penyedia di peramban. | Pesan muncul di Kotak Masuk Bantuan penyedia; klien yang membuka alamat itu **ditolak**. |
+| 4 | **Asisten AI** (Maya) | Tanya **Berapa karyawan aktif?** (jawab = jumlah karyawan aktif di layar SDM). Minta **Buatkan tugas "Siapkan laporan gaji"** (harus meminta konfirmasi). Tanya **Berapa gaji Nadia?** Buka asisten sebagai jendela mengambang dan terpisah. | Angka sama dengan layar; pembuatan butuh **konfirmasi** sebelum mengubah data; gaji **ditolak** tanpa izin. Izin dari penyedia, saklar dari admin klien. |
+| 5 | **Bantuan**, tur halaman, manual | Cari **saldo awal**, buka diagram, perbesar, baca dengan suara. Jalankan tur di **lima halaman berbeda** (mis. Kontak, Produk, Pesanan Penjualan, Faktur Pembelian, Mulai Cepat). Jalankan tur **Mulai Cepat > Pemandu Persiapan**. | Hasil mengarah ke bab Pemandu Persiapan; tur berjalan sesuai layar. |
+| 6 | Ponsel (peramban) | Pasang sebagai aplikasi (PWA) dari menu peramban. Di ponsel: **absen dengan foto bercap lokasi**, buka kunjungan, setujui satu persetujuan, buka slip gaji. Coba unggah foto **> 10 MB**. | Foto dan lokasi tersimpan; unggah di atas batas ditolak. (Aplikasi ponsel terpisah dijeda.) |
+| 7 | Pesan galat | Picu 20 penolakan di menu mana pun (mis. setujui pesanan sendiri, hapus faktur terbit, void tanpa otorisasi, ubah periode terkunci). | Tiap pesan menyebut **sebab dan jalan keluar**; tombol perbaikan muncul pada pesan validasi; tidak ada jejak teknis ke pengguna. |
 
 ## Coba salah
-| Isian | Hasil yang diharapkan |
+| Isi | Hasil yang diharapkan |
 | --- | --- |
-| Bukan peserta membuka percakapan lewat alamat | ditolak |
-| Lampiran melebihi batas | ditolak |
-| Minta asisten menampilkan gaji tanpa izin | ditolak |
-| Penyimpanan peramban penuh lalu login | tetap bisa masuk |
+| Bukan peserta membuka percakapan lewat alamat | Ditolak |
+| Lampiran melebihi batas (50 MB) | Ditolak |
+| Minta asisten menampilkan gaji tanpa izin | Ditolak |
+| Isi penyimpanan peramban sampai penuh lalu login | Tetap bisa masuk |
 
 ## Bukti akhir
 Satu pertanyaan kerja selesai tanpa keluar dari aplikasi.
-
-## Rincian isian dan hasil (dipakai saat menguji)
-Prasyarat: paket klien punya fitur `live_chat`, modul chat aktif, dan **Obrolan > Pengaturan** dinyalakan (jalankan `subscription:sync-access` setelah deploy).
-
-| Langkah | Isian | Hasil yang harus terlihat |
-| --- | --- | --- |
-| 1 Chat | Jaka membuka percakapan ke Clara; kirim kartu pesanan penjualan (nomor SO bab 8). Clara tidak punya izin penjualan | Clara hanya melihat nomor dan judul, isi kartu terkunci; Jaka "hapus pesan": hilang hanya di tampilannya, Clara tetap melihat |
-| 2 Darurat | **Obrolan > Audit** | Mati bawaan; saat dinyalakan butuh dua orang berbeda dan tercatat di log |
-| 3 Dukungan | Dian kirim pesan ke pemilik aplikasi | Muncul di **Obrolan > Kotak Masuk Bantuan** penyedia; klien membuka alamat itu: ditolak |
-| 4 Asisten | Maya tanya "berapa karyawan aktif" (jawab = jumlah karyawan bab 13); minta "buat tugas"; Maya tanya "gaji Nadia" | Angka sama dengan layar; pembuatan butuh konfirmasi; gaji ditolak tanpa izin |
-| 5 Bantuan | Cari "saldo awal" di `help` | Muncul bab Pemandu Persiapan saldo awal; tur **Mulai Cepat > Pemandu Persiapan** berjalan dan sesuai layar |
-| 6 Ponsel | Pasang sebagai aplikasi (PWA); absen foto bercap lokasi | Foto dan lokasi tersimpan; unggah di atas batas ditolak |
-| 7 Galat | 20 penolakan (lihat bab 22) | Tiap pesan: sebab + langkah; tidak ada jejak teknis |

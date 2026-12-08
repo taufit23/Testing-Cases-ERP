@@ -1,5 +1,7 @@
 # Bab 8. Farhan menjual ke Toko Makmur
 
+Akun: Farhan (penjualan), Umar (keuangan). Syarat: bab 3, 5, 7 selesai (stok keripik **215**, air mineral cukup). PPN **11%**.
+
 ## Target
 - Penawaran sampai lunas tanpa ketik ulang.
 - Batas kredit bekerja.
@@ -7,48 +9,32 @@
 
 ## Langkah
 
-| # | Menu dan isian | Hasil yang diharapkan |
-| --- | --- | --- |
-| 1 | **Aturan dan pemetaan jurnal**<br>**Penjualan > Konfigurasi Penjualan**, **Penjualan > Konfigurasi Jurnal Penjualan**. | - |
-| 2 | **Penawaran**<br>**Penjualan > Penawaran**. 20 dus x 57.500 + 200 x 8.000 = 2.750.000; PPN 302.500; total 3.052.500. | setelah disetujui menunggu jawaban pelanggan (perbaikan **BARU**). Formulir minta penawaran publik (**halaman publik Minta Penawaran**) tidak galat untuk pemohon baru. |
-| 3 | **Pesanan dan batas kredit**<br>**Penjualan > Pesanan Penjualan**; lalu pesanan kedua sampai total melewati 5.000.000. | tertahan untuk persetujuan. |
-| 4 | **Kirim bertahap**<br>**Penjualan > Pengiriman Penjualan** 60% dulu. | sisa terlihat di **Laporan > Pesanan Penjualan Terbuka**. |
-| 5 | **Dikirim langsung pemasok**<br>**Penjualan > Dropship** untuk satu baris. | stok gudang tidak bergerak. |
-| 6 | **Faktur dan bayar**<br>**Penjualan > Faktur Penjualan**, **Penjualan > Tagihan Pembayaran Penjualan** dua kali; satu lewat tautan bayar (**Keuangan > Pembayaran Online**). | status sebagian lalu lunas; faktur total nol tidak bisa diajukan. |
-| 7 | **Retur**<br>**Penjualan > Retur Penjualan** 5 bungkus. | nilai retur memuat PPN dengan benar (perbaikan **BARU**). |
-| 8 | **Valuta asing**<br>faktur 100 USD, kurs berubah saat dibayar. | - |
-| 9 | **Portal pelanggan dan pemasok**<br>**Manajemen Cabang > Akun Portal**, **Manajemen Cabang > Pengaturan Portal**; dari jendela lain **halaman Masuk Portal** lalu `portal` sebagai Toko Makmur: lihat tagihan, terima penawaran, pesan ulang, ajukan retur. Sebagai pemasok: tanggapi pesanan, isi harga penawaran, kirim faktur. Tangani di **Manajemen Cabang > Permohonan Portal**. | hanya data sendiri; setiap permintaan sampai ke staf dengan pemberitahuan. |
-| 10 | **Komisi**<br>**SDM > Aturan Komisi**, **SDM > Komisi**. | - |
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
+| 1 | **Penjualan > Konfigurasi Penjualan**, **Konfigurasi Jurnal Penjualan** (Dian) | Pemetaan: Piutang **1121**, Penjualan **4001**, Retur penjualan **4012**, PPN Keluaran **2190**, Beban pokok **5010**, Persediaan **1410**, Kas/bank **1103** (bukan akun induk 1101; catat sebagai temuan bila mengarah ke 1101). Kebijakan kelebihan bayar: **tolak**. | Tersimpan. |
+| 2 | **Penjualan > Penawaran** | Pelanggan **Toko Makmur**. Baris: **Air mineral 20 dus × 57.500** (harga khusus, ketik manual), **Keripik 100 g 200 bungkus × 8.000**. PPN 11%. Setujui. Lalu buka halaman publik **Minta Penawaran** dan kirim sebagai pemohon baru (Nama **Calon Pembeli**, email **calon@mail.com**, pesan **Minta harga air 50 dus**). | Subtotal 1.150.000 + 1.600.000 = 2.750.000; PPN 302.500; total **3.052.500**. Setelah disetujui menunggu jawaban pelanggan. Formulir publik tidak galat. |
+| 3 | **Penjualan > Pesanan Penjualan** | Konversi penawaran jadi pesanan (klik sekali; coba klik dua kali cepat). Buat **pesanan kedua** Toko Makmur: **Obat batuk 100 botol × 17.000** + **Air mineral 320 botol × 2.500** = 2.500.000 (+ PPN). | Pesanan pertama tidak ganda. Pesanan kedua: 3.052.500 + 2.750.000 > batas kredit **5.000.000** → **tertahan** menunggu persetujuan. |
+| 4 | **Penjualan > Pengiriman Penjualan** | Untuk pesanan pertama: kirim **60% dulu** (**12 dus air** dan **120 bungkus keripik**), lalu kirim sisanya. | Sisa terlihat di **Laporan > Pesanan Penjualan Terbuka** sebelum kiriman kedua. Jurnal harga pokok seluruh pesanan: Dr 5010 / Cr 1410 = air 480 × 2.000 = 960.000 + keripik 200 × 1.920 = 384.000 = **1.344.000**. |
+| 5 | **Penjualan > Dropship** | Satu baris dropship: **Obat batuk 10 botol**, pemasok **PT Tani Sejahtera**, dikirim langsung ke Warung Sari. | Stok gudang tidak bergerak. |
+| 6 | **Penjualan > Faktur Penjualan**, **Tagihan Pembayaran Penjualan**, **Keuangan > Pembayaran Online** | Faktur penuh atas yang terkirim. Bayar **1.526.250** transfer BCA. Bayar sisa **1.526.250** lewat tautan bayar (mode uji). Coba ajukan faktur bernilai 0. | Faktur: Dr 1121 3.052.500; Cr 4001 2.750.000; Cr 2190 302.500. Status sebagian lalu lunas (Dr 1103 / Cr 1121). Faktur total nol tidak bisa diajukan. |
+| 7 | **Penjualan > Retur Penjualan** | Retur **5 bungkus keripik** dari faktur tadi. | 5 × 8.000 = 40.000 + PPN 4.400 = **44.400**: Dr 4012 40.000; Dr 2190 4.400; Cr 1121 44.400; stok kembali Dr 1410 / Cr 5010 = **9.600**. |
+| 8 | **Penjualan > Faktur Penjualan** (valuta asing) | Pelanggan **CV Maju Jaya**, mata uang **USD**, baris **Jasa pasang 1 jam × 100 USD**, kurs **16.000** (= 1.600.000). Bayar saat kurs **16.200** (= 1.620.000). | Selisih **20.000** ke akun keuntungan selisih kurs; piutang USD nol. |
+| 9 | **Manajemen Cabang > Akun Portal**, **Pengaturan Portal**, **Permohonan Portal** | Buat akun portal: **Toko Makmur** email **tokomakmur@mail.com**, sandi **Portal#2026**; pemasok **CV Mata Air** email **matair@mail.com**, sandi **Portal#2026**. Dari jendela lain buka halaman **Masuk Portal**. Sebagai Toko Makmur: lihat tagihan, **terima penawaran**, **pesan ulang** (Air mineral 10 dus), **ajukan retur** (Keripik 2 bungkus). Sebagai CV Mata Air: tanggapi pesanan, isi harga penawaran (air **2.000**), kirim faktur **INV-MA-009 1.000.000**. Tangani semua permohonan di **Permohonan Portal**. | Hanya data sendiri yang tampil. Setiap permintaan sampai ke staf dengan pemberitahuan. |
+| 10 | **SDM > Aturan Komisi**, **Komisi** | Aturan **Komisi Penjualan**: **2%** dari penjualan bersih, penerima Farhan. | Komisi muncul untuk faktur lunas. |
+
+Tagihan bersih Toko Makmur setelah retur: 3.052.500 − 44.400 = **3.008.100**.
 
 ## Coba salah
-| Isian | Hasil yang diharapkan |
+| Isi | Hasil yang diharapkan |
 | --- | --- |
-| Terima bayaran lebih dari tagihan | bawaan ditolak (`overpayment_policy` = reject); bila diubah ke "uang muka", kelebihan tercatat sebagai uang muka pelanggan di **Keuangan > Uang Muka** |
-| Pelanggan portal mengubah alamat ke tagihan pelanggan lain | tidak ditemukan |
-| Tanggal sepakat sebelum tanggal penawaran | ditolak |
-| Retur dua kali melebihi kiriman | ditolak |
-| Dobel klik konversi penawaran | satu pesanan |
+| Terima bayaran **4.000.000** untuk tagihan 3.052.500 | Ditolak (kebijakan tolak). Ubah ke "uang muka": kelebihan tercatat di **Keuangan > Uang Muka**. Kembalikan ke tolak |
+| Pelanggan portal mengubah alamat ke tagihan pelanggan lain | Tidak ditemukan |
+| Tanggal sepakat sebelum tanggal penawaran | Ditolak |
+| Retur **250 bungkus** (lebih dari yang dikirim) | Ditolak |
+| Klik dua kali Konversi penawaran | Satu pesanan |
 
-## Cek laporan dan dasbor
-**Dasbor > Penjualan**, **Laporan > Analisis Penjualan**, **Laporan > Margin Kotor**, **Laporan > Analisis Diskon**, **Laporan > Efektivitas Promosi**, **Laporan > Konversi Penawaran**, **Laporan > Kinerja Tenaga Penjualan**, **Laporan > Realisasi Target Penjualan**, **Laporan > Analisis Retur Penjualan**, **Laporan > Buku Besar Pelanggan**, **Laporan > Umur Piutang**, **Laporan > Kinerja Pengiriman**, **Laporan > Pembayaran Komisi**, **Laporan > Kewajiban Cashback**.
+## Periksa laporan dan dasbor
+**Dasbor > Penjualan**, **Laporan > Analisis Penjualan, Margin Kotor, Analisis Diskon, Efektivitas Promosi, Konversi Penawaran, Kinerja Tenaga Penjualan, Realisasi Target Penjualan, Analisis Retur Penjualan, Buku Besar Pelanggan, Umur Piutang, Kinerja Pengiriman, Pembayaran Komisi, Kewajiban Cashback**.
 
 ## Bukti akhir
-Saldo Toko Makmur di aplikasi sama dengan yang terlihat di portalnya.
-
-## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Akun bawaan (**Penjualan > Konfigurasi Jurnal Penjualan**): 1121 Piutang Usaha, 4001 Penjualan, 4012 Retur Penjualan, 2190 Utang Pajak (PPN Keluaran), 5010 Beban Pokok Penjualan, 1410 Persediaan Barang Dagang, selisih kurs ke akun yang dipetakan. **Periksa pemetaan klien dulu**; bila akun kas pemetaan penjualan mengarah ke `1101 Kas dan Setara Kas` (induk), catat sebagai temuan karena bab 3 melarang akun induk.
-
-| Langkah | Isi | Hitungan |
-| --- | --- | --- |
-| 2 Penawaran | Toko Makmur; Air mineral 20 dus @57.500 (harga khusus yang diketik, sengaja beda dari daftar harga Grosir 2.300 x 24 = 55.200); Keripik 200 @8.000; PPN 11% | 1.150.000 + 1.600.000 = 2.750.000; PPN 302.500; **3.052.500** |
-| 3 Batas kredit | Pesanan kedua 2.500.000 | 3.052.500 + 2.500.000 melewati batas 5.000.000: tertahan persetujuan |
-| 4 Kirim | Pengiriman 1: 12 dus air + 120 bungkus (60%); pengiriman 2: sisanya | Dr 5010 / Cr 1410 sebesar harga pokok: air 480 x 2.000 = 960.000 + keripik 200 x 1.920 = 384.000 = **1.344.000** untuk seluruh pesanan |
-| 6 Faktur | Faktur penuh atas yang terkirim | Dr 1121: 3.052.500; Cr 4001: 2.750.000; Cr 2190: 302.500 |
-| 6 Bayar | Bayar 1: 1.526.250 tunai/transfer; Bayar 2 lewat tautan bayar: 1.526.250 | Dr 1103 Bank (atau kas); Cr 1121. Status sebagian lalu lunas |
-| 7 Retur | 5 bungkus | 5 x 8.000 = 40.000 + PPN 4.400 = **44.400**: Dr 4012: 40.000; Dr 2190: 4.400; Cr 1121: 44.400; stok kembali Dr 1410 / Cr 5010: 9.600 |
-| 8 Valuta | Faktur 100 USD kurs 16.000 (= 1.600.000); dibayar saat kurs 16.200 | Dibayar 1.620.000; selisih 20.000 ke akun keuntungan selisih kurs; piutang USD nol |
-
-Tagihan bersih Toko Makmur setelah retur: 3.052.500 - 44.400 = **3.008.100** (bab 24). Jangan lupa: **stok keripik harus 215 sebelum langkah ini** (lihat catatan bab 7).
-
-### Cek silang
-**Laporan > Umur Piutang** Toko Makmur dan saldo piutang pelanggan = akun 1121 dikurangi saldo awal (bab 3: 4.000.000 piutang pelanggan lama). **Laporan > Buku Besar Pelanggan** sama dengan portal Toko Makmur.
+Saldo Toko Makmur di aplikasi = yang terlihat di portalnya = **3.008.100**. **Laporan > Umur Piutang** dan 1121 cocok, dikurangi saldo awal piutang lama 4.000.000 (bab 3).
