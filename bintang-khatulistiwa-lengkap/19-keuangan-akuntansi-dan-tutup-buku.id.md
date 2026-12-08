@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Jurnal**<br>**Akunting > Jurnal**, **Akunting > Jurnal > Tambah Banyak**, **Akunting > Jurnal > Ubah Banyak**, **Akunting > Buku Besar**. | yang terposting hanya bisa dibalik. |
 | 2 | **Jurnal berulang**<br>**Akunting > Jurnal Berulang**: sewa dibayar di muka 12.000.000 untuk 12 bulan (1.000.000 per bulan). | - |
 | 3 | **Biaya operasional**<br>**Biaya > Biaya**. | - |

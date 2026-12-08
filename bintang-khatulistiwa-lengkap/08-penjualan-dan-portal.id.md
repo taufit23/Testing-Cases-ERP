@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Aturan dan pemetaan jurnal**<br>**Penjualan > Konfigurasi Penjualan**, **Penjualan > Konfigurasi Jurnal Penjualan**. | - |
 | 2 | **Penawaran**<br>**Penjualan > Penawaran**. 20 dus x 57.500 + 200 x 8.000 = 2.750.000; PPN 302.500; total 3.052.500. | setelah disetujui menunggu jawaban pelanggan (perbaikan **BARU**). Formulir minta penawaran publik (**halaman publik Minta Penawaran**) tidak galat untuk pemohon baru. |
 | 3 | **Pesanan dan batas kredit**<br>**Penjualan > Pesanan Penjualan**; lalu pesanan kedua sampai total melewati 5.000.000. | tertahan untuk persetujuan. |

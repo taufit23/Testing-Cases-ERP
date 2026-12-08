@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Aturan gaji**<br>**SDM > Komponen Gaji**, **SDM > Pengaturan BPJS**, **SDM > Referensi Pajak Penggajian**, **SDM > Konfigurasi Jurnal Penggajian**. | - |
 | 2 | **Pinjaman**<br>**SDM > Jenis Pinjaman**, **SDM > Pinjaman Saya**, **SDM > Pinjaman Karyawan**: 3.000.000 dicicil 10. | - |
 | 3 | **Klaim biaya dan perjalanan**<br>**SDM > Jenis Klaim Biaya**, **SDM > Tarif Perjalanan Bisnis**, **SDM > Klaim Pengeluaran Saya**, **SDM > Klaim Biaya**. | - |

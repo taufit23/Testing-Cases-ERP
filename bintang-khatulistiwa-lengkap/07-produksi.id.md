@@ -12,7 +12,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Pusat kerja, urutan, resep**<br>**Produksi > Konfigurasi**, **Produksi > Pusat Kerja**, **Produksi > Rute Produksi**, **Produksi > Boms**, **Produksi > Resep Produksi > Laporan**. | BOM bertingkat dan berversi; laporan biaya 1.920 per bungkus sebelum susut. |
 | 2 | **Ubah resep dengan resmi**<br>**Produksi > Perubahan Resep Produksi**: ganti takaran minyak. | perlu persetujuan; produksi lama tetap memakai versi lama. |
 | 3 | **Perintah produksi**<br>**Produksi > Pesanan Produksi** 100 bungkus; keluarkan bahan; coba bahan pengganti. | stok bahan turun persis; barang dalam proses 192.000. |

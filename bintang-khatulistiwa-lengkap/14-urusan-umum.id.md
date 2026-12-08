@@ -8,7 +8,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Pengaturan**<br>**Urusan Umum > Pengaturan**, **GA > Item**, **GA > Kategori kesalahan**, **GA > Aturan kapitalisasi**, **GA > Kuota**, **GA > Kebijakan penyelesaian**, **GA > Program**. | - |
 | 2 | **Pengadaan dan stok kantor**<br>**GA > Permintaan Pengadaan**, **GA > Tanda Terima**, **GA > Stok**, **GA > Unit**. | barang kantor tidak muncul di daftar barang dagang. |
 | 3 | **Permintaan dan serah terima**<br>**GA > Permintaan Saya**, **GA > Permintaan**, **GA > Masalah**, **GA > Pengembalian**. | - |

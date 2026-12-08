@@ -7,7 +7,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Jenis, tarif, pengaturan**<br>**Kerjasama > Konfigurasi**, **Kerjasama > Jenis Kerjasama**, **Kerjasama > Kartu Tarif**. | - |
 | 2 | **Usulan sampai perjanjian**<br>**Kerjasama > Usulan**, **Kerjasama > Perjanjian**, **Kerjasama > Permintaan Kerja**. | jenis yang butuh penerimaan tertulis tidak bisa aktif tanpanya. |
 | 3 | **Penyelesaian**<br>**Kerjasama > Penyelesaian**, **Kerjasama > Dasbor**. Laba 10.000.000, bagian 3.000.000. | berjurnal; ditolak bila pemetaan akun belum lengkap. |

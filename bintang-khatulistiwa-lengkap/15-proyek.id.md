@@ -8,7 +8,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Pengaturan**<br>**Proyek dan tugas > Konfigurasi**, **Proyek dan tugas > Peran**, **Proyek dan tugas > Jenis tugas**, **Proyek dan tugas > Alur kerja**, **Proyek dan tugas > Kolom Kustom**, **Proyek dan tugas > Label** (templat dan dua bahasa, **BARU**), **Proyek dan tugas > Kartu Tarif**, **Proyek dan tugas > Kebijakan SLA**, **Proyek dan tugas > Template**, **Proyek dan tugas > Aturan Otomasi**, **Proyek dan tugas > Webhook**, **Proyek dan tugas > Koneksi SCM**. | - |
 | 2 | **Rencana**<br>**Proyek dan tugas > Proyek**, **Proyek dan tugas > Tugas**, **Proyek dan tugas > Papan**, **Proyek dan tugas > Linimasa**, **Proyek dan tugas > Kalender**, **Proyek dan tugas > Rilis**, **Proyek dan tugas > Alokasi**, **Proyek dan tugas > Beban kerja**. | - |
 | 3 | **Kerja dan waktu**<br>**Proyek > Tugas Saya**, **Proyek dan tugas > Catatan waktu**, **Proyek > Catatan Waktu > Mingguan**; ajukan dan setujui. | - |

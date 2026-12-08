@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Pindah antar gudang**<br>**Persediaan > Transfer Stok** 5 dus Pusat ke Toko; kirim, terima 4 dulu. **Persediaan > Sumber Persediaan Gudang**. | barang di jalan terlihat di **Laporan > Transfer Dalam Transit**; total perusahaan tetap. |
 | 2 | **Penyesuaian**<br>**Persediaan > Alasan Penyesuaian Stok**, **Persediaan > Penyesuaian Stok** (pecah 4 botol). | stok berubah setelah disetujui; terjurnal ke beban susut. |
 | 3 | **Opname**<br>**Persediaan > Stok Opname**, sambil kasir menjual. | satu gudang satu opname aktif; item belum dihitung harus diputuskan. |

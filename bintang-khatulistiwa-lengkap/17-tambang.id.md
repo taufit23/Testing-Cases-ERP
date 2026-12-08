@@ -8,7 +8,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Master**<br>**Penambangan > Konfigurasi**, **Penambangan > Situs**, **Penambangan > Pit**, **Penambangan > Gudang**, **Penambangan > Peralatan**, **Penambangan > Cost Categories**, **Penambangan > Parameter Kualitas**, **Penambangan > Tarif Royalty**. | - |
 | 2 | **Rencana dan produksi**<br>**Penambangan > Rencana Produksi**, **Penambangan > Log Produksi** 1.000 ton, **Penambangan > Catatan Peralatan**. | - |
 | 3 | **Bahan bakar dan perbaikan**<br>**Penambangan > Perintah Kerja**, **Penambangan > Pengeluaran Material**. | lewat kuota diperingatkan atau diblokir. |

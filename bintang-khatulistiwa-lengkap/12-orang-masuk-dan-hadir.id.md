@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Struktur**<br>**SDM > Departemen**, **SDM > Posisi**, **SDM > Jabatan > Tambah Banyak**, **SDM > Jabatan > Ubah Banyak**, **SDM > Struktur Organisasi**, **SDM > Jenis Pekerja**, **SDM > Konfigurasi Sumber Daya Manusia**. | - |
 | 2 | **Rekrut**<br>**SDM > Lowongan Kerja** (teks berformat), **SDM > Halaman Karier**; lamar dari ponsel; **SDM > Aplikasi**, **SDM > Wawancara Karyawan**, **SDM > Penawaran Pekerjaan**. | - |
 | 3 | **Karyawan dan penyambutan**<br>**SDM > Karyawan**, **SDM > Siklus Hidup Karyawan**, **SDM > Perjalanan Saya**. | akun dengan sandi sementara tampil sekali; tugas penyambutan muncul pada penanggung jawabnya. Rinci: pilot HRD. |

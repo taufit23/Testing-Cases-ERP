@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Aturan pembelian**<br>**Pembelian > Konfigurasi Pembelian**: pencocokan faktur, anggaran, mode jurnal, tahan barang untuk diperiksa. | - |
 | 2 | **Pesan ulang otomatis**<br>**Pembelian > Aturan Pengurutan Ulang** (air: titik 100 botol, isi sampai 480), **Pembelian > Saran Pemesanan Ulang**. | usulan muncul saat stok di bawah titik; dijalankan dua kali tidak menggandakan. |
 | 3 | **Permintaan**<br>**Pembelian > Permintaan Pembelian**: 20 dus air, 100 kg singkong, 40 liter minyak. | menunggu persetujuan; ada nomor berawalan PST. |

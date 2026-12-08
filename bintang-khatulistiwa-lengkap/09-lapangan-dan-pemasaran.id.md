@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Wilayah, rute, kebijakan**<br>**Canvassing > Wilayah Survei**, **Canvassing > Rute Survei** (optimasi urutan, **BARU**), **Canvassing > Bagian**, **Canvassing > Penetapan Segmen**, **Canvassing > Kebijakan Kerja**, **Canvassing > Hasil Kunjungan**, **Canvassing > Tujuan Berhenti**, **Canvassing > Templat Audit Toko**, **Canvassing > Pengaturan Pelacakan Lapangan**, **Canvassing > Pengaturan Klaim**, **Canvassing > Kebijakan Klaim**, **Canvassing > Komponen Klaim**. | daftar wilayah dan rute tidak kosong setelah diisi (perbaikan **BARU**). |
 | 2 | **Periksa kendaraan dan muat barang**<br>**Canvassing > Inspeksi Kendaraan**, **Canvassing > Penitipan Stok Penjualan** 5 dus. | dijurnal ke persediaan titipan; **Canvassing > Penitipan Stok Penjualan > Saldo** benar. |
 | 3 | **Seharian di ponsel**<br>**Canvassing > Survei Lapangan** (layar disederhanakan, **BARU**), **Canvassing > Kunjungan Canvassing**: check-in, foto bercap lokasi dan alamat, audit toko, pesanan, tagih, check-out. Matikan internet di tengah. | antrean offline terkirim sekali; waktu perangkat tercatat. |

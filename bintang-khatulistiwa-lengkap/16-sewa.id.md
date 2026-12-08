@@ -8,7 +8,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Pengaturan dan armada**<br>**Sewa > Konfigurasi Sewa**, **Sewa > Aset** (satu unit, dan satu kelompok 50 kursi). | - |
 | 2 | **Penawaran dan pesanan**<br>**Sewa > Penawaran**, **Sewa > Pesanan**, **Sewa > Item Pesanan**. 500.000 x 7 = 3.500.000; jaminan 1.000.000. | - |
 | 3 | **Tagih dan bayar**<br>**Sewa > Faktur**, **Sewa > Tagihan Pembayaran**. | jaminan tercatat sebagai utang. |

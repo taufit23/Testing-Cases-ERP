@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Alur dan ambang**<br>**Manajemen Cabang > Alur Persetujuan**, **Manajemen Cabang > Alur Persetujuan > Ubah Banyak**, **Manajemen Cabang > Batas Nominal Persetujuan** (di atas 10.000.000 dua tingkat). | nilai 9.999.999 satu tingkat, 10.000.001 dua tingkat. |
 | 2 | **Kotak persetujuan dan persetujuan cepat**<br>ajukan permintaan pembelian, cuti, dan klaim. Sebagai penyetuju buka **Persetujuan > Permintaan Persetujuan**; setujui dari daftar, tolak satu dengan alasan, minta revisi satu. | pemohon diberi tahu; tolak tanpa alasan ditolak sistem. |
 | 3 | **Halaman Hari Ini**<br>buka `today` dengan tiga akun berbeda. | tiap orang hanya melihat pekerjaannya; hilang setelah dikerjakan. |

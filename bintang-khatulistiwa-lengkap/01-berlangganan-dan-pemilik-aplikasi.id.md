@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Lihat halaman depan sebagai orang asing**<br>buka tanpa login di ponsel dan laptop. Ganti tema terang dan gelap, ganti bahasa. Kirim satu formulir minat. | tidak ada teks mentah `content.…`; kartu harga membuka uji coba; minatmu muncul di **Pemilik Platform > Prospek Landing**. |
 | 2 | **Atur isi halaman depan (penyedia)**<br>ubah satu hal di tiap halaman: **Pemilik Platform > Pengaturan Landing**, **Pemilik Platform > Banner Landing**, **Pemilik Platform > Produk Landing**, **Pemilik Platform > Paket Harga Landing**, **Pemilik Platform > Testimoni Landing**, **Pemilik Platform > Klien Landing**, **Pemilik Platform > FAQ Landing**, **Pemilik Platform > Tim Landing**, **Pemilik Platform > Fitur Landing**, **Pemilik Platform > Profil Pemilik Landing**, **Pemilik Platform > Halaman SEO Landing**, **Pemilik Platform > Terjemahan Landing**. | perubahan tampil di halaman depan dalam dua bahasa; hapus satu banner, halaman tidak rusak. |
 | 3 | **Atur paket dan harga**<br>**Pemilik Platform > Modul**, **Pemilik Platform > Paket Modul**, **Pemilik Platform > Paket Langganan**, **Pemilik Platform > Harga Tagihan**. Buat paket "Lengkap" (semua modul) dan "Mini". Coba harga berdasarkan jumlah karyawan, lalu lihat **Pemilik Platform > Jumlah Karyawan Klien**. | modul di luar paket tidak muncul di klien. Chat dan asisten AI hanya untuk paket yang menyebutnya. |

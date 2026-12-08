@@ -42,7 +42,6 @@ Plastik kemasan + Barang uji 02 sampai 08 (8 barang) + 12 barang di atas = 20 ba
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Tahun fiskal dan periode, **Manajemen Cabang > Tahun Fiskal** lalu **Manajemen Cabang > Periode Akuntansi****<br>Buat tahun fiskal tahun berjalan (1 Januari sampai 31 Desember) dan pastikan periode bulan berjalan berstatus **terbuka**. Tanpa periode terbuka, saldo awal akan ditolak. | satu tahun fiskal aktif dan bulan berjalan terbuka. |
 | 2 | **Buku akun, **Manajemen Cabang > Bagan Akun****<br>Pakai **templat akun** bawaan (jangan membuat akun satu per satu). Setelah templat terpasang, periksa tujuh akun di Peta akun ada dengan kode dan nama yang sama. Akun `3103 Ekuitas Saldo Awal` harus bertanda **akun penampung saldo awal**.<br>Coba: pada formulir akun, minta rekomendasi kode dan isian AI. Saran hanya mengisi formulir, tidak menyimpan sendiri. | pemasangan templat tidak galat; tujuh akun peta ada. |
 | 3 | **Pajak dan mata uang, **Manajemen Cabang > Pajak**, **Manajemen Cabang > Mata Uang**, **Manajemen Cabang > Kurs Valuta Asing****<br>PPN 11 persen; mata uang dasar IDR; kurs USD 16.000. | satu pajak PPN 11% aktif; kurs USD tercatat. |

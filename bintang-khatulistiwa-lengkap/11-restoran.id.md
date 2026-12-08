@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Denah dan dapur**<br>**Restoran > Konfigurasi**, **Restoran > Lantai**, **Restoran > Area**, **Restoran > Tabel**, **Restoran > Denah Lantai**, **Restoran > Stasiun Dapur**, **Restoran > Menu**, **Restoran > Menu Makanan**, **Restoran > Meja > Cetak QR**. | kartu QR berukuran tetap 5 x 10 cm. |
 | 2 | **Reservasi**<br>**Restoran > Pemesanan**; satu tamu tidak datang. | penandaan tidak hadir benar (perbaikan **BARU**). |
 | 3 | **Pesanan di terminal**<br>dari terminal POS (satu pintu, **BARU**): buka meja, 4 menu dengan pilihan topping; **Restoran > Pesanan**, **Restoran > Item Pesanan**. | meja terpakai tidak bisa dipilih lagi. |

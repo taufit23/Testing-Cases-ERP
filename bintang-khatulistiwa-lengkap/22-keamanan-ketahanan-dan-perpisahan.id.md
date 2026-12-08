@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Warung Bu Sri mengintip**<br> lengkap: alamat dokumen, id di permintaan, ekspor, pencarian, asisten. **Satu kebocoran = hentikan dan laporkan.** | - |
 | 2 | **Cabang mengintip cabang**<br> | - |
 | 3 | **Pintu masuk**<br>**halaman Masuk**: salah berulang, verifikasi dua langkah, sandi lemah, ganti sandi lalu cek perangkat lain.<br>Catat: di halaman masuk tidak ditemukan tautan "lupa sandi". Tulis bagaimana karyawan yang lupa sandi dipulihkan. | - |

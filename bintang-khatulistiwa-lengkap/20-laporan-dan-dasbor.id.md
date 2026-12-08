@@ -8,7 +8,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Jawab tiga pertanyaan**<br>`today`, **Laporan > Laporan Laba Rugi**, **Laporan > Prakiraan Kas**, **Laporan > Umur Piutang**. Catat waktunya. | - |
 | 2 | **Cocokkan satu angka**<br>omzet dari dasbor, laporan, buku besar, Excel, PDF. | - |
 | 3 | **Saringan**<br>tanggal tepi, kosong, terbalik; saringan tanggal di dasbor. | - |

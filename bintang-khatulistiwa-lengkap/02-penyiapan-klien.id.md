@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Ikuti Mulai Cepat**<br>login akun utama. Kamu harus mendarat di `getting-started`. Kerjakan berurutan tanpa melompat ke menu lain. Ulangi satu tur dari langkah yang sudah selesai. | tidak ada langkah yang meminta sesuatu yang belum bisa dibuat. Setiap kali mentok, catat. |
 | 2 | **Pasang paket usaha**<br>pilih jenis usaha dan pasang master siap pakai. | data muncul sekali; dipasang ulang tidak menggandakan. |
 | 3 | **Cabang dan fitur yang dipakai**<br>**Manajemen Cabang > Kelola Cabang** buat tiga cabang. **Manajemen Cabang > Business Features**: matikan "tambang" di Toko dan Dapur. | menu tambang hilang hanya di cabang itu. |

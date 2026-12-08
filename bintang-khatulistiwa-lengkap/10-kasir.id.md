@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Wizard mulai berjualan**<br>**Kasir > Mulai Berjualan**: kasir sederhana, impor dari aplikasi kasir lain. Lalu **Point of Sale > Konfigurasi POS**. | bisa menjual dalam beberapa menit tanpa membaca manual. |
 | 2 | **Perangkat**<br>**Point of Sale > Perangkat Titik Penjualan**, **Kasir > Layar Pelanggan**: printer USB, Bluetooth, atau serial; laci; pemindai. | pindai barcode masuk tanpa fokus di kolom; antrean cetak terlihat bila printer mati. |
 | 3 | **Buka sesi**<br>**Point of Sale > Sesi Uang Tunai** modal 200.000. | gudang terkunci dijelaskan di formulir. |

@@ -9,7 +9,6 @@
 
 | # | Menu dan isian | Hasil yang diharapkan |
 | --- | --- | --- |
-
 | 1 | **Chat karyawan**<br>**Obrolan > Pengaturan**, **Obrolan > Aturan Akses**, `chat`; percakapan, grup, berkas, pesan suara, pencarian, kartu data ERP. | penerima tanpa izin tidak bisa membuka isi kartu; "hapus" hanya menyembunyikan menurut kebijakan bawaan. |
 | 2 | **Akses darurat**<br>**Obrolan > Audit** (mati bawaan). | butuh dua orang dan tercatat. |
 | 3 | **Dukungan ke penyedia**<br>dari klien "Hubungi pemilik aplikasi"; dari penyedia **Obrolan > Kotak Masuk Bantuan**, **Obrolan > Kotak Masuk Bantuan > Pengaturan**. | klien tidak bisa membuka kotak masuk penyedia. |
