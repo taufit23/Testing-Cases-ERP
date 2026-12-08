@@ -1,53 +1,28 @@
 # Bab 9. Galuh di jalan, Heri memantau
 
-## Cerita
-Galuh membawa mobil berisi barang, berkeliling, menjual, menagih. Sementara itu tim pemasaran mencari toko baru.
-
 ## Target
-- [ ] Barang dibawa = terjual + kembali.
-- [ ] Kunjungan terbukti.
-- [ ] Prospek baru berubah jadi pelanggan.
+- Barang dibawa = terjual + kembali.
+- Kunjungan terbukti.
+- Prospek baru berubah jadi pelanggan.
 
 ## Langkah
 
-### 1. Wilayah, rute, kebijakan
-- **Kerjakan:** `canvassing/territories`, `canvassing/routes` (optimasi urutan, **BARU**), `canvassing/segments`, `canvassing/segment-assignments`, `canvassing/work-policies`, `canvassing/visit-outcomes`, `canvassing/stop-purposes`, `canvassing/store-audit-templates`, `canvassing/field-tracking-configs`, `canvassing/claim-configs`, `canvassing/claim-policies`, `canvassing/claim-components`.
-- **Harus:** daftar wilayah dan rute tidak kosong setelah diisi (perbaikan **BARU**).
+| # | Menu dan isian | Hasil yang diharapkan |
+| --- | --- | --- |
 
-### 2. Periksa kendaraan dan muat barang
-- **Kerjakan:** `canvassing/vehicle-inspections`, `canvassing/sales-stock-custodies` 5 dus.
-- **Harus:** dijurnal ke persediaan titipan (**BARU**); `canvassing/sales-stock-custodies/balance` benar.
-
-### 3. Seharian di ponsel
-- **Kerjakan:** `canvassing/field` (layar disederhanakan, **BARU**), `canvassing/visits`: check-in, foto bercap lokasi dan alamat (**BARU**), audit toko, pesanan, tagih, check-out. Matikan internet di tengah.
-- **Harus:** antrean offline terkirim sekali; waktu perangkat tercatat. [KT-03](../skenario-profesi/kasus-uji/ketahanan/KT-03-putus-di-tengah.id.md)
-
-### 4. Bukti dan temuan pasar
-- **Kerjakan:** `canvassing/photo-reports`, `canvassing/store-audits`, `canvassing/competitors`, `canvassing/competitor-prices`.
-
-### 5. Penyelesaian harian
-- **Kerjakan:** `canvassing/collections`, `canvassing/stock-settlements`, `canvassing/claims`.
-- **Harus:** disetujui orang lain; batalkan kunjungan berfungsi.
-
-### 6. Kepemilikan pelanggan (**BARU**)
-- **Kerjakan:** `canvassing/leads` (kolam prospek), `canvassing/ownerships` (transfer, deteksi kembar). [PM-03](../skenario-profesi/kasus-uji/pemasaran/PM-03-kepemilikan-pelanggan.id.md)
-
-### 7. Target
-- **Kerjakan:** `canvassing/sales-targets`, `canvassing/sales-targets/achievement`.
-
-### 8. Pantau
-- **Kerjakan:** `canvassing/live-tracking`, `canvassing/work-sessions`, `dashboard/canvassing`.
-
-### 9. Cari prospek lewat email (**BARU**)
-- **Kerjakan:** `outreach/configs`, `outreach/senders`, `outreach/industries`, `outreach/prospects`, `outreach/prospects/import`, `outreach/prospects/area-search` (per daerah dari OpenStreetMap), `outreach/templates` (bantuan AI), `outreach/campaigns` (persetujuan, pratinjau audiens), `outreach/suppressions`.
-- **Harus:** kirim hanya ke emailmu; berhenti langganan dihormati; batas kirim bekerja. [PM-02](../skenario-profesi/kasus-uji/pemasaran/PM-02-persetujuan-dan-berhenti.id.md)
-
-### 10. Dari prospek ke uang
-- **Kerjakan:** jadikan satu prospek pelanggan dan jual. [PM-01](../skenario-profesi/kasus-uji/pemasaran/PM-01-dari-prospek-ke-uang.id.md)
-- **Catat:** aplikasi belum bisa menyebut omzet per kampanye.
+| 1 | **Wilayah, rute, kebijakan**<br>**Canvassing > Wilayah Survei**, **Canvassing > Rute Survei** (optimasi urutan, **BARU**), **Canvassing > Bagian**, **Canvassing > Penetapan Segmen**, **Canvassing > Kebijakan Kerja**, **Canvassing > Hasil Kunjungan**, **Canvassing > Tujuan Berhenti**, **Canvassing > Templat Audit Toko**, **Canvassing > Pengaturan Pelacakan Lapangan**, **Canvassing > Pengaturan Klaim**, **Canvassing > Kebijakan Klaim**, **Canvassing > Komponen Klaim**. | daftar wilayah dan rute tidak kosong setelah diisi (perbaikan **BARU**). |
+| 2 | **Periksa kendaraan dan muat barang**<br>**Canvassing > Inspeksi Kendaraan**, **Canvassing > Penitipan Stok Penjualan** 5 dus. | dijurnal ke persediaan titipan; **Canvassing > Penitipan Stok Penjualan > Saldo** benar. |
+| 3 | **Seharian di ponsel**<br>**Canvassing > Survei Lapangan** (layar disederhanakan, **BARU**), **Canvassing > Kunjungan Canvassing**: check-in, foto bercap lokasi dan alamat, audit toko, pesanan, tagih, check-out. Matikan internet di tengah. | antrean offline terkirim sekali; waktu perangkat tercatat. |
+| 4 | **Bukti dan temuan pasar**<br>**Canvassing > Laporan Foto**, **Canvassing > Audit Toko**, **Canvassing > Pesaing**, **Canvassing > Harga Pesaing**. | - |
+| 5 | **Penyelesaian harian**<br>**Canvassing > Koleksi Survei**, **Canvassing > Penyelesaian Stok**, **Canvassing > Klaim**. | disetujui orang lain; batalkan kunjungan berfungsi. |
+| 6 | **Kepemilikan pelanggan**<br>**Canvassing > Prospek** (kolam prospek), **Canvassing > Kepemilikan** (transfer, deteksi kembar). | - |
+| 7 | **Target**<br>**Canvassing > Target Penjualan**, **Canvassing > Target Penjualan > Pencapaian**. | - |
+| 8 | **Pantau**<br>**Canvassing > Pelacakan Langsung**, **Canvassing > Sesi Kerja**, **Dasbor > Canvassing**. | - |
+| 9 | **Cari prospek lewat email**<br>**Penjangkauan > Pengaturan**, **Penjangkauan > Pengirim**, **Penjangkauan > Industri**, **Penjangkauan > tepat**, **Penjangkauan > Calon Pelanggan > Impor**, **Penjangkauan > Calon Pelanggan > Cari Area** (per daerah dari OpenStreetMap), **Penjangkauan > Template** (bantuan AI), **Penjangkauan > Kampanye** (persetujuan, pratinjau audiens), **Penjangkauan > Supresi**. | kirim hanya ke emailmu; berhenti langganan dihormati; batas kirim bekerja. |
+| 10 | **Dari prospek ke uang**<br>jadikan satu prospek pelanggan dan jual.<br>Catat: aplikasi belum bisa menyebut omzet per kampanye. | - |
 
 ## Coba salah
-| Coba | Harus |
+| Isian | Hasil yang diharapkan |
 | --- | --- |
 | Check-in jauh dari toko | ditolak atau wajib alasan |
 | Foto dari galeri saat dilarang | ditolak |
@@ -55,10 +30,10 @@ Galuh membawa mobil berisi barang, berkeliling, menjual, menagih. Sementara itu 
 | Ubah kampanye yang berjalan | ditolak |
 | Kata terlarang di pesan | ditahan sebelum dijadwalkan |
 
-## Sapu halaman
-`reports/field-daily-activity`, `reports/field-collections`, `reports/field-distance-per-sales`, `reports/field-claim-vs-distance`, `reports/field-unrelated-stops`, `reports/field-exceptions`, `reports/geofence-compliance`, `reports/visit-effectiveness`, `reports/claim-cost-per-lead`, `reports/competitor-price-trend`, `reports/outreach-campaign-performance`, `dashboard/outreach-usage`.
+## Cek laporan dan dasbor
+**Laporan > Aktivitas Harian di Lapangan**, **Laporan > Koleksi Lapangan**, **Laporan > Jarak Lapangan Per Penjualan**, **Laporan > Klaim Lapangan Vs Jarak**, **Laporan > Pemberhentian Tidak Terkait Lapangan**, **Laporan > Pengecualian Lapangan**, **Laporan > Kepatuhan Geofencing**, **Laporan > Efektivitas Kunjungan**, **Laporan > Biaya Klaim Per Lead**, **Laporan > Tren Harga Pesaing**, **Laporan > Performa Kampanye Jangkauan**, **Dasbor > Pemakaian Penjangkauan**.
 
-## Bukti selesai
+## Bukti akhir
 Penyelesaian harian tanpa selisih yang tidak bernama.
 
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
@@ -75,4 +50,4 @@ Nilai uji untuk satu hari kerja Galuh (Sales: akun lapangan dengan izin terbatas
 | 10 Prospek jadi uang | Jadikan "Toko Melati" pelanggan, jual 1 dus air | 1 x 60.000 (eceran 2.500 x 24); aplikasi belum menyebut omzet per kampanye (catat) |
 
 ### Cek silang
-Persediaan titipan akhir = 0 setelah penyelesaian; stok Gudang Pusat turun 72 botol (yang terjual) dan 48 botol kembali. Uang setor 680.000 masuk kas/bank sesuai pemetaan; `reports/field-collections` memuat 500.000.
+Persediaan titipan akhir = 0 setelah penyelesaian; stok Gudang Pusat turun 72 botol (yang terjual) dan 48 botol kembali. Uang setor 680.000 masuk kas/bank sesuai pemetaan; **Laporan > Koleksi Lapangan** memuat 500.000.

@@ -30,6 +30,8 @@ Satu usaha fiktif, satu cerita, seluruh aplikasi. Mulai dari bab pertama di tabe
 | [23](23-uji-akses-per-peran.id.md) | Bab 23. Yang tidak boleh dilakukan tiap pemain | | |
 | [24](24-angka-acuan.id.md) | Bab 24. Angka yang harus bertemu | | |
 
-Daftar halaman dan bab yang menyentuhnya: [peta cakupan](99-peta-cakupan.id.md). Periksa ulang dengan `python periksa-cakupan.py ../../FEAccounting/app/pages`.
+Cara membaca: tiap bab berisi **Target**, tabel **Langkah** (menu + isian, hasil yang diharapkan), **Coba salah**, dan **Bukti akhir**. Menu ditulis sebagai nama menu di sidebar (Grup > Menu), bukan alamat.
+
+Versi teknis lengkap (cerita, alamat halaman, tautan kasus uji, peta cakupan) ada di [_sumber-teknis](_sumber-teknis/).
 
 Status: **belum ada langkah yang dijalankan.**

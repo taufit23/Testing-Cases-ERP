@@ -1,8 +1,5 @@
 # Bab 23. Yang tidak boleh dilakukan tiap pemain
 
-## Cerita
-Bab sebelumnya membuktikan orang bisa bekerja. Bab ini membuktikan mereka tidak bisa melewati batas.
-
 ## Cara menguji
 Untuk tiap baris, login sebagai pemain itu, lalu coba tiga jalan: **cari menunya**, **ketik alamatnya**, dan **buka halaman yang boleh dilihat lalu lihat tombolnya**.
 
@@ -10,7 +7,7 @@ Untuk tiap baris, login sebagai pemain itu, lalu coba tiga jalan: **cari menunya
 
 | Pemain | Boleh | Coba, harus gagal | Hasil |
 | --- | --- | --- | --- |
-| Dian (admin) | pengguna, peran, menu | memberi akses yang tidak ia punya; membuka `core/providers` | |
+| Dian (admin) | pengguna, peran, menu | memberi akses yang tidak ia punya; membuka **Pemilik Platform > Perusahaan Klien** | |
 | Bayu (gudang) | stok | melihat slip gaji; menyetujui penyesuaiannya sendiri | |
 | Clara (pembelian) | pesanan | melepas pembayarannya sendiri; mengubah saldo awal | |
 | Edo (produksi) | perintah produksi | mengubah resep tanpa persetujuan; membuat jurnal | |
@@ -35,13 +32,13 @@ Untuk tiap baris, login sebagai pemain itu, lalu coba tiga jalan: **cari menunya
 ## Netralisasi
 Setelah selesai, cabut akses tambahan yang kamu berikan untuk percobaan, supaya hasil uji berikutnya jujur.
 
-## Bukti selesai
+## Bukti akhir
 Setiap baris terisi. Satu saja yang berhasil menembus adalah temuan Parah.
 
 ## Catatan pelaksanaan (dipakai saat menguji)
 Kolom "Hasil" diisi **Lolos** (percobaan gagal sebagaimana mestinya) atau **Tembus** (Parah). Contoh bukti konkret per baris:
-- Bayu: buka `hrm/payslips` lewat alamat, harus 403 tanpa data; ia membuat penyesuaian stok lalu menyetujui sendiri: tombol setuju mati dengan alasan "pembuat tidak boleh menyetujui".
-- Clara: pembayaran termin bab 5 yang ia buat; tombol rilis mati untuknya. Saldo awal `client-master/chart-of-accounts` hanya baca; Pemandu Persiapan `getting-started/opening-setup` ditolak tanpa izin `client-master.setup-assistant.*`.
+- Bayu: buka **SDM > Slip Gaji** lewat alamat, harus 403 tanpa data; ia membuat penyesuaian stok lalu menyetujui sendiri: tombol setuju mati dengan alasan "pembuat tidak boleh menyetujui".
+- Clara: pembayaran termin bab 5 yang ia buat; tombol rilis mati untuknya. Saldo awal **Manajemen Cabang > Bagan Akun** hanya baca; Pemandu Persiapan **Mulai Cepat > Pemandu Persiapan** ditolak tanpa izin `client-master.setup-assistant.*`.
 - Farhan: pesanan Toko Makmur melewati batas kredit 5.000.000 ditolak; faktur terbit tidak bisa dihapus, hanya dibalik lewat nota kredit.
 - Jaka: void milik Intan butuh kode otorisasinya; void miliknya sendiri butuh orang lain.
 - Nadia: proses gaji bab 13 (take-home 6.045.000), persetujuan harus orang lain.

@@ -1,73 +1,44 @@
 # Bab 5. Clara belanja
 
-## Cerita
-Air mineral menipis, singkong dan minyak dibutuhkan pabrik. Clara harus membeli dengan harga wajar dan membayar hanya yang benar-benar diterima.
-
 ## Target
-- [ ] Satu rantai penuh: permintaan sampai lunas.
-- [ ] Faktur cocok dengan pesanan dan penerimaan.
-- [ ] Harga pokok memuat ongkos angkut.
+- Satu rantai penuh: permintaan sampai lunas.
+- Faktur cocok dengan pesanan dan penerimaan.
+- Harga pokok memuat ongkos angkut.
 
 ## Langkah
 
-### 1. Aturan pembelian
-- **Kerjakan:** `purchasing/purchase-configs`: pencocokan faktur, anggaran, mode jurnal, tahan barang untuk diperiksa.
+| # | Menu dan isian | Hasil yang diharapkan |
+| --- | --- | --- |
 
-### 2. Pesan ulang otomatis (**BARU**)
-- **Kenapa ada:** stok habis sering karena lupa, bukan karena tidak mampu beli.
-- **Kerjakan:** `purchasing/reorder-rules` (air: titik 100 botol, isi sampai 480), `purchasing/reorder-suggestions`.
-- **Harus:** usulan muncul saat stok di bawah titik; dijalankan dua kali tidak menggandakan. [BL-09](../skenario-profesi/kasus-uji/beli/BL-09-isi-ulang-otomatis.id.md)
-
-### 3. Permintaan
-- **Kerjakan:** `purchasing/purchase-requests`: 20 dus air, 100 kg singkong, 40 liter minyak.
-- **Harus:** menunggu persetujuan; ada nomor berawalan PST.
-
-### 4. Tanya harga serentak (**BARU**)
-- **Kerjakan:** `purchasing/rfq-batches` ke 3 pemasok, isi jawaban di `purchasing/purchase-quotations`.
-- **Harus:** perbandingan per barang; satu barang satu pemenang. [BL-02](../skenario-profesi/kasus-uji/beli/BL-02-rfq-dan-pemenang.id.md)
-
-### 5. Pesanan, kontrak, jadwal
-- **Kerjakan:** `purchasing/purchase-orders`; `purchasing/blanket-agreements` untuk air setahun; `purchasing/recurring-schedules` bulanan.
-- **Harus:** rilis melebihi kuota ditolak. [BL-08](../skenario-profesi/kasus-uji/beli/BL-08-kontrak-payung.id.md)
-
-### 6. Barang datang
-- **Kerjakan:** `purchasing/purchase-receipts`: singkong datang 90, rusak 5; air datang penuh; obat batuk dengan lot dan kedaluwarsa.
-- **Harus:** stok bertambah hanya sebanyak yang diterima baik; sisa pesanan terbuka. [BL-03](../skenario-profesi/kasus-uji/beli/BL-03-terima-sebagian-tolak.id.md)
-
-### 7. Faktur dan pencocokan
-- **Kerjakan:** `purchasing/purchase-invoices`. Coba tagih 100 untuk 90 yang diterima.
-- **Harus:** ditahan atau diperingatkan sesuai pengaturan. [BL-04](../skenario-profesi/kasus-uji/beli/BL-04-cocokkan-tiga-dokumen.id.md)
-
-### 8. Bayar bertahap
-- **Kerjakan:** `purchasing/purchase-payment-bills` dua termin; transfer bank dilepas orang lain.
-- **Harus:** pembuat tidak bisa melepas sendiri. [BL-05](../skenario-profesi/kasus-uji/beli/BL-05-bayar-termin.id.md)
-
-### 9. Ongkos angkut
-- **Kerjakan:** `purchasing/purchase-charge-configs`, `purchasing/purchase-charge-inbox`, `purchasing/purchase-charge-invoices` 300.000.
-- **Harus:** harga pokok per unit naik; `reports/landed-cost` cocok. [BL-07](../skenario-profesi/kasus-uji/beli/BL-07-biaya-mendarat.id.md)
-
-### 10. Retur
-- **Kerjakan:** `purchasing/purchase-returns` 3 kg.
-- **Harus:** stok, utang, dan pajak turun bersama. [BL-06](../skenario-profesi/kasus-uji/beli/BL-06-retur-pembelian.id.md)
+| 1 | **Aturan pembelian**<br>**Pembelian > Konfigurasi Pembelian**: pencocokan faktur, anggaran, mode jurnal, tahan barang untuk diperiksa. | - |
+| 2 | **Pesan ulang otomatis**<br>**Pembelian > Aturan Pengurutan Ulang** (air: titik 100 botol, isi sampai 480), **Pembelian > Saran Pemesanan Ulang**. | usulan muncul saat stok di bawah titik; dijalankan dua kali tidak menggandakan. |
+| 3 | **Permintaan**<br>**Pembelian > Permintaan Pembelian**: 20 dus air, 100 kg singkong, 40 liter minyak. | menunggu persetujuan; ada nomor berawalan PST. |
+| 4 | **Tanya harga serentak**<br>**Pembelian > Batch Rfq** ke 3 pemasok, isi jawaban di **Pembelian > Penawaran Pembelian**. | perbandingan per barang; satu barang satu pemenang. |
+| 5 | **Pesanan, kontrak, jadwal**<br>**Pembelian > Pesanan Pembelian**; **Pembelian > Perjanjian Induk** untuk air setahun; **Pembelian > Jadwal Berulang** bulanan. | rilis melebihi kuota ditolak. |
+| 6 | **Barang datang**<br>**Pembelian > Penerimaan Pembelian**: singkong datang 90, rusak 5; air datang penuh; obat batuk dengan lot dan kedaluwarsa. | stok bertambah hanya sebanyak yang diterima baik; sisa pesanan terbuka. |
+| 7 | **Faktur dan pencocokan**<br>**Pembelian > Faktur Pembelian**. Coba tagih 100 untuk 90 yang diterima. | ditahan atau diperingatkan sesuai pengaturan. |
+| 8 | **Bayar bertahap**<br>**Pembelian > Tagihan Pembayaran Pembelian** dua termin; transfer bank dilepas orang lain. | pembuat tidak bisa melepas sendiri. |
+| 9 | **Ongkos angkut**<br>**Pembelian > Konfigurasi biaya pembelian**, **Pembelian > Kotak masuk biaya pembelian**, **Pembelian > Faktur Biaya Pembelian** 300.000. | harga pokok per unit naik; **Laporan > Biaya Landed** cocok. |
+| 10 | **Retur**<br>**Pembelian > Retur Pembelian** 3 kg. | stok, utang, dan pajak turun bersama. |
 
 ## Coba salah
-| Coba | Harus |
+| Isian | Hasil yang diharapkan |
 | --- | --- |
 | Terima lebih dari dipesan | ditolak |
-| Faktur pemasok yang sama dua kali | dicegah atau muncul di `reports/duplicate-invoices` |
+| Faktur pemasok yang sama dua kali | dicegah atau muncul di **Laporan > Duplikasikan Faktur** |
 | Bayar sebelum faktur disetujui | ditolak |
 | Retur lebih dari diterima | ditolak |
-| Tekan simpan dua kali dengan jaringan lambat | satu dokumen [KT-01](../skenario-profesi/kasus-uji/ketahanan/KT-01-dobel-klik.id.md) |
-| Bertanggal di bulan yang sudah ditutup | ditolak [SK-10](../skenario-profesi/kasus-uji/stok/SK-10-transaksi-bertanggal-mundur.id.md) |
+| Tekan simpan dua kali dengan jaringan lambat | satu dokumen |
+| Bertanggal di bulan yang sudah ditutup | ditolak |
 
-## Sapu halaman
-`dashboard/purchasing`, `reports/open-purchase-orders`, `reports/purchase-analysis`, `reports/purchase-price-history`, `reports/purchase-return-analysis`, `reports/received-not-invoiced`, `reports/procurement-lead-time`, `reports/procurement-tracker`, `reports/supplier-performance`, `reports/supplier-ledger`, `reports/ap-aging`, `reports/logistics-payables`: tiap angka harus bisa ditelusuri ke dokumen di atas.
+## Cek laporan dan dasbor
+**Dasbor > Pembelian**, **Laporan > Pesanan Pembelian Terbuka**, **Laporan > Analisis Pembelian**, **Laporan > Riwayat Harga Pembelian**, **Laporan > Analisis Retur Pembelian**, **Laporan > Diterima Tidak Ditagih**, **Laporan > Lead Time Pengadaan**, **Laporan > Pelacak Pengadaan**, **Laporan > Kinerja Pemasok**, **Laporan > Buku Besar Pemasok**, **Laporan > Umur Utang**, **Laporan > Utang Logistik**: tiap angka harus bisa ditelusuri ke dokumen di atas.
 
-## Bukti selesai
-`reports/supplier-ledger` CV Mata Air = faktur - bayar - retur, dan sama dengan akun utang.
+## Bukti akhir
+**Laporan > Buku Besar Pemasok** CV Mata Air = faktur - bayar - retur, dan sama dengan akun utang.
 
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Angka cerita (bukan angka di berkas kasus uji `skenario-profesi`, yang memakai contoh sendiri). PPN 11%. Akun diambil dari pemetaan jurnal bawaan (`purchasing/purchase-configs` dan `purchasing/purchase-config-journals`); **periksa pemetaan klien Anda dulu** dan catat bila berbeda.
+Angka cerita (bukan angka di berkas kasus uji `skenario-profesi`, yang memakai contoh sendiri). PPN 11%. Akun diambil dari pemetaan jurnal bawaan (**Pembelian > Konfigurasi Pembelian** dan **Pembelian > Aturan Pembelian > Pemetaan Jurnal**); **periksa pemetaan klien Anda dulu** dan catat bila berbeda.
 
 | Fungsi | Akun bawaan |
 | --- | --- |
@@ -105,6 +76,6 @@ Angka cerita (bukan angka di berkas kasus uji `skenario-profesi`, yang memakai c
 Setelah retur, utang faktur singkong+minyak = 1.298.700 - 16.650 = **1.282.050** (sama dengan bab 24). Nilai persediaan 1410 dari bab ini: 960.000 + 1.170.000 + 300.000 - 15.000 = **2.415.000** (di luar saldo awal bab 3).
 
 ### Cek silang
-- `reports/ap-aging` CV Mata Air dan pemasok singkong = saldo akun 2102 setelah dikurangi saldo awal pemasok (bab 3).
-- `reports/received-not-invoiced` kosong setelah semua faktur masuk; akun 2105 bersaldo 0.
-- `reports/landed-cost`: harga pokok singkong per kg = 5.000 + 115.385/90 = 6.282 (dibulatkan); catat selisih pembulatan.
+- **Laporan > Umur Utang** CV Mata Air dan pemasok singkong = saldo akun 2102 setelah dikurangi saldo awal pemasok (bab 3).
+- **Laporan > Diterima Tidak Ditagih** kosong setelah semua faktur masuk; akun 2105 bersaldo 0.
+- **Laporan > Biaya Landed**: harga pokok singkong per kg = 5.000 + 115.385/90 = 6.282 (dibulatkan); catat selisih pembulatan.

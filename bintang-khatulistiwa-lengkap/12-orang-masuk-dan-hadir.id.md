@@ -1,47 +1,27 @@
 # Bab 12. Maya menerima karyawan baru
 
-## Cerita
-Pabrik butuh operator. Maya membuka lowongan, memilih, menerima, dan memastikan orangnya siap bekerja di hari pertama.
-
 ## Target
-- [ ] Dari lamaran sampai karyawan tanpa ketik ulang.
-- [ ] Absensi jujur.
-- [ ] Cuti sesuai saldo.
+- Dari lamaran sampai karyawan tanpa ketik ulang.
+- Absensi jujur.
+- Cuti sesuai saldo.
 
 ## Langkah
 
-### 1. Struktur
-- **Kerjakan:** `hrm/departments`, `hrm/positions`, `hrm/positions/create-bulk`, `hrm/positions/edit-bulk`, `hrm/organization-structure`, `hrm/employment-types`, `hrm/hrm-configs`.
+| # | Menu dan isian | Hasil yang diharapkan |
+| --- | --- | --- |
 
-### 2. Rekrut
-- **Kerjakan:** `hrm/job-vacancies` (teks berformat), `hrm/career-pages`; lamar dari ponsel; `hrm/applications`, `hrm/job-interviews`, `hrm/job-offers`. [HR-01](../skenario-profesi/kasus-uji/hr/HR-01-rekrutmen.id.md)
-
-### 3. Karyawan dan penyambutan (**BARU**)
-- **Kerjakan:** `hrm/employees`, `hrm/employee-lifecycles`, `hrm/my-lifecycle`.
-- **Harus:** akun dengan sandi sementara tampil sekali; tugas penyambutan muncul pada penanggung jawabnya. Rinci: [pilot HRD](../skenario-profesi/hrd/01-karyawan-baru-siap-bekerja.id.md).
-
-### 4. Jadwal dan alat absen
-- **Kerjakan:** `hrm/shifts`, `hrm/work-schedules`, `hrm/attendance-statuses`, `hrm/attendance-devices`, `hrm/attendance-device-logs`.
-
-### 5. Absensi
-- **Kerjakan:** Okta: `hrm/my-attendances` dengan selfie dan lokasi (**BARU**), `hrm/my-attendance-adjustments`; HR: `hrm/attendances`, `hrm/attendance-photos`, `hrm/attendance-adjustments`, `hrm/attendance-recaps`. [HR-02](../skenario-profesi/kasus-uji/hr/HR-02-absensi-dan-kecurangan.id.md)
-
-### 6. Cuti
-- **Kerjakan:** `hrm/leave-types`, `hrm/leave-balances`, `hrm/leave-requests`, `hrm/my-leave-requests`. Saldo 12: ajukan 6 dua kali lalu 1. [HR-03](../skenario-profesi/kasus-uji/hr/HR-03-cuti.id.md)
-
-### 7. Tautan kalender (**BARU**)
-- **Kerjakan:** `settings/calendar`, `hrm/calendar-connections`: tambahkan ke Google Calendar atau ponsel.
-- **Harus:** shift, cuti, tenggat tugas muncul; cabut tautan, langganan mati.
-
-### 8. Perubahan status
-- **Kerjakan:** `hrm/employee-status-changes`, `hrm/employee-status-changes/career-journey`, `hrm/employee-transfers`.
-
-### 9. Pengumuman dan surat
-- **Kerjakan:** `hrm/announcements`, `hrm/my-announcements`, `hrm/hr-letter-templates`, `hrm/hr-letters`, `hrm/my-letters`.
-- **Harus:** nomor surat berulang menurut aturan; sasaran pengumuman tepat.
+| 1 | **Struktur**<br>**SDM > Departemen**, **SDM > Posisi**, **SDM > Jabatan > Tambah Banyak**, **SDM > Jabatan > Ubah Banyak**, **SDM > Struktur Organisasi**, **SDM > Jenis Pekerja**, **SDM > Konfigurasi Sumber Daya Manusia**. | - |
+| 2 | **Rekrut**<br>**SDM > Lowongan Kerja** (teks berformat), **SDM > Halaman Karier**; lamar dari ponsel; **SDM > Aplikasi**, **SDM > Wawancara Karyawan**, **SDM > Penawaran Pekerjaan**. | - |
+| 3 | **Karyawan dan penyambutan**<br>**SDM > Karyawan**, **SDM > Siklus Hidup Karyawan**, **SDM > Perjalanan Saya**. | akun dengan sandi sementara tampil sekali; tugas penyambutan muncul pada penanggung jawabnya. Rinci: pilot HRD. |
+| 4 | **Jadwal dan alat absen**<br>**SDM > Shift**, **SDM > Jadwal Kerja**, **SDM > Status Absensi**, **SDM > Mesin Absensi**, **SDM > Log Perangkat Absen**. | - |
+| 5 | **Absensi**<br>Okta: **SDM > Kehadiran Saya** dengan selfie dan lokasi, **SDM > Penyesuaian Absensi Saya**; HR: **SDM > Attendances**, **SDM > Foto Kehadiran**, **SDM > Penyesuaian Kehadiran**, **SDM > Rekap Absensi**. | - |
+| 6 | **Cuti**<br>**SDM > Jenis Cuti**, **SDM > Saldo Cuti**, **SDM > Pengajuan Izin**, **SDM > Pengajuan Cuti Saya**. Saldo 12: ajukan 6 dua kali lalu 1. | - |
+| 7 | **Tautan kalender**<br>**Pengaturan > Kalender**, **SDM > Koneksi Kalender**: tambahkan ke Google Calendar atau ponsel. | shift, cuti, tenggat tugas muncul; cabut tautan, langganan mati. |
+| 8 | **Perubahan status**<br>**SDM > Perubahan Status Karyawan**, **SDM > Perubahan Status Karyawan > Perjalanan Karier**, **SDM > Mutasi Karyawan**. | - |
+| 9 | **Pengumuman dan surat**<br>**SDM > Announcements**, **SDM > Pengumuman Saya**, **SDM > Templat Surat SDM**, **SDM > Surat-surat SDM**, **SDM > Surat Saya**. | nomor surat berulang menurut aturan; sasaran pengumuman tepat. |
 
 ## Coba salah
-| Coba | Harus |
+| Isian | Hasil yang diharapkan |
 | --- | --- |
 | Lamar dua kali email sama | ditolak |
 | Okta membuka data karyawan lain | ditolak |
@@ -49,10 +29,10 @@ Pabrik butuh operator. Maya membuka lowongan, memilih, menerima, dan memastikan 
 | Hapus jabatan terpakai | ditolak |
 | Karyawan tanpa tautan data mencoba absen lapangan | pesan jelas cara memperbaikinya |
 
-## Sapu halaman
-`dashboard/hrm`, `reports/recruitment-funnel`, `reports/employee-tenure`, `reports/leave-usage`, `reports/leave-liability`, `reports/overtime-and-lateness`, `reports/license-expiry`.
+## Cek laporan dan dasbor
+**Dasbor > Hrm**, **Laporan > Corong Perekrutan**, **Laporan > perjanjian kerja**, **Laporan > Penggunaan Cuti**, **Laporan > Kewajiban Cuti**, **Laporan > Lembur dan Keterlambatan**, **Laporan > Tanggal Kadaluwarsa Lisensi**.
 
-## Bukti selesai
+## Bukti akhir
 Operator baru bisa login, absen, mengajukan cuti, dan muncul di rekap.
 
 ## Rincian angka dan nilai (dipakai saat menguji)
@@ -72,4 +52,4 @@ Bab ini tidak menjurnal uang; yang diuji data dan aturan. Nilai di bawah dipakai
 Nomor surat berurutan tidak melompat; pengumuman "Libur bersama" dengan sasaran departemen Produksi hanya terlihat oleh anggota Produksi.
 
 ### Cek silang
-`reports/leave-usage` Okta 12 hari terpakai; `reports/employee-tenure` memuat Okta; `reports/overtime-and-lateness` menunjukkan terlambat 25 menit.
+**Laporan > Penggunaan Cuti** Okta 12 hari terpakai; **Laporan > perjanjian kerja** memuat Okta; **Laporan > Lembur dan Keterlambatan** menunjukkan terlambat 25 menit.

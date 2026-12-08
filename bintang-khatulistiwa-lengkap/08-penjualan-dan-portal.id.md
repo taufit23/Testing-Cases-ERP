@@ -1,69 +1,43 @@
 # Bab 8. Farhan menjual ke Toko Makmur
 
-## Cerita
-Toko Makmur minta penawaran 20 dus air dan 200 bungkus keripik. Mereka juga ingin bisa melihat tagihan sendiri.
-
 ## Target
-- [ ] Penawaran sampai lunas tanpa ketik ulang.
-- [ ] Batas kredit bekerja.
-- [ ] Portal hanya menampilkan milik sendiri.
+- Penawaran sampai lunas tanpa ketik ulang.
+- Batas kredit bekerja.
+- Portal hanya menampilkan milik sendiri.
 
 ## Langkah
 
-### 1. Aturan dan pemetaan jurnal
-- **Kerjakan:** `sales/sales-configs`, `sales/sales-journal-configuration`.
+| # | Menu dan isian | Hasil yang diharapkan |
+| --- | --- | --- |
 
-### 2. Penawaran
-- **Kerjakan:** `sales/quotations`. 20 dus x 57.500 + 200 x 8.000 = 2.750.000; PPN 302.500; total 3.052.500.
-- **Harus:** setelah disetujui menunggu jawaban pelanggan (perbaikan **BARU**). Formulir minta penawaran publik (`public/quotations/request`) tidak galat untuk pemohon baru. [JL-01](../skenario-profesi/kasus-uji/jual/JL-01-penawaran-jadi-pesanan.id.md)
-
-### 3. Pesanan dan batas kredit
-- **Kerjakan:** `sales/sales-orders`; lalu pesanan kedua sampai total melewati 5.000.000.
-- **Harus:** tertahan untuk persetujuan. [JL-05](../skenario-profesi/kasus-uji/jual/JL-05-batas-kredit.id.md)
-
-### 4. Kirim bertahap
-- **Kerjakan:** `sales/sales-deliveries` 60% dulu.
-- **Harus:** sisa terlihat di `reports/open-sales-orders`. [JL-02](../skenario-profesi/kasus-uji/jual/JL-02-kirim-bertahap.id.md)
-
-### 5. Dikirim langsung pemasok (**BARU**)
-- **Kerjakan:** `sales/dropships` untuk satu baris.
-- **Harus:** stok gudang tidak bergerak. [JL-07](../skenario-profesi/kasus-uji/jual/JL-07-dropship.id.md)
-
-### 6. Faktur dan bayar
-- **Kerjakan:** `sales/sales-invoices`, `sales/sales-payment-bills` dua kali; satu lewat tautan bayar (`finance/online-payments`).
-- **Harus:** status sebagian lalu lunas; faktur total nol tidak bisa diajukan. [JL-03](../skenario-profesi/kasus-uji/jual/JL-03-faktur-dan-pajak.id.md) [JL-04](../skenario-profesi/kasus-uji/jual/JL-04-bayar-sebagian-dan-lunas.id.md)
-
-### 7. Retur
-- **Kerjakan:** `sales/sales-returns` 5 bungkus.
-- **Harus:** nilai retur memuat PPN dengan benar (perbaikan **BARU**). [JL-06](../skenario-profesi/kasus-uji/jual/JL-06-retur-penjualan.id.md)
-
-### 8. Valuta asing
-- **Kerjakan:** faktur 100 USD, kurs berubah saat dibayar. [JL-11](../skenario-profesi/kasus-uji/jual/JL-11-valuta-asing.id.md)
-
-### 9. Portal pelanggan dan pemasok (**BARU**)
-- **Kerjakan:** `client-master/portal-accounts`, `client-master/portal-settings`; dari jendela lain `portal/login` lalu `portal` sebagai Toko Makmur: lihat tagihan, terima penawaran, pesan ulang, ajukan retur. Sebagai pemasok: tanggapi pesanan, isi harga penawaran, kirim faktur. Tangani di `client-master/portal-requests`.
-- **Harus:** hanya data sendiri; setiap permintaan sampai ke staf dengan pemberitahuan.
-
-### 10. Komisi
-- **Kerjakan:** `hrm/commission-rules`, `hrm/commissions`. [JL-12](../skenario-profesi/kasus-uji/jual/JL-12-komisi-sales.id.md)
+| 1 | **Aturan dan pemetaan jurnal**<br>**Penjualan > Konfigurasi Penjualan**, **Penjualan > Konfigurasi Jurnal Penjualan**. | - |
+| 2 | **Penawaran**<br>**Penjualan > Penawaran**. 20 dus x 57.500 + 200 x 8.000 = 2.750.000; PPN 302.500; total 3.052.500. | setelah disetujui menunggu jawaban pelanggan (perbaikan **BARU**). Formulir minta penawaran publik (**halaman publik Minta Penawaran**) tidak galat untuk pemohon baru. |
+| 3 | **Pesanan dan batas kredit**<br>**Penjualan > Pesanan Penjualan**; lalu pesanan kedua sampai total melewati 5.000.000. | tertahan untuk persetujuan. |
+| 4 | **Kirim bertahap**<br>**Penjualan > Pengiriman Penjualan** 60% dulu. | sisa terlihat di **Laporan > Pesanan Penjualan Terbuka**. |
+| 5 | **Dikirim langsung pemasok**<br>**Penjualan > Dropship** untuk satu baris. | stok gudang tidak bergerak. |
+| 6 | **Faktur dan bayar**<br>**Penjualan > Faktur Penjualan**, **Penjualan > Tagihan Pembayaran Penjualan** dua kali; satu lewat tautan bayar (**Keuangan > Pembayaran Online**). | status sebagian lalu lunas; faktur total nol tidak bisa diajukan. |
+| 7 | **Retur**<br>**Penjualan > Retur Penjualan** 5 bungkus. | nilai retur memuat PPN dengan benar (perbaikan **BARU**). |
+| 8 | **Valuta asing**<br>faktur 100 USD, kurs berubah saat dibayar. | - |
+| 9 | **Portal pelanggan dan pemasok**<br>**Manajemen Cabang > Akun Portal**, **Manajemen Cabang > Pengaturan Portal**; dari jendela lain **halaman Masuk Portal** lalu `portal` sebagai Toko Makmur: lihat tagihan, terima penawaran, pesan ulang, ajukan retur. Sebagai pemasok: tanggapi pesanan, isi harga penawaran, kirim faktur. Tangani di **Manajemen Cabang > Permohonan Portal**. | hanya data sendiri; setiap permintaan sampai ke staf dengan pemberitahuan. |
+| 10 | **Komisi**<br>**SDM > Aturan Komisi**, **SDM > Komisi**. | - |
 
 ## Coba salah
-| Coba | Harus |
+| Isian | Hasil yang diharapkan |
 | --- | --- |
-| Terima bayaran lebih dari tagihan | bawaan ditolak (`overpayment_policy` = reject); bila diubah ke "uang muka", kelebihan tercatat sebagai uang muka pelanggan di `finance/party-advances` |
+| Terima bayaran lebih dari tagihan | bawaan ditolak (`overpayment_policy` = reject); bila diubah ke "uang muka", kelebihan tercatat sebagai uang muka pelanggan di **Keuangan > Uang Muka** |
 | Pelanggan portal mengubah alamat ke tagihan pelanggan lain | tidak ditemukan |
 | Tanggal sepakat sebelum tanggal penawaran | ditolak |
 | Retur dua kali melebihi kiriman | ditolak |
 | Dobel klik konversi penawaran | satu pesanan |
 
-## Sapu halaman
-`dashboard/sales`, `reports/sales-analysis`, `reports/gross-margin`, `reports/discount-analysis`, `reports/promo-effectiveness`, `reports/quotation-conversion`, `reports/salesperson-performance`, `reports/sales-target-realization`, `reports/sales-return-analysis`, `reports/customer-ledger`, `reports/ar-aging`, `reports/delivery-performance`, `reports/commission-payouts`, `reports/cashback-liability`.
+## Cek laporan dan dasbor
+**Dasbor > Penjualan**, **Laporan > Analisis Penjualan**, **Laporan > Margin Kotor**, **Laporan > Analisis Diskon**, **Laporan > Efektivitas Promosi**, **Laporan > Konversi Penawaran**, **Laporan > Kinerja Tenaga Penjualan**, **Laporan > Realisasi Target Penjualan**, **Laporan > Analisis Retur Penjualan**, **Laporan > Buku Besar Pelanggan**, **Laporan > Umur Piutang**, **Laporan > Kinerja Pengiriman**, **Laporan > Pembayaran Komisi**, **Laporan > Kewajiban Cashback**.
 
-## Bukti selesai
+## Bukti akhir
 Saldo Toko Makmur di aplikasi sama dengan yang terlihat di portalnya.
 
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Akun bawaan (`sales/sales-journal-configuration`): 1121 Piutang Usaha, 4001 Penjualan, 4012 Retur Penjualan, 2190 Utang Pajak (PPN Keluaran), 5010 Beban Pokok Penjualan, 1410 Persediaan Barang Dagang, selisih kurs ke akun yang dipetakan. **Periksa pemetaan klien dulu**; bila akun kas pemetaan penjualan mengarah ke `1101 Kas dan Setara Kas` (induk), catat sebagai temuan karena bab 3 melarang akun induk.
+Akun bawaan (**Penjualan > Konfigurasi Jurnal Penjualan**): 1121 Piutang Usaha, 4001 Penjualan, 4012 Retur Penjualan, 2190 Utang Pajak (PPN Keluaran), 5010 Beban Pokok Penjualan, 1410 Persediaan Barang Dagang, selisih kurs ke akun yang dipetakan. **Periksa pemetaan klien dulu**; bila akun kas pemetaan penjualan mengarah ke `1101 Kas dan Setara Kas` (induk), catat sebagai temuan karena bab 3 melarang akun induk.
 
 | Langkah | Isi | Hitungan |
 | --- | --- | --- |
@@ -78,4 +52,4 @@ Akun bawaan (`sales/sales-journal-configuration`): 1121 Piutang Usaha, 4001 Penj
 Tagihan bersih Toko Makmur setelah retur: 3.052.500 - 44.400 = **3.008.100** (bab 24). Jangan lupa: **stok keripik harus 215 sebelum langkah ini** (lihat catatan bab 7).
 
 ### Cek silang
-`reports/ar-aging` Toko Makmur dan saldo piutang pelanggan = akun 1121 dikurangi saldo awal (bab 3: 4.000.000 piutang pelanggan lama). `reports/customer-ledger` sama dengan portal Toko Makmur.
+**Laporan > Umur Piutang** Toko Makmur dan saldo piutang pelanggan = akun 1121 dikurangi saldo awal (bab 3: 4.000.000 piutang pelanggan lama). **Laporan > Buku Besar Pelanggan** sama dengan portal Toko Makmur.

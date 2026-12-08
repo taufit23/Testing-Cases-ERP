@@ -1,46 +1,35 @@
 # Bab 16. Rama menyewakan genset
 
-## Cerita
-Genset disewa tujuh hari dengan jaminan, kembali terlambat dua hari dan lecet.
-
 ## Target
-- [ ] Unit tidak dijanjikan dua kali.
-- [ ] Jaminan habis dengan benar.
+- Unit tidak dijanjikan dua kali.
+- Jaminan habis dengan benar.
 
 ## Langkah
 
-### 1. Pengaturan dan armada
-- **Kerjakan:** `rental/rental-configs`, `rental/assets` (satu unit, dan satu kelompok 50 kursi).
+| # | Menu dan isian | Hasil yang diharapkan |
+| --- | --- | --- |
 
-### 2. Penawaran dan pesanan
-- **Kerjakan:** `rental/quotations`, `rental/orders`, `rental/order-items`. 500.000 x 7 = 3.500.000; jaminan 1.000.000.
-
-### 3. Tagih dan bayar
-- **Kerjakan:** `rental/invoices`, `rental/payment-bills`.
-- **Harus:** jaminan tercatat sebagai utang.
-
-### 4. Pemakaian dan kembali
-- **Kerjakan:** `rental/usage-entries`, `rental/returns` dengan kerusakan 300.000. [SW-01](../skenario-profesi/kasus-uji/sewa/SW-01-siklus-sewa.id.md)
-
-### 5. Bentrok
-- **Kerjakan:** pesan unit yang sama untuk minggu depan saat sedang keluar.
-- **Harus:** bawaan ketersediaan dihitung dari pesanan aktif (catat). Nyalakan `rental_availability_by_date` di Setup Cabang: pesanan yang rentang tanggalnya beririsan dengan sewa yang sedang berjalan ditolak, sedangkan rentang yang dimulai sesudah tanggal kembali diterima. [SW-02](../skenario-profesi/kasus-uji/sewa/SW-02-bentrok-jadwal.id.md)
+| 1 | **Pengaturan dan armada**<br>**Sewa > Konfigurasi Sewa**, **Sewa > Aset** (satu unit, dan satu kelompok 50 kursi). | - |
+| 2 | **Penawaran dan pesanan**<br>**Sewa > Penawaran**, **Sewa > Pesanan**, **Sewa > Item Pesanan**. 500.000 x 7 = 3.500.000; jaminan 1.000.000. | - |
+| 3 | **Tagih dan bayar**<br>**Sewa > Faktur**, **Sewa > Tagihan Pembayaran**. | jaminan tercatat sebagai utang. |
+| 4 | **Pemakaian dan kembali**<br>**Sewa > Entri Penggunaan**, **Sewa > Pengembalian** dengan kerusakan 300.000. | - |
+| 5 | **Bentrok**<br>pesan unit yang sama untuk minggu depan saat sedang keluar. | bawaan ketersediaan dihitung dari pesanan aktif (catat). Nyalakan `rental_availability_by_date` di Setup Cabang: pesanan yang rentang tanggalnya beririsan dengan sewa yang sedang berjalan ditolak, sedangkan rentang yang dimulai sesudah tanggal kembali diterima. |
 
 ## Coba salah
-| Coba | Harus |
+| Isian | Hasil yang diharapkan |
 | --- | --- |
 | Sewa 51 kursi dari 50 | ditolak |
 | Kembalikan lebih dari disewa | ditolak |
 | Hapus aset yang pernah disewa | ditolak |
 
-## Sapu halaman
-`dashboard/rental`, `reports/rental-utilization`, `reports/rental-due-returns`, `reports/rental-deposits`, `reports/rental-damages`.
+## Cek laporan dan dasbor
+**Dasbor > Sewa**, **Laporan > Pemanfaatan Sewa**, **Laporan > Pengembalian Jatuh Tempo Rental**, **Laporan > Deposit Sewa**, **Laporan > Kerusakan Sewa**.
 
-## Bukti selesai
+## Bukti akhir
 Saldo jaminan pelanggan nol dan tiap potongannya berdokumen.
 
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Akun bawaan (`rental/rental-configs` pemetaan jurnal): 1121 Piutang Usaha, 4002 Pendapatan Sewa, 2190 Utang Pajak (PPN Keluaran), 2107 Utang Jaminan Sewa Pelanggan, kas atau bank. **Periksa pemetaan dulu**; bila kas mengarah ke induk `1101`, catat.
+Akun bawaan (**Sewa > Konfigurasi Sewa** pemetaan jurnal): 1121 Piutang Usaha, 4002 Pendapatan Sewa, 2190 Utang Pajak (PPN Keluaran), 2107 Utang Jaminan Sewa Pelanggan, kas atau bank. **Periksa pemetaan dulu**; bila kas mengarah ke induk `1101`, catat.
 
 | Langkah | Isi | Hitungan |
 | --- | --- | --- |
@@ -61,4 +50,4 @@ Akun bawaan (`rental/rental-configs` pemetaan jurnal): 1121 Piutang Usaha, 4002 
 Jaminan kembali: bila hanya kerusakan dipotong, **1.000.000 - 300.000 = 700.000** (bab 24); bila denda 500.000 juga dipotong, **200.000**. Pilih satu skenario sesuai pengaturan dan catat. Setelah selesai, saldo 2107 untuk pelanggan = 0.
 
 ### Cek silang
-`reports/rental-deposits` = saldo akun 2107 (bab 24); `reports/rental-damages` memuat 300.000; `reports/rental-utilization` Genset 7 hari terpakai.
+**Laporan > Deposit Sewa** = saldo akun 2107 (bab 24); **Laporan > Kerusakan Sewa** memuat 300.000; **Laporan > Pemanfaatan Sewa** Genset 7 hari terpakai.

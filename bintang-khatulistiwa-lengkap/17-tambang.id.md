@@ -1,54 +1,38 @@
 # Bab 17. Sinta di konsesi (**BARU**: rantai batubara)
 
-## Cerita
-Batubara digali, diangkut ke pelabuhan, dicampur, dikapalkan, lalu ditagih sesuai hasil laboratorium.
-
 ## Target
-- [ ] Tonase seimbang dari pit sampai kapal.
-- [ ] Harga mengikuti mutu.
+- Tonase seimbang dari pit sampai kapal.
+- Harga mengikuti mutu.
 
 ## Langkah
 
-### 1. Master
-- **Kerjakan:** `mining/config`, `mining/sites`, `mining/pits`, `mining/stockpiles`, `mining/equipment`, `mining/cost-categories`, `mining/quality-parameters`, `mining/royalty-rates`.
+| # | Menu dan isian | Hasil yang diharapkan |
+| --- | --- | --- |
 
-### 2. Rencana dan produksi
-- **Kerjakan:** `mining/production-plans`, `mining/production-logs` 1.000 ton, `mining/equipment-logs`.
-
-### 3. Bahan bakar dan perbaikan
-- **Kerjakan:** `mining/work-orders`, `mining/material-issues`.
-- **Harus:** lewat kuota diperingatkan atau diblokir.
-
-### 4. Angkut dan campur
-- **Kerjakan:** `mining/haulings` 950 ton, `mining/process-orders` campur dua tumpukan, `mining/stock-qualities`, `mining/survey-reconciliations`.
-- **Harus:** selisih survei menjadi draf penyesuaian stok. [TB-01](../skenario-profesi/kasus-uji/tambang/TB-01-tonase-seimbang.id.md)
-
-### 5. Kontrak dan kapal
-- **Kerjakan:** `mining/sales-contracts` (kalori 5.000, 800.000 per ton), `mining/shipments` 900 ton.
-
-### 6. Tagih sesuai mutu
-- **Kerjakan:** faktur dari kontrak dan hasil lab; `mining/quality-credit-notes`. [TB-02](../skenario-profesi/kasus-uji/tambang/TB-02-harga-mengikuti-mutu.id.md)
-
-### 7. Biaya dan royalti
-- **Kerjakan:** `mining/costing-runs`, `mining/royalties`, `mining/held-journals`.
-- **Harus:** royalti hanya untuk angkutan pelabuhan yang terkirim, sekali.
+| 1 | **Master**<br>**Penambangan > Konfigurasi**, **Penambangan > Situs**, **Penambangan > Pit**, **Penambangan > Gudang**, **Penambangan > Peralatan**, **Penambangan > Cost Categories**, **Penambangan > Parameter Kualitas**, **Penambangan > Tarif Royalty**. | - |
+| 2 | **Rencana dan produksi**<br>**Penambangan > Rencana Produksi**, **Penambangan > Log Produksi** 1.000 ton, **Penambangan > Catatan Peralatan**. | - |
+| 3 | **Bahan bakar dan perbaikan**<br>**Penambangan > Perintah Kerja**, **Penambangan > Pengeluaran Material**. | lewat kuota diperingatkan atau diblokir. |
+| 4 | **Angkut dan campur**<br>**Penambangan > Pengangkutan** 950 ton, **Penambangan > Order Proses** campur dua tumpukan, **Penambangan > Kualitas Stok**, **Penambangan > Rekonsiliasi Survei**. | selisih survei menjadi draf penyesuaian stok. |
+| 5 | **Kontrak dan kapal**<br>**Penambangan > Kontrak Penjualan** (kalori 5.000, 800.000 per ton), **Penambangan > Pengiriman** 900 ton. | - |
+| 6 | **Tagih sesuai mutu**<br>faktur dari kontrak dan hasil lab; **Penambangan > Nota Kredit Kualitas**. | - |
+| 7 | **Biaya dan royalti**<br>**Penambangan > Proses Costing**, **Penambangan > Royalti**, **Penambangan > Jurnal yang Ditahan**. | royalti hanya untuk angkutan pelabuhan yang terkirim, sekali. |
 
 ## Coba salah
-| Coba | Harus |
+| Isian | Hasil yang diharapkan |
 | --- | --- |
 | Angkut lebih dari stok tumpukan | ditolak |
 | Terima angkutan yang belum berangkat | ditolak |
 | Susut besar tanpa alasan | ditolak |
 | Hapus master yang dirujuk dokumen | ditolak |
 
-## Sapu halaman
-`dashboard/mining`, `reports/mining-production`, `reports/mining-hauling`, `reports/mining-quality`, `reports/mining-royalty`, `reports/mining-equipment-utilization`, `reports/mining-survey-reconciliation`.
+## Cek laporan dan dasbor
+**Dasbor > Penambangan**, **Laporan > Produksi Pertambangan**, **Laporan > Pengangkutan Tambang**, **Laporan > Kualitas Penambangan**, **Laporan > Royalti Pertambangan**, **Laporan > Pemanfaatan Peralatan Pertambangan**, **Laporan > Rekonsiliasi Survei Penambangan**.
 
-## Bukti selesai
+## Bukti akhir
 Produksi = kapal + stok + susut tercatat.
 
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Akun bawaan (`mining/config` pemetaan jurnal): 1410 Persediaan Barang Dagang (stok batubara), 5544 Biaya Produksi Tambang Dibebankan, 5545 Beban Royalti, 2112 Utang Royalti, kas atau bank untuk bayar royalti. Penjualan memakai pemetaan penjualan (1121 Piutang Usaha, 4001 Penjualan, 2190 Utang Pajak). Buat barang **Batubara** (ton) dan **Solar** (liter, beli 12.000) khusus bab ini.
+Akun bawaan (**Penambangan > Konfigurasi** pemetaan jurnal): 1410 Persediaan Barang Dagang (stok batubara), 5544 Biaya Produksi Tambang Dibebankan, 5545 Beban Royalti, 2112 Utang Royalti, kas atau bank untuk bayar royalti. Penjualan memakai pemetaan penjualan (1121 Piutang Usaha, 4001 Penjualan, 2190 Utang Pajak). Buat barang **Batubara** (ton) dan **Solar** (liter, beli 12.000) khusus bab ini.
 
 | Langkah | Isi | Hitungan |
 | --- | --- | --- |
@@ -70,4 +54,4 @@ Akun bawaan (`mining/config` pemetaan jurnal): 1410 Persediaan Barang Dagang (st
 | Harga pokok 900 ton | 5010 | 1410 |
 
 ### Cek silang
-Produksi 1.000 = kapal 900 + stok pelabuhan 50 + stok pit 50 (tidak ada susut tak bernama). `reports/mining-royalty` 21.600.000, sekali walau dijalankan dua kali.
+Produksi 1.000 = kapal 900 + stok pelabuhan 50 + stok pit 50 (tidak ada susut tak bernama). **Laporan > Royalti Pertambangan** 21.600.000, sekali walau dijalankan dua kali.

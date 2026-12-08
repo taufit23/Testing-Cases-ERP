@@ -1,54 +1,28 @@
 # Bab 10. Intan di meja kasir
 
-## Cerita
-Toko buka pukul delapan. Antrean datang, internet sempat mati, seorang pelanggan minta uang kembali.
-
 ## Target
-- [ ] Uang laci cocok.
-- [ ] Tetap berjualan saat jaringan putus.
-- [ ] Pembatalan selalu berizin dan berjejak.
+- Uang laci cocok.
+- Tetap berjualan saat jaringan putus.
+- Pembatalan selalu berizin dan berjejak.
 
 ## Langkah
 
-### 1. Wizard mulai berjualan (**BARU**)
-- **Kerjakan:** `pos/pos-setup`: kasir sederhana, impor dari aplikasi kasir lain. Lalu `pos/pos-configs`.
-- **Harus:** bisa menjual dalam beberapa menit tanpa membaca manual.
+| # | Menu dan isian | Hasil yang diharapkan |
+| --- | --- | --- |
 
-### 2. Perangkat (**BARU**)
-- **Kerjakan:** `pos/pos-devices`, `pos/customer-display`: printer USB, Bluetooth, atau serial; laci; pemindai.
-- **Harus:** pindai barcode masuk tanpa fokus di kolom; antrean cetak terlihat bila printer mati.
-
-### 3. Buka sesi
-- **Kerjakan:** `pos/cash-sessions` modal 200.000.
-- **Harus:** gudang terkunci dijelaskan di formulir.
-
-### 4. Berjualan
-- **Kerjakan:** `pos/pos-transactions`: tunai, QRIS, campur; member dengan kartu (**BARU**); diskon kode; promo bertumpuk (**BARU**); produk jasa tanpa stok.
-- **Harus:** stok turun; poin atau cashback benar. [KS-04](../skenario-profesi/kasus-uji/kasir/KS-04-bayar-campur-dan-gateway.id.md) [KS-05](../skenario-profesi/kasus-uji/kasir/KS-05-promo-bertumpuk.id.md)
-
-### 5. Struk
-- **Kerjakan:** cetak; kirim struk digital lewat QR, WhatsApp, email (**BARU**) di `pos/receipt-deliveries`; isi penilaian, lihat `pos/receipt-feedback`.
-- **Harus:** tautan hanya menampilkan struk itu; bisa dicabut. [AM-11](../skenario-profesi/kasus-uji/keamanan/AM-11-tautan-publik.id.md)
-
-### 6. Kas masuk keluar dan setoran
-- **Kerjakan:** keluar 20.000; `client-master/cashier-deposits`.
-
-### 7. Void dan refund (**BARU**: persetujuan supervisor)
-- **Harus:** kasir tidak bisa sendiri; atasan tidak bisa menyetujui tindakannya sendiri. [KS-02](../skenario-profesi/kasus-uji/kasir/KS-02-void-dan-refund.id.md)
-
-### 8. Internet mati
-- **Kerjakan:** nyalakan mode offline; jual 3 transaksi; muat ulang; sambungkan.
-- **Harus:** terkirim sekali. [KS-03](../skenario-profesi/kasus-uji/kasir/KS-03-offline-lalu-tersambung.id.md)
-
-### 9. Dua kasir, satu barang
-- **Harus:** stok tidak pernah minus. [KS-06](../skenario-profesi/kasus-uji/kasir/KS-06-dua-kasir-satu-barang.id.md)
-
-### 10. Tutup sesi
-- **Data:** 200.000 + tunai 350.000 - keluar 20.000 - setor 300.000 = 230.000. Hitung 225.000.
-- **Harus:** selisih -5.000 bernama. [KS-01](../skenario-profesi/kasus-uji/kasir/KS-01-satu-shift-hitung-uang.id.md)
+| 1 | **Wizard mulai berjualan**<br>**Kasir > Mulai Berjualan**: kasir sederhana, impor dari aplikasi kasir lain. Lalu **Point of Sale > Konfigurasi POS**. | bisa menjual dalam beberapa menit tanpa membaca manual. |
+| 2 | **Perangkat**<br>**Point of Sale > Perangkat Titik Penjualan**, **Kasir > Layar Pelanggan**: printer USB, Bluetooth, atau serial; laci; pemindai. | pindai barcode masuk tanpa fokus di kolom; antrean cetak terlihat bila printer mati. |
+| 3 | **Buka sesi**<br>**Point of Sale > Sesi Uang Tunai** modal 200.000. | gudang terkunci dijelaskan di formulir. |
+| 4 | **Berjualan**<br>**Point of Sale > Transaksi POS**: tunai, QRIS, campur; member dengan kartu; diskon kode; promo bertumpuk; produk jasa tanpa stok. | stok turun; poin atau cashback benar. |
+| 5 | **Struk**<br>cetak; kirim struk digital lewat QR, WhatsApp, email di **Point of Sale > Pengiriman Struk**; isi penilaian, lihat **Point of Sale > Umpan Balik Struk**. | tautan hanya menampilkan struk itu; bisa dicabut. |
+| 6 | **Kas masuk keluar dan setoran**<br>keluar 20.000; **Manajemen Cabang > Deposit Kasir**. | - |
+| 7 | **Void dan refund**<br> | kasir tidak bisa sendiri; atasan tidak bisa menyetujui tindakannya sendiri. |
+| 8 | **Internet mati**<br>nyalakan mode offline; jual 3 transaksi; muat ulang; sambungkan. | terkirim sekali. |
+| 9 | **Dua kasir, satu barang**<br> | stok tidak pernah minus. |
+| 10 | **Tutup sesi**<br>Data: 200.000 + tunai 350.000 - keluar 20.000 - setor 300.000 = 230.000. Hitung 225.000. | selisih -5.000 bernama. |
 
 ## Coba salah
-| Coba | Harus |
+| Isian | Hasil yang diharapkan |
 | --- | --- |
 | Ambil kas melebihi isi laci | ditolak |
 | Jual setelah sesi ditutup | ditolak |
@@ -56,14 +30,14 @@ Toko buka pukul delapan. Antrean datang, internet sempat mati, seorang pelanggan
 | Kode promo habis kuota | ditolak |
 | Kasir membuka laporan keuntungan | ditolak |
 
-## Sapu halaman
-`dashboard/pos`, `reports/pos-daily-closing`, `reports/pos-sales-summary`, `reports/pos-sales-by-store`, `reports/pos-sales-by-time`, `reports/pos-product-performance`, `reports/pos-cashier-performance`, `reports/pos-cash-movements`, `reports/pos-cash-variance`, `reports/pos-payment-reconciliation`, `reports/pos-tax`, `reports/pos-void-refund-audit`, `reports/pos-void-review`, `reports/pos-override-audit`, `reports/pos-event-audit`, `reports/held-orders`, `reports/basket-kpis`, `reports/day-book`, `reports/cashier-deposits`.
+## Cek laporan dan dasbor
+**Dasbor > Pos**, **Laporan > Penutupan Harian Pos**, **Laporan > Ringkasan Penjualan POS**, **Laporan > Penjualan POS Berdasarkan Toko**, **Laporan > Penjualan POS Berdasarkan Waktu**, **Laporan > Kinerja Produk POS**, **Laporan > Kinerja Kasir Pos**, **Laporan > Pergerakan Kas POS**, **Laporan > Varian Kas Pos**, **Laporan > Rekonsiliasi Pembayaran Pos**, **Laporan > Pajak Pos**, **Laporan > Audit Pengembalian Dana Pembatalan POS**, **Laporan > Tinjauan Void dan Refund di POS**, **Laporan > Audit Pos Override**, **Laporan > Audit Event POS**, **Laporan > Pesanan Tertahan**, **Laporan > KPI Keranjang**, **Laporan > Buku Harian**, **Laporan > Deposit Kasir**.
 
-## Bukti selesai
+## Bukti akhir
 Penjualan = uang laci + nontunai + setoran, dan jurnal penjualannya ada.
 
 ## Rincian angka, akun, dan jurnal (dipakai saat menguji)
-Akun bawaan (`pos/pos-configs` pemetaan jurnal kasir): kas kasir, 1427 Kliring Pembayaran Online (QRIS), 4001 Penjualan, 2190 Utang Pajak (PPN Keluaran), 5010 Beban Pokok Penjualan, 1410 Persediaan Barang Dagang, 5541 Selisih Kas (Lebih/Kurang), 2113 Utang Deposit Kasir. **Periksa pemetaan dulu**; bila akun kas kasir memakai `1101 Kas dan Setara Kas` (induk) catat sebagai temuan. Angka memakai harga eceran yang **sudah termasuk PPN 11%** (atur di `pos/pos-configs`); bila harga belum termasuk pajak, tambahkan 11% dan hitung ulang kolom jurnal.
+Akun bawaan (**Point of Sale > Konfigurasi POS** pemetaan jurnal kasir): kas kasir, 1427 Kliring Pembayaran Online (QRIS), 4001 Penjualan, 2190 Utang Pajak (PPN Keluaran), 5010 Beban Pokok Penjualan, 1410 Persediaan Barang Dagang, 5541 Selisih Kas (Lebih/Kurang), 2113 Utang Deposit Kasir. **Periksa pemetaan dulu**; bila akun kas kasir memakai `1101 Kas dan Setara Kas` (induk) catat sebagai temuan. Angka memakai harga eceran yang **sudah termasuk PPN 11%** (atur di **Point of Sale > Konfigurasi POS**); bila harga belum termasuk pajak, tambahkan 11% dan hitung ulang kolom jurnal.
 
 ### Satu shift Intan (ikuti persis agar kunci jawaban bab 24 cocok)
 | Langkah | Isi | Hitungan |
@@ -86,4 +60,4 @@ Akun bawaan (`pos/pos-configs` pemetaan jurnal kasir): kas kasir, 1427 Kliring P
 | Selisih -5.000 | 5541 Selisih Kas: 5.000 | Kas kasir: 5.000 |
 
 ### Cek silang
-`reports/pos-daily-closing`: penjualan 500.000 = tunai 350.000 + nontunai 150.000; laci seharusnya 230.000; selisih -5.000. Stok air turun 80, keripik turun 25. Pada langkah 8, tiga transaksi offline senilai bebas masuk **sekali** (ID transaksi unik).
+**Laporan > Penutupan Harian Pos**: penjualan 500.000 = tunai 350.000 + nontunai 150.000; laci seharusnya 230.000; selisih -5.000. Stok air turun 80, keripik turun 25. Pada langkah 8, tiga transaksi offline senilai bebas masuk **sekali** (ID transaksi unik).
