@@ -9,9 +9,34 @@ Akun: Maya (SDM, **maya@bintang.test**), Okta (calon operator, **okta@bintang.te
 
 ## Langkah
 
+### Langkah 1: Konfigurasi SDM
+
+**Menu:** SDM > Konfigurasi Sumber Daya Manusia (login Dian). Buka tiap bagian, isi sesuai tabel, lalu **Simpan**.
+
+| Bagian | Pengaturan | Isi |
+| --- | --- | --- |
+| Karyawan | Buat akun masuk otomatis untuk karyawan baru | **Nyala** |
+| Karyawan | Turunkan peran dari posisi karyawan | **Nyala** |
+| Karyawan | Mulai penyambutan otomatis | **Nyala** |
+| Karyawan | Peran bawaan karyawan baru | **Karyawan** |
+| Karyawan | Rahasiakan data karyawan | **Nyala** |
+| Kehadiran | Jam hari kerja | **8** |
+| Kehadiran | Setengah hari pagi | **4** jam |
+| Kehadiran | Setengah hari siang | **4** jam |
+| Cuti | Cuti harus disetujui | **Nyala** |
+| Cuti | Cuti yang diajukan SDM untuk orang lain langsung disetujui | **Mati** |
+| Penggajian | Siklus penggajian | **Bulan kalender** (biarkan bawaan; diisi lengkap di bab 13) |
+| Penggajian | Pembulatan | **Tanpa pembulatan** (biarkan bawaan) |
+| Pengumuman dan Surat | Pengumuman | **Nyala** |
+| Pengumuman dan Surat | Surat SDM | **Nyala** |
+| Pengumuman dan Surat | Nomor surat mulai ulang | **Tiap tahun** |
+
+**Hasil yang diharapkan:** tersimpan dengan pesan sukses; bagian yang dimatikan tidak muncul sebagai menu aktif bagi karyawan.
+
+### Langkah 2 sampai 8: Struktur, cuti, area absen, rekrutmen
+
 | # | Menu | Isi / lakukan | Hasil yang diharapkan |
 | --- | --- | --- | --- |
-| 1 | **SDM > Konfigurasi Sumber Daya Manusia** (Dian) | Bagian **Karyawan**: nyalakan **Buat akun masuk otomatis untuk karyawan baru**, **Turunkan peran dari posisi karyawan**, **Mulai penyambutan otomatis**; Peran bawaan karyawan baru: **Karyawan**; **Rahasiakan data karyawan**: nyala. Bagian **Kehadiran**: jam hari kerja **8**, setengah hari pagi **4**, setengah hari siang **4**. Bagian **Cuti**: cuti harus disetujui: nyala; cuti yang diajukan SDM untuk orang lain langsung disetujui: mati. Bagian **Penggajian** (diisi di bab 13; di sini biarkan bawaan): siklus **bulan kalender**, pembulatan **tanpa pembulatan**. Bagian **Pengumuman dan Surat**: nyalakan keduanya; nomor surat mulai ulang **tiap tahun**. Simpan. | Tersimpan; pesan sukses. Bagian yang dimatikan tidak muncul sebagai menu aktif untuk karyawan. |
 | 2 | **SDM > Departemen** | Tambah tiga: **Produksi**, **Toko**, **Keuangan** (status aktif). | Tiga departemen tampil di daftar. |
 | 3 | **SDM > Jenis Pekerja** | Tambah **Tetap** (tanpa tanggal berakhir) dan **Kontrak** (ada tanggal berakhir). | Dua jenis tampil. |
 | 4 | **SDM > Posisi** | Tambah: **Operator Produksi** (departemen Produksi, peran **Karyawan**), **Kasir** (Toko, peran **Kasir**), **Staf Keuangan** (Keuangan, peran **Keuangan**). Coba **Tambah Banyak**: dua posisi uji **Uji A** dan **Uji B**, lalu **Ubah Banyak** (ganti departemen ke Toko), lalu hapus keduanya. Buka **Struktur Organisasi**. | Tiga posisi tersimpan; struktur organisasi menampilkan tiga departemen dengan posisinya. |
@@ -19,7 +44,75 @@ Akun: Maya (SDM, **maya@bintang.test**), Okta (calon operator, **okta@bintang.te
 | 6 | **SDM > Konfigurasi Sumber Daya Manusia**, bagian **Area Kehadiran** (Dian) | Titik pusat = lokasi cabang Toko dan Dapur, radius **100 meter**; nyalakan **Karyawan di luar radius tidak bisa absen**. | Tersimpan. Dipakai pada langkah absensi di bawah. |
 | 7 | **SDM > Lowongan Kerja**, **Halaman Karier** | Lowongan **Operator Produksi**: 1 posisi, gaji **6.000.000**, ditutup **30 hari lagi**, deskripsi dengan teks berformat (huruf tebal, daftar). Buka Halaman Karier dan **lamar dari ponsel** sebagai tiga orang: **Okta** (okta@bintang.test), **Rudi** (rudi@mail.com), **Sari** (sari@mail.com). Lamar sekali lagi memakai email Okta. | Tiga lamaran masuk **SDM > Aplikasi**; lamaran kedua dengan email Okta **ditolak**. |
 | 8 | **SDM > Wawancara Karyawan**, **Penawaran Pekerjaan** | Wawancara Okta: tanggal besok jam 10.00, hasil **Lulus**. Penawaran ke Okta: gaji pokok **6.000.000**, mulai tanggal **1 bulan ini**. | Penawaran tersimpan dan diterima. |
-| 9 | **SDM > Karyawan > Tambah** (Maya) | **Okta (dari lamaran)**: dari lamaran yang diterima; Nama depan **Okta**, belakang **Pratama**, Email **okta@bintang.test**, Telepon **081200000001**, Jenis kelamin **Laki-laki**, Tempat lahir **Bandung**, Tanggal lahir **1998-04-12**, Agama **Islam**, Alamat **Jl. Merdeka 10 Bandung**. Pekerjaan: Departemen **Produksi**, Posisi **Operator Produksi**, Jenis **Kontrak**, Tanggal masuk **tanggal 1 bulan ini**, Akhir kontrak **1 tahun kemudian**, Gaji pokok **6.000.000**, PTKP **TK/0**, Atasan **kosong**. Bank **BCA**, nomor **5550001111**, atas nama **Okta Pratama**. Sistem: nyalakan **Buat akun masuk**; lokasi absen **Harus absen di dalam area**. Simpan. **Tambah juga Intan**: Nama **Intan Lestari**, Email **intan@bintang.test**, Telepon **081200000002**, Perempuan, lahir **Bandung 2000-08-20**, Islam, Alamat **Jl. Cihampelas 5 Bandung**, Departemen **Toko**, Posisi **Kasir**, Jenis **Tetap**, masuk **tanggal 1 bulan ini**, Gaji pokok **4.500.000**, PTKP **TK/0**, Bank **BCA 5550002222** atas nama **Intan Lestari**; **jangan** buat akun baru, pilih **Hubungkan pengguna sistem** = pengguna Intan (akunnya sudah ada dari penyiapan klien). | Nomor karyawan otomatis; sandi sementara tampil **sekali** (salin); akun Okta dibuat dengan peran dari posisinya; Intan terhubung ke akun yang sudah ada. Tugas penyambutan (**laptop, seragam, pengenalan**) muncul pada penanggung jawabnya. Okta melihat **Perjalanan Saya**. Menyimpan tanpa nama depan atau tanggal masuk ditolak. |
+
+### Langkah 9: Tambah karyawan
+
+**Menu:** SDM > Karyawan > Tambah (login Maya). Buat **dua** karyawan, Okta lalu Intan. Untuk Okta, mulai dari lamaran yang diterima di langkah 8 (data lamaran terisi otomatis); lengkapi sesuai tabel.
+
+#### 9a. Okta Pratama (operator produksi, akun baru)
+
+| Bagian | Field | Isi |
+| --- | --- | --- |
+| Data pribadi | Nama depan | **Okta** |
+| Data pribadi | Nama belakang | **Pratama** |
+| Data pribadi | Email | **okta@bintang.test** |
+| Data pribadi | Telepon | **081200000001** |
+| Data pribadi | Jenis kelamin | **Laki-laki** |
+| Data pribadi | Tempat lahir | **Bandung** |
+| Data pribadi | Tanggal lahir | **12-04-1998** |
+| Data pribadi | Agama | **Islam** |
+| Data pribadi | Alamat | **Jl. Merdeka 10 Bandung** |
+| Pekerjaan | Departemen | **Produksi** |
+| Pekerjaan | Posisi | **Operator Produksi** |
+| Pekerjaan | Jenis pekerja | **Kontrak** |
+| Pekerjaan | Tanggal masuk | **tanggal 1 bulan ini** |
+| Pekerjaan | Akhir kontrak | **1 tahun setelah tanggal masuk** |
+| Pekerjaan | Gaji pokok | **6.000.000** |
+| Pekerjaan | Status PTKP | **TK/0** |
+| Pekerjaan | Atasan | **kosong** |
+| Bank | Nama bank | **BCA** |
+| Bank | Nomor rekening | **5550001111** |
+| Bank | Atas nama | **Okta Pratama** |
+| Sistem | Buat akun masuk | **Nyala** (akun baru dibuat) |
+| Sistem | Lokasi absen | **Harus absen di dalam area** |
+
+#### 9b. Intan Lestari (kasir, akun sudah ada)
+
+| Bagian | Field | Isi |
+| --- | --- | --- |
+| Data pribadi | Nama depan | **Intan** |
+| Data pribadi | Nama belakang | **Lestari** |
+| Data pribadi | Email | **intan@bintang.test** |
+| Data pribadi | Telepon | **081200000002** |
+| Data pribadi | Jenis kelamin | **Perempuan** |
+| Data pribadi | Tempat lahir | **Bandung** |
+| Data pribadi | Tanggal lahir | **20-08-2000** |
+| Data pribadi | Agama | **Islam** |
+| Data pribadi | Alamat | **Jl. Cihampelas 5 Bandung** |
+| Pekerjaan | Departemen | **Toko** |
+| Pekerjaan | Posisi | **Kasir** |
+| Pekerjaan | Jenis pekerja | **Tetap** |
+| Pekerjaan | Tanggal masuk | **tanggal 1 bulan ini** |
+| Pekerjaan | Gaji pokok | **4.500.000** |
+| Pekerjaan | Status PTKP | **TK/0** |
+| Bank | Nama bank | **BCA** |
+| Bank | Nomor rekening | **5550002222** |
+| Bank | Atas nama | **Intan Lestari** |
+| Sistem | Buat akun masuk | **Mati**; pilih **Hubungkan pengguna sistem** = pengguna Intan (akunnya sudah ada dari penyiapan klien) |
+
+**Hasil yang diharapkan:**
+
+- Nomor karyawan terisi otomatis.
+- Untuk Okta, sandi sementara tampil **sekali** (salin); akunnya dibuat dengan peran dari posisinya.
+- Intan terhubung ke akun yang sudah ada, tanpa akun baru.
+- Tugas penyambutan (**laptop, seragam, pengenalan**) muncul pada penanggung jawabnya.
+- Okta melihat **Perjalanan Saya**.
+- Menyimpan tanpa nama depan atau tanpa tanggal masuk **ditolak**.
+
+### Langkah 10 sampai 15: Jadwal, kehadiran, cuti, kalender, karier, surat
+
+| # | Menu | Isi / lakukan | Hasil yang diharapkan |
+| --- | --- | --- | --- |
 | 10 | **SDM > Jadwal Kerja**, **Mesin Absensi**, **Log Perangkat Absen** | Jadwalkan **Okta** dan **Intan** ke shift **Pagi** untuk bulan ini. Daftarkan satu mesin absensi uji: nama **Mesin Pintu Depan**, kode **MSN-01**, lokasi **Toko dan Dapur**. Buka **Log Perangkat Absen**. | Jadwal Okta dan Intan tampil di kalender jadwal; log perangkat terbaca tanpa galat. |
 | 11 | **SDM > Kehadiran Saya** (Okta), **Penyesuaian Absensi Saya** | Absen masuk **08.25** dengan selfie di lokasi toko; coba absen dari luar area (ditolak). Ajukan koreksi absensi: pulang **16.00**, alasan **Lupa absen pulang**. Maya menyetujui di **SDM > Penyesuaian Kehadiran**. Lihat juga **Foto Kehadiran** dan **Rekap Absensi**. | Terlambat **25 menit** tercatat; absen luar area ditolak; koreksi disetujui. |
 | 12 | **SDM > Saldo Cuti**, **Pengajuan Cuti Saya**, **Pengajuan Izin** | Periksa **Saldo Cuti** Okta: jenis **Tahunan** harus **12 hari** (bila kosong, buat saldo manual 12). Okta mengajukan cuti **6 hari** (Maya menyetujui), lalu **6 hari** (disetujui), lalu **1 hari**. Ajukan juga satu **izin** setengah hari. | Pengajuan ketiga **ditolak** karena saldo 0. |
