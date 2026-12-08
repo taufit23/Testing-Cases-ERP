@@ -6,6 +6,10 @@ Format tiap file konsisten dengan `docs/testing-flow-core-to-purchasing.id.md`: 
 
 ## Isi
 
+### `proposal-erp-jasa-acara/` — ringkasan untuk direksi (non-IT)
+
+Alasan bisnis mengembangkan ERP untuk usaha jasa acara dan kegiatan (Wedding Organizer, outbound, trip petualangan), ditulis tanpa istilah teknis. Mulai dari [`ringkasan-untuk-direksi.id.md`](./proposal-erp-jasa-acara/ringkasan-untuk-direksi.id.md).
+
 ### `skenario-profesi/` — mulai dari sini
 
 Uji dengan menjadi pemegang jabatan (HRD, kasir, gudang, dan seterusnya): ada target kerja, dan tiap langkah dijelaskan apa, kenapa, dan akibatnya. Lihat [`skenario-profesi/README.md`](./skenario-profesi/README.md).
