@@ -52,7 +52,7 @@ Tiap bab berisi: **Cerita**, **Target**, **Langkah** (apa, kenapa, kerjakan, yan
 
 - **BARU**: fitur yang ditambahkan belakangan; uji lebih teliti.
 - Kode seperti JL-04 menunjuk [kasus uji mendalam](../skenario-profesi/kasus-uji/README.md) dengan angka rinci.
-- Halaman ditulis sebagai alamat: `sales/sales-orders` berarti `/sales/sales-orders`.
+- Menu ditulis seperti di sidebar: **Grup > Menu** (contoh: **Penjualan > Pesanan Penjualan**). Nama persis bisa sedikit beda di tampilan Anda; catat bila ada yang tidak ketemu.
 - Saklar yang bawaannya mati disebut di langkahnya. Nyalakan dulu.
 
 ## Urutan dan perkiraan waktu
