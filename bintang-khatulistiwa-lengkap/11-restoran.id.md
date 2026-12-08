@@ -13,7 +13,7 @@ Biaya resep: Es kopi susu = 18 g kopi (@200) + 150 ml susu (@20) + 20 g gula (@1
 
 | # | Menu | Isi / lakukan | Hasil yang diharapkan |
 | --- | --- | --- | --- |
-| 1 | **Restoran > Konfigurasi** (Dian) | Pemetaan jurnal: kas/kliring restoran **1102** (kas) dan **1427** (QRIS), penjualan **4001**, pajak keluaran **2190**, biaya bahan **5010**, persediaan **1410**. Periksa dan catat bila kas mengarah ke induk 1101. Pajak restoran **11%**, layanan **0%**. | Tersimpan. |
+| 1 | **Restoran > Konfigurasi** (Dian) | Pemetaan jurnal: kas/kliring restoran **1102** (kas) dan **1427** (QRIS), penjualan **4001**, pajak keluaran **2190**, biaya bahan **5010**, persediaan **1410**. Periksa dan catat bila kas mengarah ke induk 1101. Pajak restoran **11%**, layanan **0%**. Tab **Layanan dan Tutup**: jenis pesanan bawaan **Makan di Tempat**; biaya layanan **5%**; target waktu penyajian **15 menit**; bebaskan meja otomatis saat pesanan ditutup **nyala**; pesanan mandiri lewat QR **wajib dikonfirmasi pelayan** **nyala**. Mode jurnal penutupan penjualan **Otomatis**, jurnal butuh persetujuan **mati**. | Tersimpan. |
 | 2 | **Restoran > Lantai**, **Area**, **Meja**, **Denah Lantai**, **Stasiun Dapur** | Lantai **Lantai 1**. Area **Dalam** (meja **M1, M2, M3, M4**) dan **Teras** (meja **T1, T2**). Stasiun dapur **Bar**. | Denah tampil enam meja. |
 | 3 | **Restoran > Menu**, **Menu Makanan** | Menu **Es kopi susu** (produk BK-ESK-001, stasiun Bar, harga 22.000) dengan pilihan **Tambah shot kopi (+5.000)**. | Menu tampil di terminal. |
 | 4 | **Restoran > Meja > Cetak QR** | Cetak kartu QR untuk 6 meja. Pilih semua meja **M1 sampai M6** lalu cetak; tiap kartu QR menampilkan nomor meja. | Kartu berukuran tetap **5 × 10 cm**. |
