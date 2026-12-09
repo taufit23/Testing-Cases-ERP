@@ -136,3 +136,22 @@ Catatan:
 
 - Peta terjemahan satu bahasa dimuat sekaligus (puluhan ribu baris), jadi dibaca dari cache. Cache dibuang otomatis setiap ada nilai yang berubah.
 - Perubahan nilai lewat daftar koreksi developer langsung menghapus cache bahasa itu, jadi hasilnya terlihat di layar tanpa menunggu.
+
+## 7. Tampilan pengelolaan terjemahan
+
+Terjemahan dikelola lewat satu halaman. Setiap baris di layar adalah satu baris tabel `translations`.
+
+![Halaman pengelolaan terjemahan](gambar/halaman-pengelolaan-terjemahan.png)
+
+| Bagian layar | Fungsi |
+| --- | --- |
+| Kotak pencarian + tombol **Search** | mencari menurut key atau teks (contoh: `POS`) |
+| Tombol **All / English / Indonesia** | menyaring menurut bahasa |
+| Kolom **Source** | asal key: `FRONTEND` atau `BACKEND` |
+| Kolom **Key** | key lengkap, selalu berawalan `content.` |
+| Kolom **Value** | teks terjemahan, bisa langsung diedit di tempat |
+| Kolom **Language** | bahasa baris itu |
+| **Save** / **Discard Changes** | menyimpan atau membatalkan semua suntingan sekaligus (angka di tombol = jumlah baris yang berubah) |
+| **Sync Translation Keys** | menarik key baru dari kode ke tabel |
+
+Alur penguji: cari kata, periksa kolom Value, perbaiki teks yang janggal, lalu tekan **Save**.
