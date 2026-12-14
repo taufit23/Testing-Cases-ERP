@@ -4,6 +4,21 @@ Paket langganan `paket-edisi-proyek-tugas` (sumber fitur: SubscriptionPlanSeeder
 
 Siapkan satu klien uji dengan paket ini (bukan platform owner, karena platform owner tidak dibatasi). Status: **belum diuji**.
 
+Urutan kerja: bagian 0 dulu (tiap langkah bergantung pada langkah di atasnya), lalu A sampai D.
+
+## 0. Perjalanan klien baru
+
+Kolom **Otomatis**: "lulus" berarti langkah itu sudah dijalankan tes lewat API di database lokal pada 2026-12-14; tampilan di peramban tetap perlu diperiksa. "belum" berarti belum pernah dijalankan.
+
+| No | Langkah | Harapan | Otomatis | Hasil |
+| --- | --- | --- | --- | --- |
+| P9-001 | Daftar lewat halaman harga, pilih paket ini | Muncul halaman status pendaftaran | lulus | |
+| P9-002 | Owner menyetujui di Onboarding Klien | Perusahaan, cabang, akun utama, dan data awal terbentuk | lulus | |
+| P9-003 | Masuk dengan akun baru, buka Mulai Cepat | Tidak ada langkah wajib yang halamannya terkunci | belum | |
+| P9-004 | Buat proyek dan tugas pertama | Keduanya tersimpan | lulus | |
+| P9-005 | Buat departemen, jabatan, karyawan | Ketiganya tersimpan | lulus | |
+| P9-006 | Nyalakan saklar cabang, kirim pesan | Pesan sampai | belum | |
+
 ## A. Modul yang harus tersedia
 
 | No | Modul | Langkah | Harapan | Kasus rinci | Hasil |

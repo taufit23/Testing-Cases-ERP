@@ -4,6 +4,42 @@ Paket langganan `paket-tier-ultimate` (sumber fitur: config/price_list.php). Bat
 
 Siapkan satu klien uji dengan paket ini (bukan platform owner, karena platform owner tidak dibatasi). Status: **belum diuji**.
 
+Urutan kerja: bagian 0 dulu (tiap langkah bergantung pada langkah di atasnya), lalu A sampai D.
+
+## 0. Perjalanan klien baru
+
+Kolom **Otomatis**: "lulus" berarti langkah itu sudah dijalankan tes lewat API di database lokal pada 2026-12-14; tampilan di peramban tetap perlu diperiksa. "belum" berarti belum pernah dijalankan.
+
+| No | Langkah | Harapan | Otomatis | Hasil |
+| --- | --- | --- | --- | --- |
+| P5-001 | Daftar lewat halaman harga, pilih paket ini | Muncul halaman status pendaftaran | lulus | |
+| P5-002 | Owner menyetujui di Onboarding Klien | Perusahaan, cabang, akun utama, dan data awal terbentuk | lulus | |
+| P5-003 | Masuk dengan akun baru, buka Mulai Cepat | Tidak ada langkah wajib yang halamannya terkunci | belum | |
+| P5-004 | Periksa Tahun Buku dan Periode Akuntansi | Sudah ada tahun berjalan; bulan ini terbuka, bulan lewat tertutup | lulus | |
+| P5-005 | Wizard POS: jenis usaha, toko, produk contoh, metode bayar, kasir | Berstatus siap tanpa membuka halaman lain | lulus | |
+| P5-006 | Buka shift, jual tunai, tutup shift | Ketiganya berhasil | lulus | |
+| P5-007 | Buat produk dengan stok awal | Tersimpan; satuan dan gudang bawaan tersedia | lulus | |
+| P5-008 | Buat pemasok, PO, lalu ajukan | Disetujui otomatis bila persetujuan mati | lulus | |
+| P5-009 | Penerimaan barang lalu ajukan | Stok bertambah; tidak ditolak karena periode | lulus | |
+| P5-010 | Faktur pembelian lalu pembayaran sampai lunas | Faktur disetujui, tagihan berstatus dibayar | lulus | |
+| P5-011 | Buat pelanggan, pesanan, ajukan, tandai diterima pelanggan | Pesanan siap dikirim | lulus | |
+| P5-012 | Pengiriman, faktur, lalu penerimaan pembayaran | Stok berkurang, faktur lunas | lulus | |
+| P5-013 | Jurnal manual seimbang bertanggal hari ini | Tersimpan | lulus | |
+| P5-014 | Buat proyek dan tugas pertama | Keduanya tersimpan | lulus | |
+| P5-015 | Buat departemen, jabatan, karyawan | Ketiganya tersimpan | lulus | |
+| P5-016 | Buat acara pertama | Tersimpan (paket harus punya fitur acara) | gagal (403) | |
+| P5-017 | Area dan meja, pesanan meja, dapur, bayar | Tagihan lunas | belum | |
+| P5-018 | Aset sewa, kontrak, faktur, pengembalian | Alur selesai | belum | |
+| P5-019 | BOM, perintah produksi, hasil | Stok barang jadi bertambah | belum | |
+| P5-020 | Lokasi dan pit, catat produksi | Stok bertambah | belum | |
+| P5-021 | Akun karyawan lapangan, rute, kunjungan | Kunjungan tercatat | belum | |
+| P5-022 | Rekening bank lalu rekonsiliasi | Selisih bisa ditutup | belum | |
+| P5-023 | Aset tetap pertama lalu penyusutan | Jurnal penyusutan terbentuk | belum | |
+| P5-024 | Kebijakan barang, permintaan, serah | Permintaan selesai | belum | |
+| P5-025 | Jenis kerjasama, proposal, perjanjian | Perjanjian aktif | belum | |
+| P5-026 | Pengirim, templat, kampanye | Kampanye tersimpan | belum | |
+| P5-027 | Nyalakan saklar cabang, kirim pesan | Pesan sampai | belum | |
+
 ## A. Modul yang harus tersedia
 
 | No | Modul | Langkah | Harapan | Kasus rinci | Hasil |
@@ -45,7 +81,7 @@ Hanya fitur yang modulnya ada di paket ini yang perlu diperiksa halamannya.
 | P5-C3 | QRIS payment gateway (`payment_gateway`) | **Tersedia** | - | |
 | P5-C4 | Payment gateway backup providers and routing (`payment_gateway_failover`) | **Tersedia** | `client-master.payment-routes.` | |
 | P5-C5 | E-invoice (tax) (`e_invoice`) | **Tersedia** | - | |
-| P5-C6 | Full HR (payroll, leave, attendance, recruiting and more) (`hrm_full`) | Terkunci | `hrm.` | |
+| P5-C6 | Full HR (payroll, leave, attendance, recruiting and more) (`hrm_full`) | **Tersedia** | `hrm.` | |
 | P5-C7 | Two-factor authentication (`two_factor`) | **Tersedia** | - | |
 | P5-C8 | Logistics charges and landed cost (`landed_cost`) | **Tersedia** | `purchasing.purchase-charge-` | |
 | P5-C9 | LIFO, specific identification and standard cost (`advanced_costing`) | **Tersedia** | - | |

@@ -4,6 +4,20 @@ Paket langganan `paket-tier-starter` (sumber fitur: config/price_list.php). Bata
 
 Siapkan satu klien uji dengan paket ini (bukan platform owner, karena platform owner tidak dibatasi). Status: **belum diuji**.
 
+Urutan kerja: bagian 0 dulu (tiap langkah bergantung pada langkah di atasnya), lalu A sampai D.
+
+## 0. Perjalanan klien baru
+
+Kolom **Otomatis**: "lulus" berarti langkah itu sudah dijalankan tes lewat API di database lokal pada 2026-12-14; tampilan di peramban tetap perlu diperiksa. "belum" berarti belum pernah dijalankan.
+
+| No | Langkah | Harapan | Otomatis | Hasil |
+| --- | --- | --- | --- | --- |
+| P1-001 | Daftar lewat halaman harga, pilih paket ini | Muncul halaman status pendaftaran | lulus | |
+| P1-002 | Owner menyetujui di Onboarding Klien | Perusahaan, cabang, akun utama, dan data awal terbentuk | lulus | |
+| P1-003 | Masuk dengan akun baru, buka Mulai Cepat | Tidak ada langkah wajib yang halamannya terkunci | belum | |
+| P1-004 | Wizard POS: jenis usaha, toko, produk contoh, metode bayar, kasir | Berstatus siap tanpa membuka halaman lain | lulus | |
+| P1-005 | Buka shift, jual tunai, tutup shift | Ketiganya berhasil | lulus | |
+
 ## A. Modul yang harus tersedia
 
 | No | Modul | Langkah | Harapan | Kasus rinci | Hasil |

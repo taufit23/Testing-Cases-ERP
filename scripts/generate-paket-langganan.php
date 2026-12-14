@@ -33,11 +33,42 @@ $M = [
  'events' => ['Acara', [], 'Buat acara, peserta, rundown (perlu fitur event_management). Belum ada berkas kasus uji khusus'],
 ];
 
+// Perjalanan klien baru, berurutan menurut prasyarat: [modul yang diperlukan (null = semua paket), langkah, harapan, sudah diuji otomatis?]
+$J = [
+ [null, 'Daftar lewat halaman harga, pilih paket ini', 'Muncul halaman status pendaftaran', true],
+ [null, 'Owner menyetujui di Onboarding Klien', 'Perusahaan, cabang, akun utama, dan data awal terbentuk', true],
+ [null, 'Masuk dengan akun baru, buka Mulai Cepat', 'Tidak ada langkah wajib yang halamannya terkunci', false],
+ ['accounting', 'Periksa Tahun Buku dan Periode Akuntansi', 'Sudah ada tahun berjalan; bulan ini terbuka, bulan lewat tertutup', true],
+ ['pos', 'Wizard POS: jenis usaha, toko, produk contoh, metode bayar, kasir', 'Berstatus siap tanpa membuka halaman lain', true],
+ ['pos', 'Buka shift, jual tunai, tutup shift', 'Ketiganya berhasil', true],
+ [['sales', 'purchasing', 'inventory'], 'Buat produk dengan stok awal', 'Tersimpan; satuan dan gudang bawaan tersedia', true],
+ ['purchasing', 'Buat pemasok, PO, lalu ajukan', 'Disetujui otomatis bila persetujuan mati', true],
+ ['purchasing', 'Penerimaan barang lalu ajukan', 'Stok bertambah; tidak ditolak karena periode', true],
+ ['purchasing', 'Faktur pembelian lalu pembayaran sampai lunas', 'Faktur disetujui, tagihan berstatus dibayar', true],
+ ['sales', 'Buat pelanggan, pesanan, ajukan, tandai diterima pelanggan', 'Pesanan siap dikirim', true],
+ ['sales', 'Pengiriman, faktur, lalu penerimaan pembayaran', 'Stok berkurang, faktur lunas', true],
+ ['accounting', 'Jurnal manual seimbang bertanggal hari ini', 'Tersimpan', true],
+ ['projects', 'Buat proyek dan tugas pertama', 'Keduanya tersimpan', true],
+ ['hrm', 'Buat departemen, jabatan, karyawan', 'Ketiganya tersimpan', true],
+ ['events', 'Buat acara pertama', 'Tersimpan (paket harus punya fitur acara)', true],
+ ['restaurant', 'Area dan meja, pesanan meja, dapur, bayar', 'Tagihan lunas', false],
+ ['rental', 'Aset sewa, kontrak, faktur, pengembalian', 'Alur selesai', false],
+ ['manufacturing', 'BOM, perintah produksi, hasil', 'Stok barang jadi bertambah', false],
+ ['mining', 'Lokasi dan pit, catat produksi', 'Stok bertambah', false],
+ ['canvassing', 'Akun karyawan lapangan, rute, kunjungan', 'Kunjungan tercatat', false],
+ ['finance', 'Rekening bank lalu rekonsiliasi', 'Selisih bisa ditutup', false],
+ ['fixed-assets', 'Aset tetap pertama lalu penyusutan', 'Jurnal penyusutan terbentuk', false],
+ ['ga', 'Kebijakan barang, permintaan, serah', 'Permintaan selesai', false],
+ ['partnerships', 'Jenis kerjasama, proposal, perjanjian', 'Perjanjian aktif', false],
+ ['outreach', 'Pengirim, templat, kampanye', 'Kampanye tersimpan', false],
+ ['chat', 'Nyalakan saklar cabang, kirim pesan', 'Pesan sampai', false],
+];
+
 $pk = [];
 foreach ($price['plans'] as $slug => $p) $pk[$p['package']] = ['name' => $p['name'], 'plan' => $slug, 'features' => $p['features'], 'src' => 'config/price_list.php', 'limits' => [$p['users'], $p['branches'], $p['employees']], 'price' => $p['price']];
 $lim = fn ($d) => [$mods[$d][5]['users'] ?? null, $mods[$d][5]['branches'] ?? null, $mods[$d][5]['employees'] ?? null];
 foreach ([
- 'edisi-acara' => ['Event & Wedding Organizer', 'paket-edisi-acara', $open, 'edisi-acara'],
+ 'edisi-acara' => ['Event & Wedding Organizer', 'paket-edisi-acara', array_merge($open, $evAll), 'edisi-acara'],
  'wedding-organizer' => ['Wedding Organizer', 'paket-wedding-organizer', array_merge($open, $ev), 'edisi-acara'],
  'event-organizer' => ['Event Organizer', 'paket-event-organizer', array_merge($open, $evAll), 'edisi-acara'],
  'edisi-proyek-tugas' => ['Proyek & Tugas', 'paket-edisi-proyek-tugas', array_values(array_diff($open, ['hrm_full'])), 'edisi-proyek-tugas'],
@@ -52,7 +83,13 @@ foreach ($pk as $key => $d) {
     [$u, $b, $e] = $d['limits'];
     $code = 'P' . $no;
     $t = "# Kasus uji paket {$d['name']}\n\nPaket langganan `{$d['plan']}` (sumber fitur: {$d['src']}). Batas: {$v($u)} pengguna, {$v($b)} cabang, {$v($e)} karyawan.\n\nSiapkan satu klien uji dengan paket ini (bukan platform owner, karena platform owner tidak dibatasi). Status: **belum diuji**.\n\n";
-    $t .= "## A. Modul yang harus tersedia\n\n| No | Modul | Langkah | Harapan | Kasus rinci | Hasil |\n| --- | --- | --- | --- | --- | --- |\n";
+    $t .= "Urutan kerja: bagian 0 dulu (tiap langkah bergantung pada langkah di atasnya), lalu A sampai D.\n\n## 0. Perjalanan klien baru\n\nKolom **Otomatis**: \"lulus\" berarti langkah itu sudah dijalankan tes lewat API di database lokal pada 2026-12-14; tampilan di peramban tetap perlu diperiksa. \"belum\" berarti belum pernah dijalankan.\n\n| No | Langkah | Harapan | Otomatis | Hasil |\n| --- | --- | --- | --- | --- |\n";
+    $i = 0;
+    foreach ($J as [$need, $step, $expect, $auto]) {
+        if ($need !== null && !array_intersect((array) $need, $have)) continue;
+        $t .= "| $code-0" . str_pad((string) ++$i, 2, '0', STR_PAD_LEFT) . " | $step | $expect | " . ($key === 'tier-ultimate' && $need === 'events' ? 'gagal (403)' : ($auto ? 'lulus' : 'belum')) . " | |\n";
+    }
+    $t .= "\n## A. Modul yang harus tersedia\n\n| No | Modul | Langkah | Harapan | Kasus rinci | Hasil |\n| --- | --- | --- | --- | --- | --- |\n";
     $i = 0;
     foreach ($have as $m) {
         $links = implode(', ', array_map(fn ($f) => "[$f](../sehat-sentosa-farma/$f.id.md)", $M[$m][1])) ?: '-';
@@ -77,6 +114,6 @@ foreach ($pk as $key => $d) {
 $r = "# Kasus uji per paket langganan\n\nDibuat otomatis oleh `scripts/generate-paket-langganan.php`; jangan disunting tangan kecuali kolom Hasil (salin dulu sebelum membuat ulang).\n\nUrutan uji: A (modul ada), B (modul terkunci), C (fitur), D (batas).\n\n## Matriks modul\n\n| Modul | " . implode(' | ', array_map(fn ($x) => "[{$x[1]['name']}](" . sprintf('%02d', $x[0]) . '-' . array_search($x, $index, true) . '.id.md)', $index)) . " |\n| --- |" . str_repeat(' :-: |', count($index)) . "\n";
 foreach ($M as $m => $info) $r .= "| {$info[0]} | " . implode(' | ', array_map(fn ($x) => in_array($m, $x[2], true) ? 'ya' : '-', $index)) . " |\n";
 $r .= "| **Harga/bulan** | " . implode(' | ', array_map(fn ($x) => $x[1]['price'] ? 'Rp' . number_format($x[1]['price'], 0, ',', '.') : 'belum ada', $index)) . " |\n";
-$r .= "\n## Temuan dari pembacaan kode (perlu dibuktikan saat uji)\n\n1. **SDM penuh bisa terkunci.** `price_list.php` tidak mencantumkan `hrm_full`, sedangkan `pricing:apply-price-list` menimpa daftar fitur paket. `PlanHrmFullBackfillSeeder` menambahkannya, jadi bila daftar harga diterapkan sesudah seeder itu, penggajian dan cuti di Enterprise/Ultimate tampil terkunci di bagian C.\n2. **Paket `paket-edisi-acara` tanpa fitur acara.** Daftar fiturnya kosong (semua fitur biasa), padahal fitur acara bersifat hanya-eksplisit. Bila tidak diisi manual, modul Acara terkunci walau modulnya ada di paket.\n\nData di server belum dicek (server sedang tidak bisa diakses), jadi keduanya baru dugaan dari kode.\n";
+$r .= "\n## Hasil pemeriksaan 2026-12-14 (tes otomatis di database lokal, server produksi sedang mati)\n\n### Sudah diperbaiki, berlaku setelah deploy\n\n1. Klien berpaket Akuntansi tidak punya periode, sehingga penerimaan barang dan faktur pembelian ditolak di tengah alur. Sekarang tahun buku dan periode dibuat saat klien disetujui.\n2. Klien tanpa Akuntansi ditagih bagan akun, periode, dan pemetaan jurnal di Mulai Cepat. Sekarang disembunyikan.\n3. `pricing:apply-price-list` mencabut SDM penuh dari Enterprise dan Ultimate. `hrm_full` sudah masuk daftar harga.\n4. `paket-edisi-acara` tidak punya fitur acara. `SubscriptionPlanSeeder` sekarang mengisinya.\n\nKlien yang sudah ada tidak diubah: yang belum punya periode harus membuatnya lewat Periode Akuntansi.\n\n### Menunggu keputusan\n\n1. **Ultimate memuat modul Acara tetapi tidak punya fitur acara**, jadi membuat acara ditolak (403). Perlu diputuskan: Ultimate mendapat fitur acara, atau modul Acara dikeluarkan dari Ultimate.\n2. Metode pembayaran, kasir, dan bagan akun bawaan tidak dihitung selesai di Mulai Cepat (aturan data awal). Tidak menghambat transaksi.\n3. Edisi Proyek & Tugas masih ditagih gudang dan metode pembayaran di Mulai Cepat.\n";
 file_put_contents("$out/README.md", $r);
 echo $no, " paket\n";

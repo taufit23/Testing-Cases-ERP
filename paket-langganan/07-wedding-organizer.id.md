@@ -4,6 +4,32 @@ Paket langganan `paket-wedding-organizer` (sumber fitur: SubscriptionPlanSeeder)
 
 Siapkan satu klien uji dengan paket ini (bukan platform owner, karena platform owner tidak dibatasi). Status: **belum diuji**.
 
+Urutan kerja: bagian 0 dulu (tiap langkah bergantung pada langkah di atasnya), lalu A sampai D.
+
+## 0. Perjalanan klien baru
+
+Kolom **Otomatis**: "lulus" berarti langkah itu sudah dijalankan tes lewat API di database lokal pada 2026-12-14; tampilan di peramban tetap perlu diperiksa. "belum" berarti belum pernah dijalankan.
+
+| No | Langkah | Harapan | Otomatis | Hasil |
+| --- | --- | --- | --- | --- |
+| P7-001 | Daftar lewat halaman harga, pilih paket ini | Muncul halaman status pendaftaran | lulus | |
+| P7-002 | Owner menyetujui di Onboarding Klien | Perusahaan, cabang, akun utama, dan data awal terbentuk | lulus | |
+| P7-003 | Masuk dengan akun baru, buka Mulai Cepat | Tidak ada langkah wajib yang halamannya terkunci | belum | |
+| P7-004 | Periksa Tahun Buku dan Periode Akuntansi | Sudah ada tahun berjalan; bulan ini terbuka, bulan lewat tertutup | lulus | |
+| P7-005 | Buat produk dengan stok awal | Tersimpan; satuan dan gudang bawaan tersedia | lulus | |
+| P7-006 | Buat pemasok, PO, lalu ajukan | Disetujui otomatis bila persetujuan mati | lulus | |
+| P7-007 | Penerimaan barang lalu ajukan | Stok bertambah; tidak ditolak karena periode | lulus | |
+| P7-008 | Faktur pembelian lalu pembayaran sampai lunas | Faktur disetujui, tagihan berstatus dibayar | lulus | |
+| P7-009 | Buat pelanggan, pesanan, ajukan, tandai diterima pelanggan | Pesanan siap dikirim | lulus | |
+| P7-010 | Pengiriman, faktur, lalu penerimaan pembayaran | Stok berkurang, faktur lunas | lulus | |
+| P7-011 | Jurnal manual seimbang bertanggal hari ini | Tersimpan | lulus | |
+| P7-012 | Buat proyek dan tugas pertama | Keduanya tersimpan | lulus | |
+| P7-013 | Buat departemen, jabatan, karyawan | Ketiganya tersimpan | lulus | |
+| P7-014 | Buat acara pertama | Tersimpan (paket harus punya fitur acara) | lulus | |
+| P7-015 | Rekening bank lalu rekonsiliasi | Selisih bisa ditutup | belum | |
+| P7-016 | Pengirim, templat, kampanye | Kampanye tersimpan | belum | |
+| P7-017 | Nyalakan saklar cabang, kirim pesan | Pesan sampai | belum | |
+
 ## A. Modul yang harus tersedia
 
 | No | Modul | Langkah | Harapan | Kasus rinci | Hasil |

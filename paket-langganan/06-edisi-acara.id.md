@@ -4,6 +4,32 @@ Paket langganan `paket-edisi-acara` (sumber fitur: SubscriptionPlanSeeder). Bata
 
 Siapkan satu klien uji dengan paket ini (bukan platform owner, karena platform owner tidak dibatasi). Status: **belum diuji**.
 
+Urutan kerja: bagian 0 dulu (tiap langkah bergantung pada langkah di atasnya), lalu A sampai D.
+
+## 0. Perjalanan klien baru
+
+Kolom **Otomatis**: "lulus" berarti langkah itu sudah dijalankan tes lewat API di database lokal pada 2026-12-14; tampilan di peramban tetap perlu diperiksa. "belum" berarti belum pernah dijalankan.
+
+| No | Langkah | Harapan | Otomatis | Hasil |
+| --- | --- | --- | --- | --- |
+| P6-001 | Daftar lewat halaman harga, pilih paket ini | Muncul halaman status pendaftaran | lulus | |
+| P6-002 | Owner menyetujui di Onboarding Klien | Perusahaan, cabang, akun utama, dan data awal terbentuk | lulus | |
+| P6-003 | Masuk dengan akun baru, buka Mulai Cepat | Tidak ada langkah wajib yang halamannya terkunci | belum | |
+| P6-004 | Periksa Tahun Buku dan Periode Akuntansi | Sudah ada tahun berjalan; bulan ini terbuka, bulan lewat tertutup | lulus | |
+| P6-005 | Buat produk dengan stok awal | Tersimpan; satuan dan gudang bawaan tersedia | lulus | |
+| P6-006 | Buat pemasok, PO, lalu ajukan | Disetujui otomatis bila persetujuan mati | lulus | |
+| P6-007 | Penerimaan barang lalu ajukan | Stok bertambah; tidak ditolak karena periode | lulus | |
+| P6-008 | Faktur pembelian lalu pembayaran sampai lunas | Faktur disetujui, tagihan berstatus dibayar | lulus | |
+| P6-009 | Buat pelanggan, pesanan, ajukan, tandai diterima pelanggan | Pesanan siap dikirim | lulus | |
+| P6-010 | Pengiriman, faktur, lalu penerimaan pembayaran | Stok berkurang, faktur lunas | lulus | |
+| P6-011 | Jurnal manual seimbang bertanggal hari ini | Tersimpan | lulus | |
+| P6-012 | Buat proyek dan tugas pertama | Keduanya tersimpan | lulus | |
+| P6-013 | Buat departemen, jabatan, karyawan | Ketiganya tersimpan | lulus | |
+| P6-014 | Buat acara pertama | Tersimpan (paket harus punya fitur acara) | lulus | |
+| P6-015 | Rekening bank lalu rekonsiliasi | Selisih bisa ditutup | belum | |
+| P6-016 | Pengirim, templat, kampanye | Kampanye tersimpan | belum | |
+| P6-017 | Nyalakan saklar cabang, kirim pesan | Pesan sampai | belum | |
+
 ## A. Modul yang harus tersedia
 
 | No | Modul | Langkah | Harapan | Kasus rinci | Hasil |
@@ -53,12 +79,12 @@ Hanya fitur yang modulnya ada di paket ini yang perlu diperiksa halamannya.
 | P6-C12 | Kitchen display, reservations and floor plan (`restaurant_advanced`) | **Tersedia** | `restaurant.kitchen-stations.`, `restaurant.order-items.`, `restaurant.bookings.`, `restaurant.floor-plan.` | |
 | P6-C13 | Live chat between employees (`live_chat`) | Terkunci | `chat.configs.`, `chat.access-rules.`, `chat.audit.` | |
 | P6-C14 | Marketplace (TikTok Shop and Tokopedia) (`marketplace`) | Terkunci | `sales.marketplace-` | |
-| P6-C15 | Event and activity management (`event_management`) | Terkunci | `events.` | |
-| P6-C16 | Event guests, RSVP and check-in (`event_participants`) | Terkunci | `events.event-participants.`, `events.event-groups.` | |
-| P6-C17 | Participant choices, orders and payments (`event_guest_orders`) | Terkunci | `events.event-options.`, `events.participant-orders.` | |
-| P6-C18 | Guest and participant app (`event_guest_app`) | Terkunci | `events.event-guest-app.` | |
-| P6-C19 | Waivers and consent records (`event_waivers`) | Terkunci | `events.event-consents.` | |
-| P6-C20 | Guest messaging (`event_messaging`) | Terkunci | - | |
+| P6-C15 | Event and activity management (`event_management`) | **Tersedia** | `events.` | |
+| P6-C16 | Event guests, RSVP and check-in (`event_participants`) | **Tersedia** | `events.event-participants.`, `events.event-groups.` | |
+| P6-C17 | Participant choices, orders and payments (`event_guest_orders`) | **Tersedia** | `events.event-options.`, `events.participant-orders.` | |
+| P6-C18 | Guest and participant app (`event_guest_app`) | **Tersedia** | `events.event-guest-app.` | |
+| P6-C19 | Waivers and consent records (`event_waivers`) | **Tersedia** | `events.event-consents.` | |
+| P6-C20 | Guest messaging (`event_messaging`) | **Tersedia** | - | |
 | P6-C21 | Referral program (discount for bringing new clients) (`referral_program`) | Terkunci | - | |
 | P6-C22 | Live chat support channel to the app owner (`live_chat_support`) | Terkunci | `chat.support.` | |
 | P6-C23 | Customer and supplier portal (`partner_portal`) | **Tersedia** | `client-master.portal-accounts.`, `client-master.portal-requests.`, `client-master.portal-settings.`, `client-master.supplier-compliance.` | |

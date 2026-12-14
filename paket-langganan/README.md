@@ -29,9 +29,19 @@ Urutan uji: A (modul ada), B (modul terkunci), C (fitur), D (batas).
 | Acara | - | - | - | - | ya | ya | ya | ya | - |
 | **Harga/bulan** | Rp150.000 | Rp219.000 | Rp399.000 | Rp799.000 | Rp1.999.000 | belum ada | belum ada | belum ada | belum ada |
 
-## Temuan dari pembacaan kode (perlu dibuktikan saat uji)
+## Hasil pemeriksaan 2026-12-14 (tes otomatis di database lokal, server produksi sedang mati)
 
-1. **SDM penuh bisa terkunci.** `price_list.php` tidak mencantumkan `hrm_full`, sedangkan `pricing:apply-price-list` menimpa daftar fitur paket. `PlanHrmFullBackfillSeeder` menambahkannya, jadi bila daftar harga diterapkan sesudah seeder itu, penggajian dan cuti di Enterprise/Ultimate tampil terkunci di bagian C.
-2. **Paket `paket-edisi-acara` tanpa fitur acara.** Daftar fiturnya kosong (semua fitur biasa), padahal fitur acara bersifat hanya-eksplisit. Bila tidak diisi manual, modul Acara terkunci walau modulnya ada di paket.
+### Sudah diperbaiki, berlaku setelah deploy
 
-Data di server belum dicek (server sedang tidak bisa diakses), jadi keduanya baru dugaan dari kode.
+1. Klien berpaket Akuntansi tidak punya periode, sehingga penerimaan barang dan faktur pembelian ditolak di tengah alur. Sekarang tahun buku dan periode dibuat saat klien disetujui.
+2. Klien tanpa Akuntansi ditagih bagan akun, periode, dan pemetaan jurnal di Mulai Cepat. Sekarang disembunyikan.
+3. `pricing:apply-price-list` mencabut SDM penuh dari Enterprise dan Ultimate. `hrm_full` sudah masuk daftar harga.
+4. `paket-edisi-acara` tidak punya fitur acara. `SubscriptionPlanSeeder` sekarang mengisinya.
+
+Klien yang sudah ada tidak diubah: yang belum punya periode harus membuatnya lewat Periode Akuntansi.
+
+### Menunggu keputusan
+
+1. **Ultimate memuat modul Acara tetapi tidak punya fitur acara**, jadi membuat acara ditolak (403). Perlu diputuskan: Ultimate mendapat fitur acara, atau modul Acara dikeluarkan dari Ultimate.
+2. Metode pembayaran, kasir, dan bagan akun bawaan tidak dihitung selesai di Mulai Cepat (aturan data awal). Tidak menghambat transaksi.
+3. Edisi Proyek & Tugas masih ditagih gudang dan metode pembayaran di Mulai Cepat.

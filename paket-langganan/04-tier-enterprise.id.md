@@ -4,6 +4,31 @@ Paket langganan `paket-tier-enterprise` (sumber fitur: config/price_list.php). B
 
 Siapkan satu klien uji dengan paket ini (bukan platform owner, karena platform owner tidak dibatasi). Status: **belum diuji**.
 
+Urutan kerja: bagian 0 dulu (tiap langkah bergantung pada langkah di atasnya), lalu A sampai D.
+
+## 0. Perjalanan klien baru
+
+Kolom **Otomatis**: "lulus" berarti langkah itu sudah dijalankan tes lewat API di database lokal pada 2026-12-14; tampilan di peramban tetap perlu diperiksa. "belum" berarti belum pernah dijalankan.
+
+| No | Langkah | Harapan | Otomatis | Hasil |
+| --- | --- | --- | --- | --- |
+| P4-001 | Daftar lewat halaman harga, pilih paket ini | Muncul halaman status pendaftaran | lulus | |
+| P4-002 | Owner menyetujui di Onboarding Klien | Perusahaan, cabang, akun utama, dan data awal terbentuk | lulus | |
+| P4-003 | Masuk dengan akun baru, buka Mulai Cepat | Tidak ada langkah wajib yang halamannya terkunci | belum | |
+| P4-004 | Periksa Tahun Buku dan Periode Akuntansi | Sudah ada tahun berjalan; bulan ini terbuka, bulan lewat tertutup | lulus | |
+| P4-005 | Wizard POS: jenis usaha, toko, produk contoh, metode bayar, kasir | Berstatus siap tanpa membuka halaman lain | lulus | |
+| P4-006 | Buka shift, jual tunai, tutup shift | Ketiganya berhasil | lulus | |
+| P4-007 | Buat produk dengan stok awal | Tersimpan; satuan dan gudang bawaan tersedia | lulus | |
+| P4-008 | Buat pemasok, PO, lalu ajukan | Disetujui otomatis bila persetujuan mati | lulus | |
+| P4-009 | Penerimaan barang lalu ajukan | Stok bertambah; tidak ditolak karena periode | lulus | |
+| P4-010 | Faktur pembelian lalu pembayaran sampai lunas | Faktur disetujui, tagihan berstatus dibayar | lulus | |
+| P4-011 | Buat pelanggan, pesanan, ajukan, tandai diterima pelanggan | Pesanan siap dikirim | lulus | |
+| P4-012 | Pengiriman, faktur, lalu penerimaan pembayaran | Stok berkurang, faktur lunas | lulus | |
+| P4-013 | Jurnal manual seimbang bertanggal hari ini | Tersimpan | lulus | |
+| P4-014 | Buat departemen, jabatan, karyawan | Ketiganya tersimpan | lulus | |
+| P4-015 | Rekening bank lalu rekonsiliasi | Selisih bisa ditutup | belum | |
+| P4-016 | Aset tetap pertama lalu penyusutan | Jurnal penyusutan terbentuk | belum | |
+
 ## A. Modul yang harus tersedia
 
 | No | Modul | Langkah | Harapan | Kasus rinci | Hasil |
@@ -44,7 +69,7 @@ Hanya fitur yang modulnya ada di paket ini yang perlu diperiksa halamannya.
 | P4-C3 | QRIS payment gateway (`payment_gateway`) | **Tersedia** | - | |
 | P4-C4 | Payment gateway backup providers and routing (`payment_gateway_failover`) | **Tersedia** | `client-master.payment-routes.` | |
 | P4-C5 | E-invoice (tax) (`e_invoice`) | **Tersedia** | - | |
-| P4-C6 | Full HR (payroll, leave, attendance, recruiting and more) (`hrm_full`) | Terkunci | `hrm.` | |
+| P4-C6 | Full HR (payroll, leave, attendance, recruiting and more) (`hrm_full`) | **Tersedia** | `hrm.` | |
 | P4-C7 | Two-factor authentication (`two_factor`) | **Tersedia** | - | |
 | P4-C8 | Logistics charges and landed cost (`landed_cost`) | **Tersedia** | `purchasing.purchase-charge-` | |
 | P4-C9 | LIFO, specific identification and standard cost (`advanced_costing`) | **Tersedia** | - | |
