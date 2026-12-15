@@ -40,8 +40,10 @@ Urutan uji: A (modul ada), B (modul terkunci), C (fitur), D (batas).
 
 Klien yang sudah ada tidak diubah: yang belum punya periode harus membuatnya lewat Periode Akuntansi.
 
-### Menunggu keputusan
+5. Ultimate kini mendapat fitur acara (diputuskan owner 2026-12-15). Jalankan `SubscriptionPlanSeeder`; buat acara di Ultimate belum diuji ulang.
+6. Data awal baru dihitung selesai di Mulai Cepat setelah klien menyimpannya sendiri (diputuskan owner). Metode bayar dan kasir yang dipilih di wizard POS sudah dihitung.
 
-1. **Ultimate memuat modul Acara tetapi tidak punya fitur acara**, jadi membuat acara ditolak (403). Perlu diputuskan: Ultimate mendapat fitur acara, atau modul Acara dikeluarkan dari Ultimate.
-2. Metode pembayaran, kasir, dan bagan akun bawaan tidak dihitung selesai di Mulai Cepat (aturan data awal). Tidak menghambat transaksi.
-3. Edisi Proyek & Tugas masih ditagih gudang dan metode pembayaran di Mulai Cepat.
+### Belum ditangani
+
+1. Edisi Proyek & Tugas masih ditagih gudang dan metode pembayaran di Mulai Cepat.
+2. Menyimpan form master tanpa mengubah apa pun belum dihitung sebagai sudah diperiksa.

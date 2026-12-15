@@ -27,7 +27,7 @@ Kolom **Otomatis**: "lulus" berarti langkah itu sudah dijalankan tes lewat API d
 | P5-013 | Jurnal manual seimbang bertanggal hari ini | Tersimpan | lulus | |
 | P5-014 | Buat proyek dan tugas pertama | Keduanya tersimpan | lulus | |
 | P5-015 | Buat departemen, jabatan, karyawan | Ketiganya tersimpan | lulus | |
-| P5-016 | Buat acara pertama | Tersimpan (paket harus punya fitur acara) | gagal (403) | |
+| P5-016 | Buat acara pertama | Tersimpan (paket harus punya fitur acara) | belum | |
 | P5-017 | Area dan meja, pesanan meja, dapur, bayar | Tagihan lunas | belum | |
 | P5-018 | Aset sewa, kontrak, faktur, pengembalian | Alur selesai | belum | |
 | P5-019 | BOM, perintah produksi, hasil | Stok barang jadi bertambah | belum | |
@@ -90,12 +90,12 @@ Hanya fitur yang modulnya ada di paket ini yang perlu diperiksa halamannya.
 | P5-C12 | Kitchen display, reservations and floor plan (`restaurant_advanced`) | **Tersedia** | `restaurant.kitchen-stations.`, `restaurant.order-items.`, `restaurant.bookings.`, `restaurant.floor-plan.` | |
 | P5-C13 | Live chat between employees (`live_chat`) | **Tersedia** | `chat.configs.`, `chat.access-rules.`, `chat.audit.` | |
 | P5-C14 | Marketplace (TikTok Shop and Tokopedia) (`marketplace`) | Terkunci | `sales.marketplace-` | |
-| P5-C15 | Event and activity management (`event_management`) | Terkunci | `events.` | |
-| P5-C16 | Event guests, RSVP and check-in (`event_participants`) | Terkunci | `events.event-participants.`, `events.event-groups.` | |
-| P5-C17 | Participant choices, orders and payments (`event_guest_orders`) | Terkunci | `events.event-options.`, `events.participant-orders.` | |
-| P5-C18 | Guest and participant app (`event_guest_app`) | Terkunci | `events.event-guest-app.` | |
-| P5-C19 | Waivers and consent records (`event_waivers`) | Terkunci | `events.event-consents.` | |
-| P5-C20 | Guest messaging (`event_messaging`) | Terkunci | - | |
+| P5-C15 | Event and activity management (`event_management`) | **Tersedia** | `events.` | |
+| P5-C16 | Event guests, RSVP and check-in (`event_participants`) | **Tersedia** | `events.event-participants.`, `events.event-groups.` | |
+| P5-C17 | Participant choices, orders and payments (`event_guest_orders`) | **Tersedia** | `events.event-options.`, `events.participant-orders.` | |
+| P5-C18 | Guest and participant app (`event_guest_app`) | **Tersedia** | `events.event-guest-app.` | |
+| P5-C19 | Waivers and consent records (`event_waivers`) | **Tersedia** | `events.event-consents.` | |
+| P5-C20 | Guest messaging (`event_messaging`) | **Tersedia** | - | |
 | P5-C21 | Referral program (discount for bringing new clients) (`referral_program`) | Terkunci | - | |
 | P5-C22 | Live chat support channel to the app owner (`live_chat_support`) | **Tersedia** | `chat.support.` | |
 | P5-C23 | Customer and supplier portal (`partner_portal`) | **Tersedia** | `client-master.portal-accounts.`, `client-master.portal-requests.`, `client-master.portal-settings.`, `client-master.supplier-compliance.` | |
