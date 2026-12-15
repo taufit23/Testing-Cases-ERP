@@ -46,4 +46,3 @@ Klien yang sudah ada tidak diubah: yang belum punya periode harus membuatnya lew
 ### Belum ditangani
 
 1. Edisi Proyek & Tugas masih ditagih gudang dan metode pembayaran di Mulai Cepat.
-2. Menyimpan form master tanpa mengubah apa pun belum dihitung sebagai sudah diperiksa.
