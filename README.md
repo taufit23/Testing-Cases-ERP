@@ -6,6 +6,10 @@ Format tiap file konsisten dengan `docs/testing-flow-core-to-purchasing.id.md`: 
 
 ## Isi
 
+### `alur-acara-wo-io/` — diagram alur WO dan IO
+
+Alur modul Acara yang sudah diimplementasikan, digambar dengan Mermaid. Lihat [`alur-acara-wo-io/README.md`](./alur-acara-wo-io/README.md).
+
 ### `proposal-erp-jasa-acara/` — ringkasan untuk direksi (non-IT)
 
 Alasan bisnis mengembangkan ERP untuk usaha jasa acara dan kegiatan (Wedding Organizer, outbound, trip petualangan), ditulis tanpa istilah teknis. Mulai dari [`ringkasan-rencana-fitur-aplikasi.id.md`](./proposal-erp-jasa-acara/ringkasan-rencana-fitur-aplikasi.id.md).
