@@ -6,6 +6,10 @@ Format tiap file konsisten dengan `docs/testing-flow-core-to-purchasing.id.md`: 
 
 ## Isi
 
+### `temuan-pov-client/` — temuan uji dari sudut pandang calon klien
+
+Catatan temuan saat mencoba Ranahku sebagai calon klien (landing, alur trial, dan modul yang dipilih), berurut prioritas dengan quick wins. Mulai dari [`temuan-pov-client/2026-12-24-ranahku-landing-trial-dan-wo.id.md`](./temuan-pov-client/2026-12-24-ranahku-landing-trial-dan-wo.id.md).
+
 ### `alur-acara-wo-io/` — diagram alur WO dan IO
 
 Alur modul Acara yang sudah diimplementasikan, digambar dengan Mermaid. Lihat [`alur-acara-wo-io/README.md`](./alur-acara-wo-io/README.md).
