@@ -6,7 +6,11 @@
 - **Akun uji:** paket *Event & Wedding Organizer*, uji coba 14 hari, data dummy
   - Permintaan langganan: `ONB-202612-0008`, perusahaan "Bahagia Wedding & Event (Uji Coba)", cabang "Kantor Pusat"
   - Email kontak dummy: `client.wo.ujicoba@example.com` (sandi diisi sendiri oleh pemilik aplikasi, tidak dicatat di sini)
-  - Acara uji yang dibuat: `EVT/2026/12/0001` "Pernikahan Andi & Sinta (Uji Coba)", tanggal 2027-03-20
+  - Acara uji yang dibuat:
+    - `EVT/2026/12/0001` "Pernikahan Andi & Sinta (Uji Coba)", 2027-03-20 (macet, lihat #26)
+    - `EVT/2026/12/0002` "Pernikahan Rizky & Ayu (Uji Coba)", 2027-04-17, paket "Paket Gold 300 Tamu" Rp 50.000.000, penawaran `QUO/2026/12/0001`
+  - Data master dummy: jenis acara `WED` Pernikahan, paket Gold (DP 30%, pelunasan 70%), klien "Rizky & Ayu (Uji Coba)", vendor "Katering Contoh (Uji Coba)", 2 tamu tanpa nomor HP
+  - Tidak ada undangan, WA, atau email yang dikirim. Jurnal pendapatan tidak diposting.
 - **Catatan:** permintaan trial paket *Business* atas nama "Toko Maju Jaya (Uji Coba)" mungkin ikut terkirim sebelum jendela ditutup. Kalau muncul di panel owner, boleh ditolak.
 
 Prioritas: **Critical** (alur terblokir atau data bocor) · **High** (calon klien bisa batal atau salah paham) · **Medium** (mengganggu, ada jalan lain) · **Low** (kosmetik).
@@ -19,8 +23,8 @@ Prioritas: **Critical** (alur terblokir atau data bocor) · **High** (calon klie
 | 2 | Aplikasi / i18n | Key terjemahan mentah tampil ke klien: `Cookie banner message`, `Cookie banner opt-out`, `dashboardSidebar.title`, `Journey hint`, `Checkpoints tab`, dll. | High |
 | 3 | Pengaturan Acara | Halaman *Term settings* berisi sekitar 100 saklar sekaligus, banyak label berbau developer ("... configured", "Config ...", "Revenue COA ID") | High |
 | 4 | Pengaturan Acara | Tabel Terminologi menampilkan key internal (`content.menu_events_operations_leads`, dst.) ke klien | Medium |
-| 5 | Navigasi Acara | Daftar acara (`/events/event-records`) tidak ada di menu Events > Events; hanya ketemu lewat Quick Start | High |
-| 6 | Terminologi | Preset "Wedding" sudah diterapkan, tapi sidebar tetap "Events" / "Leads and Quotations", dialog tetap "Create Event", nomor tetap `EVT/...` | Medium |
+| 5 | Navigasi Acara | *(dikoreksi)* Menu "Event List" baru muncul setelah halaman di-reload penuh; sebelum reload daftar acara hanya ketemu lewat Quick Start | Medium |
+| 6 | Terminologi | *(dikoreksi)* Istilah Wedding di sidebar baru berubah setelah reload; dialog tetap "Create Event", nomor tetap `EVT/...` | Medium |
 | 7 | Quick Start | 97 langkah; jalur Events (18 langkah) baru muncul setelah Foundation, Sales, Purchasing, HR, Projects; langkah yang sama berulang di beberapa jalur | High |
 | 8 | Quick Start | "Some steps are hidden because your account cannot do them" muncul untuk akun pemilik tenant satu-satunya | Medium |
 | 9 | Form Tambah Acara | Kotak "Prepare these first, needed before this document can be saved" tapi semua tombolnya bertanda *(Optional)* | Medium |
@@ -39,6 +43,20 @@ Prioritas: **Critical** (alur terblokir atau data bocor) · **High** (calon klie
 | 22 | Status Langganan | Halaman status hanya "menunggu" + "simpan alamatnya"; tanpa estimasi, tanpa info email, tanpa tombol ke beranda | Medium |
 | 23 | Setelah login | Dialog "Install Ranahku as an App" langsung muncul menimpa Quick Start, bersamaan dengan cookie banner | Low |
 | 24 | Setelah login | Banner trial menempel di bawah setiap halaman dan menutupi konten di ponsel | Low |
+| 25 | Fitur bisnis | Di tenant trial paket WO, fitur "Do you organize events...?" mati dari awal; menu master acara tersembunyi | Critical |
+| 26 | Detail Acara | Acara yang sudah dibuat tanpa paket tidak bisa diberi paket: tidak ada halaman edit, langkah Package → Open tidak bereaksi, Create quotation terkunci | Critical |
+| 27 | Paket / termin | Isian termin tanpa label; sistem menerima DP jatuh tempo **setelah** pelunasan (DP 2027-04-17, pelunasan 2027-04-03) tanpa peringatan | High |
+| 28 | Keuangan acara | DP dan pelunasan (total Rp 50 jt = 100%) tercatat, tapi termin klien tetap Paid Rp 0 / Pending, langkah Deposit tidak selesai, Summary "Paid Amount: Rp 0" | Critical |
+| 29 | Keuangan acara | Tombol "Recognize revenue" aktif dan menawarkan posting jurnal untuk acara 4 bulan lagi (status Confirmed), tanpa peringatan | High |
+| 30 | Penawaran | Penawaran dari acara: kolom Product "—", "Agreed Due Date" dijelaskan sebagai tanggal pengiriman, riwayat status ganda | Medium |
+| 31 | Alur | Penawaran sudah diterima tapi Orders acara tetap Rp 0; perlu "Convert to sales order" yang tidak dijelaskan di journey | Medium |
+| 32 | Kru | Langkah Crew buntu: pilihan Employee kosong, tidak ada jalan pintas tambah karyawan atau kru lepas | High |
+| 33 | Vendor | Pilihan Vendor ikut menampilkan klien; baris vendor tanpa nama vendor, status mentah "requested", 5 ikon tanpa label | Medium |
+| 34 | Tamu | Guest tag yang diisi saat tambah tamu tidak tersimpan; status awal "invited" walau belum ada undangan; Summary "3 / 250" (kursi) vs "Total invited: 2" (orang) | Medium |
+| 35 | Status acara | Confirmed/Cancelled (lalu Running/Locked/Cancelled) berdampingan, semua hijau; dialog "confirm the status change?" tidak menyebut status tujuan | High |
+| 36 | Kontak | Setelah Create, dialog tetap terbuka dengan isian lama dan daftar tidak ter-refresh; klien baru otomatis termin 30 hari | Low |
+| 37 | i18n | Key mentah tambahan: `dashboardSearch.title`, `Journey hint`, `Hint`, `Price simulation hint`, "Checkpoints tab", "PromotionsSwitch On" | Medium |
+| 38 | Navigasi | Tiga pohon menu tumpang tindih: Events, Event Master Data, Events & Activities | Medium |
 
 ## Detail per temuan
 
@@ -134,11 +152,12 @@ Prioritas: **Critical** (alur terblokir atau data bocor) · **High** (calon klie
 
 **6. Preset istilah belum menyeluruh** (Medium)
 - Setelah preset Wedding diterapkan: daftar acara berjudul "Weddings", kolom "Couple", tombol "Add Wedding". Bagus.
-- Tapi sidebar tetap "Events", "Leads and Quotations"; dialog konfirmasi tetap "Create Event"; nomor dokumen tetap `EVT/2026/12/0001`.
+- Koreksi: setelah reload, sidebar ikut berubah ("Prospective couples and proposals", "Weddings").
+- Yang masih tertinggal: dialog konfirmasi tetap "Create Event"; nomor dokumen tetap `EVT/2026/12/0001`.
 
-**5. Daftar acara tidak ada di menu** (High)
-- Menu Events > Events hanya berisi Event Calendar, Task Board, Tasks, Event Projects, Plan Templates.
-- Halaman daftar acara `/events/event-records` hanya ketemu lewat tombol Open di Quick Start langkah "Create Your First Event".
+**5. Menu daftar acara baru muncul setelah reload** (Medium, dikoreksi)
+- Koreksi dari versi pertama: setelah halaman di-reload penuh, sidebar Events > Weddings punya link "Event List".
+- Masalah sebenarnya: setelah preset istilah diterapkan dan fitur acara dinyalakan, menu dan istilah sidebar tidak ikut berubah sampai pengguna me-reload. Klien yang tidak reload mengira menunya tidak ada.
 
 **9. Copy form Tambah Acara kontradiktif** (Medium)
 - Kotak kuning: "Prepare these first. These are needed before this document can be saved." Isinya tiga tombol yang semuanya bertanda *(Optional)*: Event Type, Event Package, Customer.
@@ -152,6 +171,96 @@ Prioritas: **Critical** (alur terblokir atau data bocor) · **High** (calon klie
 - Tooltip "Not available right now." menempel di atas tombol Open langkah Vendors dan tidak hilang.
 - 18 tab horizontal; judul acara terpotong ("Pernikahan Andi & Sinta (Uji C").
 - Positif: "Event journey" 10 langkah (Package → Quotation → Deposit → Vendors → Crew → Run sheet → Guests → Confirmed → Event day → Settlement) sangat membantu klien paham urutan kerja.
+
+### E. Alur WO ujung ke ujung (acara kedua)
+
+Alur yang dijalankan di `EVT/2026/12/0002`: buat acara dengan jenis, paket dan pasangan → penawaran → diterima → DP → vendor → rundown → tamu dan RSVP → Confirmed → pelunasan → cek keuangan. Semua langkah jalan kecuali kru, tapi angka keuangan tidak nyambung.
+
+**25. Fitur acara mati di tenant paket WO** (Critical)
+- Business Case: klien membeli paket *Event & Wedding Organizer*, jadi modul acara harus siap pakai.
+- Actual: di `/client-master/business-features`, pertanyaan "Do you organize events or activities for clients or participants?" dalam posisi mati. Pencarian menampilkan "Event Packages" di bawah "Switched Off Features".
+- Dampak: menu Event Types, Event Packages, Event Settings tersembunyi; klien tidak bisa membuat paket.
+- Setelah saklar dinyalakan dan disimpan ("Features in use · Updated successfully"), menu muncul.
+- Saran: nyalakan otomatis sesuai paket yang dibeli.
+
+**26. Acara lama tidak bisa diberi paket** (Critical)
+- Acara `EVT/2026/12/0001` dibuat sebelum ada paket.
+- Tidak ada halaman edit acara. Langkah journey "1. Package → Open" tidak bereaksi (juga setelah fitur dinyalakan).
+- More Actions > Create quotation terkunci dengan pesan "Choose a package with a price before creating a quotation", tapi tidak ada tempat untuk memilih paket.
+- Dampak: acara itu macet selamanya; satu-satunya jalan adalah membuat acara baru.
+
+**27. Termin pembayaran tanpa label dan tanpa validasi urutan** (High)
+- Di form paket, tiap baris termin punya dua isian angka tanpa label. Saya isi DP 30 / 0 dan Pelunasan 70 / 14.
+- Ternyata angka kedua berarti "hari sebelum acara". Hasilnya DP jatuh tempo 2027-04-17 (hari-H) dan pelunasan 2027-04-03, jadi DP jatuh tempo **setelah** pelunasan.
+- Penawaran mencetak "DP 30% (0 Days before the event) Pelunasan 70% (14 Days before the event)" tanpa peringatan.
+- Saran: beri label "% dari total" dan "hari sebelum acara", dan tolak termin yang urutannya terbalik.
+
+**28. Pembayaran klien tidak menempel ke termin** (Critical)
+- Record advance: DP Rp 15.000.000, lalu pelunasan Rp 35.000.000 (total 100% dari Rp 50.000.000).
+- Tab Finance: "Advances Received Rp 50.000.000", tapi juga "Advances Remaining: Rp 50.000.000".
+- Tabel Client terms: DP dan Pelunasan tetap Paid Rp 0, status Pending.
+- Journey: langkah "3. Deposit" tetap belum selesai. Summary: "Orders Rp 0, Paid Amount: Rp 0".
+- Form Record advance hanya Amount, Date, Notes: tidak ada pilihan termin, metode bayar, atau akun kas/bank, dan Amount diawali 0, bukan sisa termin.
+- Dampak: WO tidak bisa tahu klien sudah lunas atau belum dari layar acara.
+
+**29. Pengakuan pendapatan bisa dilakukan sebelum acara** (High)
+- Setelah DP pertama, tombol "Recognize revenue" langsung aktif (saat status masih Planning dan Confirmed).
+- Dialognya: "Recognize the revenue for this event. This posts the journal entry." untuk acara 2027-04-17, tanpa peringatan.
+- Saya menekan Cancel, jadi jurnal tidak terposting.
+- Saran: aktif hanya setelah status acara selesai atau tanggal acara lewat; uang muka tetap di akun uang muka.
+
+**30. Dokumen penawaran dari acara** (Medium)
+- `QUO/2026/12/0001` dibuat otomatis dari paket: totalnya benar Rp 50.000.000.
+- Kolom Product dan Unit berisi "—"; nama paket tidak muncul di baris.
+- Dialog terima penawaran meminta "Agreed Due Date: The delivery due date agreed with the customer.": istilah retail, padahal untuk acara cukup tanggal acara.
+- Riwayat status tercatat tiga baris: Draft → Approved, Approved → Awaiting Customer Response, dan Draft → Awaiting Customer Response (dobel).
+- Valid Until otomatis 14 hari.
+
+**31. Setelah penawaran diterima, Orders tetap kosong** (Medium)
+- Journey menandai Quotation selesai, tapi Orders di Summary tetap Rp 0.
+- Tombol "Convert to sales order" ada di halaman penawaran, tapi journey tidak menyebut langkah ini. Klien WO tidak tahu harus ke mana.
+
+**32. Langkah Crew buntu** (High)
+- Tab Wedding crew: pilihan Employee kosong ("No data").
+- Tidak ada tombol tambah karyawan atau pilihan kru lepas/freelance dari layar acara. Saya tidak membuat karyawan karena form HR biasanya meminta data identitas.
+- Saran: jalan pintas "Tambah kru" (nama + peran + HP) tanpa harus lewat modul HR penuh.
+
+**33. Vendor acara** (Medium)
+- Pilihan Vendor menampilkan klien juga ("Rizky & Ayu (Uji Coba)", "Pelanggan Umum"), bukan hanya Supplier.
+- Isian tanggal dan biaya tanpa label (hanya placeholder tanggal dan angka 0).
+- Tabel vendor tidak menampilkan nama vendor, hanya kategori "Katering". Status tampil mentah "requested". Lima ikon aksi tanpa tooltip.
+- Positif: biaya rencana vendor langsung masuk ke Cost breakdown dan Margin (Rp 30.000.000, 60%).
+
+**34. Daftar tamu dan RSVP** (Medium)
+- Guest tag yang diisi saat Add tidak tersimpan (kolom tetap "-").
+- Status RSVP awal "invited" walau belum ada undangan yang dikirim. Lebih tepat "Belum diundang".
+- Summary "Guests 3 / 250" menghitung kursi, sedangkan Guest list "Total invited: 2" menghitung orang. Label perlu dibedakan.
+- Urutan baris berubah setelah RSVP diubah, rawan salah klik baris.
+- Positif: Set RSVP manual jalan; statistik Responded, Pending, Attending seats langsung ter-update; hitung mundur RSVP deadline tampil.
+
+**35. Tombol status acara rawan salah tekan** (High)
+- Header saat Planning: "→ Confirmed" dan "→ Cancelled" berdampingan, sama-sama hijau. Saat Confirmed: "Running", "Locked", "Cancelled" berdampingan.
+- Dialog konfirmasi hanya "Do you want to confirm the status change?" tanpa menyebut status tujuan.
+- Saran: Cancelled berwarna merah dan di menu terpisah; dialog menyebut "Ubah status ke Cancelled?".
+
+**36. Form kontak** (Low)
+- Setelah Create sukses, dialog tetap terbuka dengan isian lama dan tombol Create mati; daftar kontak belum ter-refresh sampai halaman dibuka ulang.
+- Klien (Customer) baru otomatis mendapat Payment Term 30 hari.
+
+**37. Key terjemahan mentah tambahan** (Medium)
+- Dialog pencarian: `dashboardSearch.title`, `dashboardSearch.description`.
+- Detail acara: "Journey hint", "Hint" (rundown), "Price simulation guests", "Price simulation hint", "Price simulation cost is not filled in.", tab "Checkpoints tab", "Change requests tab", "Gifts tab".
+- Hasil pencarian fitur mati: "PromotionsSwitch On", "Event PackagesSwitch On" (label dan tombol menempel).
+
+**38. Menu acara tumpang tindih** (Medium)
+- Ada tiga pohon menu: Events, Event Master Data, Events & Activities. Awalnya Event Setup hanya berisi Activity Types.
+- Saran: satu menu "Wedding" dengan sub Daftar, Kalender, Paket, Pengaturan.
+
+**Yang berjalan baik di alur ini**
+- Form Add Wedding dengan Event type, Wedding package, dan Couple langsung membuat journey Package selesai.
+- Penawaran otomatis dari paket, lengkap dengan termin.
+- Rundown: field Day, Time, Duration, Location, Owner, Vendor, Remind before, Contingency; pilihan vendor hanya vendor acara itu. Sangat cocok untuk WO.
+- Pengingat RSVP deadline dan statistik tamu jelas.
 
 ## Hal yang sudah bagus
 
@@ -170,3 +279,7 @@ Prioritas: **Critical** (alur terblokir atau data bocor) · **High** (calon klie
 6. Geser tombol melayang "Field guide"/"Panduan isian" agar tidak menutupi tombol kirim.
 7. Untuk paket WO, urutkan jalur Events paling atas di Quick Start dan pilih jenis usaha otomatis.
 8. Tinjau ulang harga dan isi paket Event & Wedding Organizer dibanding Business.
+9. Nyalakan fitur acara otomatis untuk tenant paket WO (#25).
+10. Hubungkan Record advance ke termin klien dan langkah Deposit (#28).
+11. Kunci "Recognize revenue" sampai acara selesai (#29).
+12. Beri label isian termin dan tolak termin yang urutannya terbalik (#27).
