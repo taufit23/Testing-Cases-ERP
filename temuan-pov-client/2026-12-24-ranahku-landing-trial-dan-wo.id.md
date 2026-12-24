@@ -9,8 +9,10 @@
   - Acara uji yang dibuat:
     - `EVT/2026/12/0001` "Pernikahan Andi & Sinta (Uji Coba)", 2027-03-20 (macet, lihat #26)
     - `EVT/2026/12/0002` "Pernikahan Rizky & Ayu (Uji Coba)", 2027-04-17, paket "Paket Gold 300 Tamu" Rp 50.000.000, penawaran `QUO/2026/12/0001`
-  - Data master dummy: jenis acara `WED` Pernikahan, paket Gold (DP 30%, pelunasan 70%), klien "Rizky & Ayu (Uji Coba)", vendor "Katering Contoh (Uji Coba)", 2 tamu tanpa nomor HP
+    - `EVT/2026/12/0003` "Budi & Citra (Uji Coba)", 2027-04-17, dibuat dari permintaan informasi `INQ/2026/12/0001` (ronde 2, macet, lihat #40)
+  - Data master dummy: jenis acara `WED` Pernikahan, paket Gold (DP 30%, pelunasan 70%), klien "Rizky & Ayu (Uji Coba)", vendor "Katering Contoh (Uji Coba)", 2 tamu tanpa nomor HP, kru `EMP/2026/0001` "Dimas Kru MC (Uji Coba)" (ronde 2, tanpa NIK/rekening)
   - Tidak ada undangan, WA, atau email yang dikirim. Jurnal pendapatan tidak diposting.
+  - Ronde 2 (sore, 24 Des): aplikasi sudah berganti tampilan baru dan bahasa Indonesia di tengah pengujian. Temuan #39 sampai #51 diuji di versi baru.
 - **Catatan:** permintaan trial paket *Business* atas nama "Toko Maju Jaya (Uji Coba)" mungkin ikut terkirim sebelum jendela ditutup. Kalau muncul di panel owner, boleh ditolak.
 
 Prioritas: **Critical** (alur terblokir atau data bocor) · **High** (calon klien bisa batal atau salah paham) · **Medium** (mengganggu, ada jalan lain) · **Low** (kosmetik).
@@ -57,6 +59,19 @@ Prioritas: **Critical** (alur terblokir atau data bocor) · **High** (calon klie
 | 36 | Kontak | Setelah Create, dialog tetap terbuka dengan isian lama dan daftar tidak ter-refresh; klien baru otomatis termin 30 hari | Low |
 | 37 | i18n | Key mentah tambahan: `dashboardSearch.title`, `Journey hint`, `Hint`, `Price simulation hint`, "Checkpoints tab", "PromotionsSwitch On" | Medium |
 | 38 | Navigasi | Tiga pohon menu tumpang tindih: Events, Event Master Data, Events & Activities | Medium |
+| 39 | Penawaran → Pesanan | "Konversi ke Pesanan Penjualan" gagal dengan error server ("Terjadi kesalahan di pihak kami"), dua kali; tidak ada pesanan yang terbentuk | Critical |
+| 40 | Prospek → Acara | Acara dari permintaan informasi tidak membawa kontak klien; Buat Penawaran terkunci dan tidak ada cara mengisi klien. Acara pertama masih macet di versi baru | Critical |
+| 41 | Tanggal | Tanggal rencana di permintaan informasi 2027-04-17 tersimpan 2027-04-16 (mundur 1 hari) dan terbawa ke form acara | High |
+| 42 | Validasi bisnis | Tidak ada peringatan bentrok gedung dan tanggal, tamu melebihi kapasitas paket, atau anggaran di bawah harga paket | High |
+| 43 | Validasi tanggal | Validasi tanggal muncul satu per satu setelah konfirmasi, dengan nama field Inggris ("Lock date", "Rsvp deadline", "event date") | Medium |
+| 44 | Uang muka | Bayar lebih diterima (Rp 60 jt untuk kontrak Rp 50 jt); angka negatif hanya membuat tombol mati tanpa pesan | High |
+| 45 | Kru | Peringatan palsu "Kru memiliki jadwal yang bentrok" (2x) untuk kru baru; jam selesai sebelum jam mulai diterima (15:00 - 08:00) | Medium |
+| 46 | Kru / HR | "Kru dan Tim" membuka form karyawan HR penuh (PTKP, gaji, BPJS, agama, "Identitas Git"); detail menampilkan "male", "HARIAN" | Medium |
+| 47 | Undangan | Sekitar 90 tema dalam satu daftar, termasuk "Berita Duka" dan "Tahlilan" untuk pernikahan; pratinjau berjudul "RSVP: Hitung mundur", nama cabang di sampul | Medium |
+| 48 | i18n versi baru | Key mentah: "Journey Title", "Journey Package Hint", "Checkin Scan Title", "Tab Titik Pemeriksaan", "Pesanan Penjualan :number"; "Open" diterjemahkan "Terbuka" | Medium |
+| 49 | Istilah | Nama menu dan judul halaman beda: "Pertanyaan Masuk" vs "Permintaan Informasi", "Pesanan Klien" vs "Pesanan Penjualan", "Kru dan Tim" vs "Karyawan" | Medium |
+| 50 | Dasbor acara | Kartu "Tamu Tanpa RSVP: 0" padahal 1 tamu belum menjawab | Low |
+| 51 | Daftar | Tabel menampilkan "No data" selama memuat, sebelum data muncul | Low |
 
 ## Detail per temuan
 
@@ -262,12 +277,153 @@ Alur yang dijalankan di `EVT/2026/12/0002`: buat acara dengan jenis, paket dan p
 - Rundown: field Day, Time, Duration, Location, Owner, Vendor, Remind before, Contingency; pilihan vendor hanya vendor acara itu. Sangat cocok untuk WO.
 - Pengingat RSVP deadline dan statistik tamu jelas.
 
+### F. Ronde 2: uji lebih dalam (versi tampilan baru)
+
+**39. Konversi penawaran ke pesanan penjualan error** (Critical)
+- Penawaran `QUO/2026/12/0001` sudah berstatus Diterima. Tombol "Konversi ke Pesanan Penjualan" membuka dialog (tanggal pesanan 2026-12-24, jatuh tempo 2027-04-17).
+- Tekan Konversi: toast "Terjadi Kesalahan · Terjadi kesalahan di pihak kami...". Dicoba dua kali, hasil sama. Daftar Pesanan Penjualan tetap kosong.
+- Dugaan: baris penawaran dari paket tidak punya produk (kolom Produk "—"), jadi pembuatan baris pesanan gagal.
+- Dampak: Orders acara tetap Rp 0, faktur termin tidak bisa dibuat.
+
+**40. Jalur prospek ke acara juga buntu** (Critical)
+- Permintaan informasi `INQ/2026/12/0001` (nama, email, jenis acara, paket, tanggal, tamu, anggaran) → ikon "Make event" → form acara terisi otomatis → tersimpan sebagai `EVT/2026/12/0003`, prospek berubah "Menang". Bagus.
+- Tapi kolom Pasangan kosong karena prospek tidak dijadikan kontak klien.
+- Akibatnya "Buat Penawaran" terkunci ("Atur kontak klien sebelum membuat penawaran.") dan tombol "Buat penawaran dari simulasi harga" menolak dengan pesan yang sama. Tidak ada halaman ubah acara untuk mengisi klien.
+- Acara pertama `EVT/2026/12/0001` dicek ulang di versi baru: langkah "1. Paket → Terbuka" tetap tidak bereaksi.
+
+**41. Tanggal mundur satu hari** (High)
+- Isi "Tanggal rencana" 2027-04-17 di permintaan informasi. Daftar menampilkan 2027-04-16, dan form acara dari prospek ikut terisi 2027-04-16.
+- Kemungkinan konversi zona waktu (tanggal dikirim sebagai tengah malam lokal lalu disimpan sebagai UTC).
+
+**42. Tidak ada peringatan bisnis** (High)
+- `EVT/2026/12/0003` dibuat di tanggal dan gedung yang sama dengan `EVT/2026/12/0002` (2027-04-17, Aula Contoh, Jakarta) tanpa peringatan bentrok.
+- Target 500 tamu diterima walau paket Gold maksimal 400 tamu. Anggaran Rp 30 jt diterima walau harga paket Rp 50 jt.
+
+**43. Validasi tanggal kurang ramah** (Medium)
+- Tanggal selesai sebelum tanggal mulai: pesan di bawah field sudah bagus, tapi toast-nya generik "Isi kolom yang wajib diisi."
+- Tanggal kunci dan batas RSVP setelah hari acara baru ditolak server setelah dialog konfirmasi, satu per satu: "Lock date harus berisi tanggal sebelum atau sama dengan event date.", lalu "Rsvp deadline harus ...".
+
+**44. Uang muka bisa lebih dari kontrak** (High)
+- Setelah DP 15 jt dan pelunasan 35 jt (100%), Catat Uang Muka 10 jt lagi tetap diterima. Total uang muka Rp 60 jt untuk kontrak Rp 50 jt.
+- Angka negatif membuat tombol Simpan mati tanpa pesan apa pun.
+- Langkah "3. Uang muka" di journey tetap belum selesai walau sudah dibayar 120%.
+
+**45. Penjadwalan kru** (Medium)
+- Setelah memilih kru baru yang belum punya tugas, muncul dua kali "Kru memiliki jadwal yang bentrok."
+- Jam 15:00 sampai 08:00 (selesai sebelum mulai) tetap tersimpan. Status tampil mentah "assigned", jam tampil dengan detik ("15:00:00").
+- Positif: tanggal kru otomatis terisi tanggal acara; langkah Kru di journey jadi selesai.
+
+**46. Kru = karyawan HR penuh** (Medium)
+- Menu "Kru dan Tim" membuka halaman "Karyawan". Form berisi Agama, NIK, NPWP, PTKP, Gaji Pokok, bank, akun login. Jenis kontrak default "Karyawan Tetap (PKWTT)".
+- Halaman detail menampilkan BPJS, PPh21, "Identitas Git", "Pelanggaran Karyawan", Surat HR. Jenis kelamin tampil "male", jenis kontrak "HARIAN".
+- Untuk WO, kru umumnya freelancer per acara.
+
+**47. Pemilihan tema undangan** (Medium)
+- Tab Undangan menampilkan sekitar 90 tema dalam satu daftar panjang, termasuk "Berita Duka", "Tahlilan dan Doa Bersama", "Ulang Tahun Anak Balon" untuk acara pernikahan.
+- Pratinjau memakai judul "RSVP: Anda diundang", "RSVP: Hitung mundur", "RSVP: Jadwal"; hitung mundur tampil "-"; sampul menampilkan nama cabang "Kantor Pusat".
+- Positif: pratinjau langsung di samping, ID/EN, form RSVP dengan pendamping dan catatan diet.
+
+**48. Key terjemahan mentah di versi baru** (Medium)
+- Journey: "Journey Title", "Journey Package Hint", "Journey Quotation Hint", ..., "9. Journey Day Of".
+- Header: "Checkin Scan Title". Tab: "Tab Titik Pemeriksaan", "Tab Permintaan Perubahan", "Tab Hadiah".
+- Undangan: "Invitation step theme hint", "Invitation step content hint", dst. Dasbor: "Dashboard Followups Due". Kolom: "Pesanan Penjualan :number".
+- Tombol "Open" diterjemahkan "Terbuka" (seharusnya "Buka"). Status di daftar acara masih "Confirmed" / "Planning". Termin penawaran "Days before the event". Tooltip bantuan tetap bahasa Inggris.
+
+**49. Istilah tidak konsisten** (Medium)
+- Menu "Pertanyaan Masuk" → judul "Permintaan Informasi". Menu "Pesanan Klien" → judul "Pesanan Penjualan". Menu "Kru dan Tim" → judul "Karyawan". Tab "Tim WO di lapangan" vs journey "5. Kru".
+
+**50. Kartu "Tamu Tanpa RSVP"** (Low)
+- Di daftar acara, kartu "Tamu Tanpa RSVP: 0", padahal "Tamu Contoh 2" masih berstatus invited.
+
+**51. Kedip "No data"** (Low)
+- Daftar acara dan permintaan informasi sempat menampilkan "No data" sebelum data selesai dimuat. Klien bisa mengira datanya hilang.
+
+## Saran per temuan (simplifikasi dan tampilan)
+
+Saran ini ditulis dari sudut pandang pemilik WO yang ingin cepat kerja, bukan dari sudut pandang akuntan.
+
+| # | Saran |
+| --- | --- |
+| 1 | Simpan bahasa pilihan sejak landing, bawa sampai aplikasi; default Indonesia untuk pengguna Indonesia |
+| 2 | Tambah cek otomatis di CI: build gagal kalau ada key mentah atau teks Inggris di locale `id` |
+| 3 | Ganti Term settings dengan wizard 5 pertanyaan; sisanya di "Pengaturan lanjutan" yang tertutup |
+| 4 | Tabel terminologi cukup dua kolom: "Istilah bawaan" dan "Istilah Anda" |
+| 5 | Segarkan menu dan istilah langsung setelah simpan, tanpa reload |
+| 6 | Terapkan preset ke semua dialog dan prefiks nomor (mis. `WED/2026/12/0001`) |
+| 7 | Quick Start per paket: WO cukup 6 langkah (paket, klien, acara, penawaran, DP, undangan) |
+| 8 | Sembunyikan kalimat "langkah tersembunyi" untuk pemilik tenant |
+| 9 | Kotak "Siapkan dulu" hanya muncul untuk data yang benar-benar wajib |
+| 10 | Status sebagai stepper di bawah judul; satu tombol utama "Langkah berikutnya" |
+| 11 | Tooltip hilang saat mouse keluar; jangan menutupi tombol |
+| 12 | Ringkas 18 tab jadi 5 kelompok: Ringkasan, Tamu & Undangan, Vendor & Kru, Rundown & Hari-H, Keuangan |
+| 13 | Perbaiki anchor `#kontak`, hapus menu yang tidak punya section |
+| 14 | Tombol melayang pindah ke pojok kiri bawah atau masuk menu |
+| 15 | Isi kontak nyata (WA bisnis, email) di footer dan kartu kontak |
+| 16 | Samakan klaim tim dengan kenyataan; tampilkan testimoni nyata atau hapus klaim |
+| 17 | Satu angka jumlah modul di semua halaman; kelompokkan paket per jenis usaha |
+| 18 | Tinjau harga paket WO vs Business, tampilkan tabel perbandingan |
+| 19 | Link ketentuan dan privasi di sebelah kotak setuju |
+| 20 | Hilangkan bingkai merah setelah field valid |
+| 21 | Label pakai huruf kalimat biasa, chip modul diterjemahkan |
+| 22 | Halaman status: estimasi waktu, info email, tombol kembali ke beranda |
+| 23 | Tunda ajakan install sampai pengguna selesai langkah pertama |
+| 24 | Banner trial bisa ditutup dan muncul lagi hanya 3 hari terakhir |
+| 25 | Nyalakan fitur sesuai paket saat tenant dibuat |
+| 26 | Halaman "Ubah acara" atau edit langsung di header (klik nama klien/paket untuk ganti) |
+| 27 | Isian termin dengan label "% dari total" dan "hari sebelum acara"; tolak urutan terbalik; pratinjau tanggal jatuh tempo |
+| 28 | Pembayaran dicatat per baris termin ("Catat bayar" di tiap baris), progress bar lunas, langkah Deposit otomatis selesai |
+| 29 | "Akui pendapatan" aktif hanya setelah acara selesai; jelaskan jurnal yang akan dibuat |
+| 30 | Nama paket tampil sebagai baris penawaran; istilah "Tanggal acara" bukan "tanggal pengiriman" |
+| 31 | Journey menampilkan langkah "Buat pesanan" atau pesanan dibuat otomatis saat penawaran diterima |
+| 32 | Tombol "Tambah kru cepat" (nama, peran, HP) langsung dari tab Kru |
+| 33 | Pilihan vendor hanya Supplier; tampilkan nama vendor; label status dan ikon dengan teks |
+| 34 | Simpan guest tag; status awal "Belum diundang"; label "kursi" vs "orang" dibedakan |
+| 35 | Batalkan berwarna merah di menu terpisah; dialog menyebut status tujuan |
+| 36 | Tutup dialog dan refresh daftar setelah Create; termin default klien 0 hari |
+| 37 | Sama dengan #2 |
+| 38 | Satu menu "Wedding" dengan sub Daftar, Kalender, Paket, Pengaturan |
+| 39 | Baris penawaran dari paket simpan sebagai produk jasa "Paket Gold"; tampilkan pesan error yang bisa ditindaklanjuti, bukan error umum |
+| 40 | Saat "Make event", buat kontak klien otomatis dari data prospek (atau minta konfirmasi satu klik) |
+| 41 | Kirim tanggal sebagai string `YYYY-MM-DD` tanpa jam; uji di zona Asia/Jakarta |
+| 42 | Banner kuning: "Aula Contoh sudah dipakai EVT/2026/12/0002 di tanggal yang sama", "Tamu melebihi kapasitas paket (400)" |
+| 43 | Validasi semua tanggal di sisi klien sebelum dialog konfirmasi, pesan dalam bahasa Indonesia |
+| 44 | Batasi jumlah ke sisa tagihan (atau minta konfirmasi "jadikan deposit/kelebihan bayar"); tampilkan alasan tombol mati |
+| 45 | Cek bentrok hanya jika ada tugas lain di jam yang sama; validasi jam selesai > jam mulai; format jam HH:MM |
+| 46 | Profil kru ringkas untuk jenis kontrak Harian Lepas/Borongan; sembunyikan payroll, Git, pelanggaran |
+| 47 | Filter tema otomatis sesuai jenis acara; tampilkan 6 rekomendasi dulu dalam grid besar; hapus prefiks "RSVP:" di judul bagian |
+| 48 | Sama dengan #2; "Open" = "Buka" |
+| 49 | Buat glosarium tunggal; menu dan judul halaman memakai key yang sama |
+| 50 | Hitung tamu tanpa RSVP dari status invited/pending |
+| 51 | Pakai skeleton loader; "No data" baru muncul setelah request selesai |
+
+## Saran umum: simplifikasi dan modernisasi tampilan
+
+**Simplifikasi alur**
+1. **Mode WO sederhana.** Satu halaman "Acara baru" dengan tiga isian wajib: klien (bisa buat baru di tempat), paket, tanggal. Sisanya opsional dan bisa diisi nanti langsung di halaman acara.
+2. **Journey sebagai pusat kerja.** Tiap kartu journey langsung bisa dikerjakan di tempat (drawer di kanan), bukan pindah tab. Contoh: kartu "Uang muka" berisi tabel termin dan tombol "Catat bayar".
+3. **Satu tombol utama kontekstual.** Header hanya punya satu tombol utama ("Kirim penawaran", "Catat DP", "Mulai hari-H") sesuai langkah berikutnya; aksi lain masuk menu "Lainnya".
+4. **Edit di tempat.** Semua data acara bisa diubah dengan klik (nama, tanggal, klien, paket, gedung), dengan riwayat perubahan.
+5. **Peringatan proaktif.** Bentrok gedung/tanggal, kapasitas paket, termin terlambat, kru bentrok, tampil sebagai banner di ringkasan acara.
+6. **Sembunyikan ERP di balik layar.** Penawaran, pesanan, faktur, jurnal tetap dibuat, tapi klien WO cukup melihat "Penawaran terkirim", "DP diterima", "Lunas".
+
+**Modernisasi tampilan**
+1. **Hierarki warna yang jelas.** Satu warna utama untuk aksi utama, abu-abu untuk sekunder, merah untuk berbahaya (Batalkan, Hapus). Sekarang semua tombol header biru/hijau.
+2. **Latar lebih tenang.** Gradien merah-hijau di latar bikin kartu kurang menonjol; pakai latar netral terang dan kartu putih dengan bayangan halus.
+3. **Angka ringkas.** "Rp 50 jt" di kartu ringkasan, angka lengkap di tooltip. Progress bar untuk pembayaran dan RSVP.
+4. **Chip status berwarna.** Perencanaan (abu), Terkonfirmasi (biru), Berjalan (ungu), Selesai (hijau), Dibatalkan (merah).
+5. **Empty state yang mengajak.** Ganti "No data" dengan ilustrasi kecil dan tombol, mis. "Belum ada vendor. Tambah vendor pertama".
+6. **Ikon selalu berlabel** di tabel (atau tooltip), terutama aksi di baris vendor, tamu, dan kru.
+7. **Mobile first untuk hari-H.** Bottom bar berisi Check-in, Rundown, Kru; tombol besar untuk dipakai di lokasi acara.
+8. **Tipografi.** Judul acara jangan terpotong; pakai dua baris atau tampilkan nama pasangan sebagai subjudul.
+
 ## Hal yang sudah bagus
 
 - Landing cepat dimuat dan menjelaskan dengan jelas bahwa ini ERP lengkap untuk usaha Indonesia; harga transparan.
 - Alur trial end-to-end jalan: daftar → menunggu → disetujui → status berubah sendiri → login.
 - Preset terminologi Wedding (Pasangan, Mempelai, DP pernikahan) terasa sangat dekat dengan bahasa WO.
 - Event journey di detail acara memandu langkah berikutnya.
+- Versi baru (ronde 2): sebagian besar antarmuka sudah berbahasa Indonesia dan tampilannya lebih segar; jalur prospek → acara terisi otomatis; validasi tanggal selesai acara langsung muncul di bawah field.
+- Pratinjau undangan langsung, dengan pilihan ID/EN dan form RSVP lengkap.
 
 ## Quick wins (perbaikan cepat, dampak besar)
 
