@@ -2,7 +2,7 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Modul lain menyusul.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -23,6 +23,8 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Pencatatan bahan jalan.** Stok berkurang sesuai resep, limbah dan hitung fisik tercatat, dan angka laporan selisih cocok. Sisanya masalah tampilan dan istilah (R14 s.d. R18).
 
+**Stok opname jalan.** Selisih terhitung benar, stok di kasir ikut berubah, dan jual melebihi stok ditolak.
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
 Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18).
@@ -35,7 +37,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | --- | --- | --- |
 | POS | Titik Penjualan | Jalan, lihat temuan |
 | Restoran | Restoran | Bermasalah, lihat bagian 4 |
-| Persediaan | Persediaan | Belum diuji |
+| Persediaan | Persediaan | Stok opname dan riwayat stok jalan, lihat bagian 5 |
 | Pembelian | Pembelian | Belum diuji |
 | Penjualan | Penjualan | Belum diuji |
 | Akuntansi | Akuntansi | Belum diuji |
@@ -107,7 +109,6 @@ Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temu
 Belum diuji di POS:
 
 - QRIS (tombolnya mati di layar bayar; kemungkinan perlu pengaturan pembayaran online).
-- Jual melebihi stok.
 - Kirim struk lewat WhatsApp atau email (dimatikan di konfigurasi POS).
 - Cetak struk, mode offline, diskon dari daftar promo, member.
 
@@ -173,7 +174,28 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 
 Belum diuji: batas persentase selisih yang memerlukan persetujuan (Pengaturan Bahan Lanjutan).
 
-## 5. Data yang saya tambahkan atau ubah
+## 5. Persediaan
+
+### Temuan tingkat Rendah
+
+- **R19.** Dialog selesaikan stok opname menampilkan tulisan "Peringatan Penyelesaian Stok Opname", seperti judul yang belum diisi kalimat peringatannya. ![label](screenshots-ultimate/50-stok-opname-peringatan-label.png)
+- **R20.** Riwayat Stok memakai istilah Inggris di kolom Referensi ("Stock Take", "Stock Adjustment", "Pos Transaction Refund", tanpa nomor dokumen) dan Catatan ("Stock take adjustment: ... (variance: -1.0000)"). ![riwayat](screenshots-ultimate/53-riwayat-stok.png)
+- **R21.** Pesan jual melebihi stok bertanda baca ganda: "Stok yang tersisa hanya sebanyak ini.: 9 kg".
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Stok opname baru untuk Gudang Utama | Item terisi otomatis dengan jumlah sistem yang benar (19 pcs dan 9 kg), nomor STK/2026/12/0001 |
+| Selesaikan tanpa ada item dihitung | Diperingatkan item akan memakai jumlah sistem, saya batalkan ([gambar](screenshots-ultimate/51-stok-opname-item-belum-dihitung.png)) |
+| Jumlah aktual -5 | Ditolak: "Jumlah Aktual minimal bernilai 0." |
+| Jumlah aktual 18 (sistem 19), lalu selesaikan | Selisih -1, status Selesai, stok di kasir jadi 18 ([gambar](screenshots-ultimate/52-stok-opname-selesai.png)) |
+| Riwayat Stok | Semua gerak stok hari ini tercatat dengan saldo sesudahnya: jual, refund, void, limbah, hitung fisik, opname |
+| Jual 10 kg saat stok 9 kg | Ditolak di keranjang, jumlah berhenti di 9 ([gambar](screenshots-ultimate/54-pos-jual-melebihi-stok-ditolak.png)) |
+
+Belum diuji: transfer stok (hanya ada satu gudang), nomor seri, stok cadangan, menu Kualitas, dan jurnal akuntansi dari opname.
+
+## 6. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia, bilah sisi diciutkan.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -189,6 +211,7 @@ Belum diuji: batas persentase selisih yang memerlukan persetujuan (Pengaturan Ba
 - Pesanan **ORD/2026/12/0001** (dari QR, "UJI Tamu", sudah lunas; satu item saya hapus) dan **ORD/2026/12/0002** (meja U2, masih terbuka).
 - Koneksi pesan antar **UJI GoFood Manual** (komisi 20%, entri manual). Pesanan antar tidak tersimpan.
 - Catatan bahan UJI Beras: limbah 0,1 kg (**ADJ/2026/12/0001**) dan hitung fisik ke 9 kg (**ADJ/2026/12/0002**).
+- Stok opname **STK/2026/12/0001**: UJI Kopi Susu dari 19 menjadi 18 pcs.
 - **Pengaturan yang saya ubah:** Mode Mesin Kasir "Kasir 1" dari kosong menjadi "Ritel dan Restoran"; **Mode Restoran** di Konfigurasi POS dinyalakan (bawaan mati).
 
 Semua pembayaran hanya catatan di aplikasi uji. Tidak ada yang dihapus.
