@@ -2,13 +2,15 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Penjangkauan sudah diuji untuk konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, dan draf kampanye. Obrolan, Acara, Hotel, Meja Layanan, dan Persetujuan sudah diuji sebagian. Modul lain menyusul.
+**Status laporan: selesai untuk ronde ini.** Yang belum diuji didaftar di bagian "Yang belum diuji". POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Penjangkauan sudah diuji untuk konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, dan draf kampanye. Obrolan, Acara, Hotel, Meja Layanan, Persetujuan, serta Laporan dan Dasbor sudah diuji sebagian.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), 17 (Urusan Umum), 18 (Penjangkauan), 19 (Obrolan), 20 (Acara), 21 (Hotel), 22 (Meja Layanan), dan 23 (Persetujuan) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), 17 (Urusan Umum), 18 (Penjangkauan), 19 (Obrolan), 20 (Acara), 21 (Hotel), 22 (Meja Layanan), 23 (Persetujuan), dan 24 (Laporan dan Dasbor) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
-## Ringkasan sementara
+## Ringkasan
+
+**Laporan stok tidak bisa dipakai:** Ringkasan Stok, Valuasi Stok, dan Dasbor Persediaan menunjukkan kosong atau Rp 0 padahal stok ada, sedangkan buku besar persediaan berisi Rp 48.000 (T15).
 
 **Alur kasir jalan:** jual, pecah pembayaran (tunai + transfer), struk, tahan dan lanjutkan, refund sebagian, void, kas keluar, dan tutup sesi dengan selisih. Hitungan kas yang diharapkan benar (Rp 192.000).
 
@@ -59,7 +61,7 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94), Obrolan di bagian 19 (R95), Acara di bagian 20 (S31, S32, R96 s.d. R105), Hotel di bagian 21 (S33, R106 s.d. R111), Meja Layanan di bagian 22 (R112 s.d. R115), dan Persetujuan di bagian 23 (S34, R116).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94), Obrolan di bagian 19 (R95), Acara di bagian 20 (S31, S32, R96 s.d. R105), Hotel di bagian 21 (S33, R106 s.d. R111), Meja Layanan di bagian 22 (R112 s.d. R115), Persetujuan di bagian 23 (S34, R116), dan Laporan di bagian 24 (T15 tingkat Tinggi, R117).
 
 ## 1. Ketersediaan modul
 
@@ -87,11 +89,11 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Live Chat | Obrolan | Diuji sebagian, kirim pesan belum, lihat bagian 19 |
 | Acara | Acara | Diuji sebagian, ada temuan, lihat bagian 20 |
 
-Menu lain yang juga tampil: Hotel dan Reservasi (diuji sebagian, ada temuan, lihat bagian 21), Meja Layanan dan Layanan Internal (satu modul, diuji sebagian, lihat bagian 22), Manajemen Cabang, Persetujuan (diuji sebagian, lihat bagian 23), Laporan.
+Menu lain yang juga tampil: Hotel dan Reservasi (diuji sebagian, ada temuan, lihat bagian 21), Meja Layanan dan Layanan Internal (satu modul, diuji sebagian, lihat bagian 22), Manajemen Cabang, Persetujuan (diuji sebagian, lihat bagian 23), Laporan dan Dasbor (diuji sebagian, lihat bagian 24).
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 24). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 25). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -896,7 +898,39 @@ Diuji: kotak masuk persetujuan, memasang satu alur dari template (Permintaan Pem
 
 Belum diuji: setujui, tolak, dan minta revisi oleh penyetuju lain, batas nominal, dan alur modul lain. Itu butuh pengguna kedua, dan akun baru lu yang buat.
 
-## 24. Data yang saya tambahkan atau ubah
+## 24. Laporan dan Dasbor
+
+Saya membuka Ringkasan Penjualan POS, Ringkasan Stok, Valuasi Stok, Rekonsiliasi Inventaris, dan Dasbor Persediaan lewat bilah sisi.
+
+### Temuan tingkat Tinggi
+
+**T15. Laporan stok dan dasbor persediaan kosong atau Rp 0 padahal stok ada.** Harapan: empat SKU uji tampil beserta jumlah dan nilainya. Kenyataan:
+
+- Ringkasan Stok: Total Item 0, "Tidak ada data", juga setelah "Jalankan Laporan". ![ringkasan stok](screenshots-ultimate/452-laporan-ringkasan-stok-kosong.png)
+- Valuasi Stok: Rp 0 dan 0 SKU. ![valuasi](screenshots-ultimate/453-laporan-valuasi-stok-kosong.png)
+- Dasbor Persediaan: nilai persediaan Rp 0, panel per gudang dan per kategori "Tidak ada data", walau panel lain menulis 4 SKU stok tersedia. ![dasbor](screenshots-ultimate/455-dasbor-persediaan-nilai-nol.png)
+- Rekonsiliasi Inventaris: nilai stok Rp 0, saldo buku besar akun 1410 Rp 48.000, selisih Rp -48.000. ![rekonsiliasi](screenshots-ultimate/456-rekonsiliasi-inventaris-selisih.png)
+
+Pembanding: Riwayat Stok menunjukkan saldo UJI-KS250 10 pcs, UJI-BRS 12 kg, UJI-NG01 1.000 pcs, dan UJI-GA1 8 pcs. ![riwayat](screenshots-ultimate/454-riwayat-stok-ada-saldo.png) Akibatnya klien tidak bisa melihat nilai persediaan dan tidak bisa mencocokkannya dengan pembukuan sebelum tutup periode. Penyebabnya belum saya cek di kode.
+
+### Temuan tingkat Rendah
+
+- **R117.** Di Dasbor Persediaan, aktivitas terkini memakai nama internal ("Perbarui StockTake #15") dan status penyesuaian tertulis "Posted", belum diterjemahkan.
+
+### Yang jalan
+
+Ringkasan Penjualan POS cocok dengan transaksi uji: 3 transaksi Rp 86.000 (tunai Rp 70.000, transfer Rp 16.000), penjualan yang di-void tidak ikut, dan refund Rp 18.000 ditampilkan terpisah. ![ringkasan penjualan](screenshots-ultimate/451-laporan-ringkasan-penjualan-pos.png)
+
+## Yang belum diuji
+
+- Uji peran dan batas akses dengan pengguna selain Owner (akun penggunanya lu yang buat).
+- Check-in dan check-out hotel (butuh nomor identitas tamu).
+- Anggaran, jurnal berulang, diskon dan promosi, serta keanggotaan: saklarnya sudah saya nyalakan, alurnya belum.
+- HRM: absensi, lembur, klaim, THR, komisi, kinerja, disiplin, rekrutmen, persetujuan slip, pencairan kasbon.
+- Sebagian besar halaman Laporan dan Dasbor, sebagian Manajemen Cabang, dan Data Master Acara.
+- Daftar rinci per modul ada di akhir tiap bagian.
+
+## 25. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
