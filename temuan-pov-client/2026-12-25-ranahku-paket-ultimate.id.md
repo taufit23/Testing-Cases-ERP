@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Penjangkauan sudah diuji untuk konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, dan draf kampanye. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Penjangkauan sudah diuji untuk konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, dan draf kampanye. Obrolan dan Acara sudah diuji sebagian. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), 17 (Urusan Umum), dan 18 (Penjangkauan) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), 17 (Urusan Umum), 18 (Penjangkauan), 19 (Obrolan), dan 20 (Acara) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -53,7 +53,7 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), dan Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), dan Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94), Obrolan di bagian 19 (R95), Acara di bagian 20 (S31, R96 s.d. R104).
 
 ## 1. Ketersediaan modul
 
@@ -78,14 +78,14 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Kerjasama | belum ketemu | Tidak ditemukan (masih dicari) |
 | General Affairs | Urusan Umum | Jalan sebagian diuji, ada temuan, lihat bagian 17 |
 | Outreach | Penjangkauan | Jalan sebagian, prospek tidak bisa disimpan, lihat bagian 18 |
-| Live Chat | Obrolan | Belum diuji |
-| Acara | Acara | Belum diuji |
+| Live Chat | Obrolan | Diuji sebagian, kirim pesan belum, lihat bagian 19 |
+| Acara | Acara | Diuji sebagian, ada temuan, lihat bagian 20 |
 
 Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal, Manajemen Cabang, Persetujuan, Laporan.
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 19). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 21). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -724,7 +724,65 @@ Diuji: konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, 
 
 Belum diuji: impor dari Excel, cari prospek berdasarkan area, tombol "Tulis dengan AI", pengaturan penyedia email, serta penjadwalan dan pengiriman.
 
-## 19. Data yang saya tambahkan atau ubah
+## 19. Obrolan
+
+Diuji: aturan akses, halaman chat, percakapan baru, audit, dan konfigurasi. Akun ini hanya punya satu pengguna, jadi tidak ada pesan yang dikirim.
+
+### Temuan tingkat Rendah
+
+- **R95. Owner mendapat "Akses Ditolak" di halaman audit yang tetap terbuka.** Saat Akses Investigasi pertama dibuka, muncul notifikasi "Akses Ditolak: Anda tidak memiliki akses ke data ini" padahal halaman tampil dengan tombol Minta Akses. Notifikasinya tidak ikut terekam. ![halaman Akses Investigasi](screenshots-ultimate/332-obrolan-audit-akses.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Aturan akses lintas cabang | Terbuka, masih kosong ![aturan akses kosong](screenshots-ultimate/329-obrolan-aturan-akses-kosong.png) |
+| Halaman chat (ikon di bawah bilah sisi) | Terbuka, belum ada percakapan ![chat kosong](screenshots-ultimate/330-obrolan-chat-kosong.png) |
+| Percakapan baru | Dialog terbuka, tidak ada orang lain untuk dipilih ![percakapan baru](screenshots-ultimate/331-obrolan-percakapan-baru.png) |
+| Konfigurasi chat | Terbuka; tidak saya ubah ![konfigurasi chat](screenshots-ultimate/333-obrolan-konfigurasi.png) |
+
+Belum diuji: kirim pesan, grup, pesan suara, dan Minta Akses. Tiga yang pertama butuh pengguna kedua, dan akun pengguna dibuat oleh lu.
+
+## 20. Acara
+
+Diuji: penyiapan, jenis acara, paket, permintaan informasi, pembuatan acara dari permintaan, pembayaran klien, tab tamu, vendor, rundown, dan keuangan, penawaran, daftar acara, dan kalender. Tidak ada undangan yang dikirim dan tidak ada tautan yang diterbitkan.
+
+### Temuan tingkat Sedang
+
+- **S31. Acara ditandai "Lunas" padahal masih kurang Rp 4.000.000.** Di tab Ringkasan tertulis "Lunas" saat pembayaran masih Rp 0 dari Rp 5.000.000, dan tetap "Lunas" setelah dibayar Rp 1.000.000. Tab Keuangan menulis sisa tagihan Rp 4.000.000. Orang yang hanya melihat Ringkasan bisa tidak menagih sisanya. ![Lunas saat baru dibayar sebagian](screenshots-ultimate/358-acara-lunas-padahal-kurang.png) ![tab Keuangan menulis sisa tagihan](screenshots-ultimate/359-acara-keuangan-sisa.png)
+
+### Temuan tingkat Rendah
+
+- **R96. Pesan validasi campur bahasa.** Contohnya "Service price minimal bernilai 0.", "Max guests harus ...", "Expected guests minimal bernilai 1.", "Target participants ...", dan "Duration minutes minimal bernilai 1." ![pesan Service price](screenshots-ultimate/340-acara-paket-tolak-harga.png) ![pesan Duration minutes](screenshots-ultimate/365-acara-rundown-tolak-durasi.png)
+- **R97. Paket langsung "Diterbitkan v1" begitu disimpan.** Tombol Terbitkan masih ada di baris yang sama. Kolom Preset pada jenis acara berisi "general". ![paket tersimpan sudah diterbitkan](screenshots-ultimate/342-acara-paket-tersimpan.png) ![preset general](screenshots-ultimate/337-acara-jenis-tersimpan.png)
+- **R98. Tanggal yang sudah lewat diterima tanpa peringatan.** Permintaan informasi dan acara bertanggal 01 Januari 2020 tersimpan. Permintaan tanpa telepon maupun email juga diterima, dan huruf yang diketik di Telepon hilang tanpa pesan. ![permintaan bertanggal 2020](screenshots-ultimate/349-acara-inquiry-tanggal-lampau.png) ![acara 2550 hari lalu berstatus Perencanaan](screenshots-ultimate/355-acara-ringkasan.png)
+- **R99. Tanggal selesai sebelum tanggal acara hilang diam-diam.** Saya isi 01-01-2019 untuk acara 01-01-2020; kolomnya kosong lagi tanpa pesan. ![tanggal selesai kosong lagi](screenshots-ultimate/354-acara-tanggal-selesai.png)
+- **R100. Pesan tolak bayar lebih membingungkan.** Saya isi Rp 6.000.000, pesannya "Jumlah 5.000.000 melebihi sisa tagihan acara ini." ![pesan bayar lebih](screenshots-ultimate/357-acara-bayar-lebih-ditolak.png)
+- **R101. Tombol untuk mencatat pembayaran berlabel "Pembayaran dicatat"**, seakan sudah tercatat. ![form Pembayaran dicatat](screenshots-ultimate/356-acara-bayar-form.png)
+- **R102. Tamu yang belum diundang dihitung "Total diundang: 1" dan "Menunggu: 1".** Menekan Tambah tanpa nama tidak memberi pesan apa pun. ![hitungan tamu](screenshots-ultimate/362-acara-tamu-tersimpan.png) ![tambah tanpa nama tanpa pesan](screenshots-ultimate/361-acara-tamu-tanpa-nama.png)
+- **R103. "Kalender Acara" membuka kalender tugas modul Proyek.** Di bulan ini isinya tugas proyek biasa, bukan acara. Di bawah Dasbor ada juga menu bernama "Peristiwa", istilah yang beda dari "Acara" (menu ini tidak ikut terekam). ![Kalender Acara berisi tugas proyek](screenshots-ultimate/369-acara-kalender.png)
+- **R104. "Buat Penawaran" langsung membuat penawaran tanpa konfirmasi.** Jadi QUO/2026/12/0001 (draf), dan catatannya memuat tanggal berformat "2020-01-01". ![penawaran langsung terbuat](screenshots-ultimate/367-acara-penawaran-draf.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Penyiapan dan beranda acara | Terbuka ![daftar penyiapan](screenshots-ultimate/334-acara-pengaturan-checklist.png) ![beranda acara](screenshots-ultimate/343-acara-beranda.png) |
+| Jenis acara kosong | Ditolak; yang benar tersimpan ![daftar jenis kosong](screenshots-ultimate/335-acara-jenis-kosong.png) ![jenis kosong ditolak](screenshots-ultimate/336-acara-jenis-tolak-kosong.png) ![jenis tersimpan](screenshots-ultimate/337-acara-jenis-tersimpan.png) |
+| Paket: harga minus, maksimum tamu di bawah minimum | Ditolak ![daftar paket kosong](screenshots-ultimate/338-acara-paket-kosong.png) ![form paket](screenshots-ultimate/339-acara-paket-form.png) ![harga minus ditolak](screenshots-ultimate/340-acara-paket-tolak-harga.png) ![maksimum tamu ditolak](screenshots-ultimate/341-acara-paket-tolak-max-min.png) |
+| Permintaan: email salah, tamu dan anggaran minus | Ditolak ![daftar permintaan kosong](screenshots-ultimate/344-acara-pertanyaan-kosong.png) ![email ditolak](screenshots-ultimate/345-acara-inquiry-tolak-email.png) ![tamu minus ditolak](screenshots-ultimate/346-acara-inquiry-tolak-tamu.png) ![anggaran minus](screenshots-ultimate/347-acara-inquiry-tolak-anggaran.png) ![form permintaan](screenshots-ultimate/348-acara-inquiry-form.png) |
+| Buat acara dari permintaan, sekalian buat klien | Jalan ![form dari permintaan](screenshots-ultimate/350-acara-dari-inquiry.png) ![buat kontak klien](screenshots-ultimate/351-acara-buat-kontak.png) ![konfirmasi buat acara](screenshots-ultimate/352-acara-konfirmasi-buat.png) |
+| Target peserta minus dan URL Peta "javascript:" | Ditolak ![target minus ditolak](screenshots-ultimate/353-acara-tolak-target.png) |
+| Jumlah tamu di bawah minimum paket | Diberi peringatan ![peringatan minimum paket](screenshots-ultimate/355-acara-ringkasan.png) |
+| Bayar lebih dari tagihan | Ditolak; bayar sebagian tercatat ![ditolak](screenshots-ultimate/357-acara-bayar-lebih-ditolak.png) |
+| Tambah tamu | Tersimpan ![tab tamu kosong](screenshots-ultimate/360-acara-tamu-kosong.png) ![tamu tersimpan](screenshots-ultimate/362-acara-tamu-tersimpan.png) |
+| Tab vendor | Terbuka, masih kosong ![tab vendor](screenshots-ultimate/363-acara-vendor-kosong.png) |
+| Rundown: durasi minus ditolak, yang benar tersimpan | Jalan ![rundown kosong](screenshots-ultimate/364-acara-rundown-kosong.png) ![rundown tersimpan](screenshots-ultimate/366-acara-rundown-tersimpan.png) |
+| Daftar acara | Acara uji muncul ![daftar acara](screenshots-ultimate/368-acara-daftar.png) |
+
+Catatan: pada gambar dialog paket, sisi kiri dialog ikut terpotong saat saya membuang bilah sisi. Notifikasi penolakan URL "javascript:" ("Format map url tidak valid.") hilang sebelum gambar diambil; pesan itu juga termasuk R96.
+
+## 21. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -763,3 +821,5 @@ Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat
 - Canvassing: wilayah **UJI-WIL** "UJI Wilayah Kota", rute **UJI-RUTE** "UJI Rute Senin" dengan outlet UJI Pelanggan Toko, kunjungan **VST/2026/12/0001** (28 Desember, Direncanakan), dan target penjualan wilayah itu untuk 2026-12 (5 pcs, Rp 1.000.000).
 - Urusan Umum: barang UJI Kertas A4 (UJI-GA1); konfigurasi diubah (Gudang diisi "Gudang Utama", sebelumnya kosong); penerimaan GAG/2026/12/0001 (10 pcs, total Rp 500.000, Diterima, stok 10); permintaan GAR/2026/12/0001 (50 pcs, Disetujui); pengeluaran GAI/2026/12/0001 (dibuat 50 pcs, ditolak, diubah jadi 3 pcs, Dikeluarkan); pengembalian GAT/2026/12/0001 (1 pcs, Diterima). Stok akhir 8.
 - Penjangkauan: industri **uji_industri**, template **UJI Template** (berisi tag script percobaan), alamat pengecualian uji-tes@example.com, pengirim **UJI Pengirim** (uji-kirim@example.com, 5 per hari), dan kampanye draf **OUT/2026/12/0001**. Tidak ada email yang dikirim.
+- Obrolan: tidak ada data yang dibuat atau pesan yang dikirim.
+- Acara: jenis **UJI-SEM** "UJI Seminar", paket **UJI Paket Seminar** (Rp 5.000.000), permintaan **INQ/2026/12/0001**, kontak klien **UJI Penanya**, acara **EVT/2026/12/0001** dengan pembayaran tercatat Rp 1.000.000 (data uji, bukan uang asli), tamu **UJI Tamu**, rundown **UJI Pembukaan**, penawaran **QUO/2026/12/0001** (draf, tidak diajukan).
