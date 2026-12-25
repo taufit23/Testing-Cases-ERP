@@ -2,7 +2,7 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran: alur meja sampai lunas sudah diuji; pesan antar, limbah, stok opname, dan prakiraan menyusul. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran: alur meja sampai lunas sudah diuji; pesan antar terhenti karena tidak bisa dinyalakan (T3); limbah, stok opname, dan prakiraan menyusul. Modul lain menyusul.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -19,7 +19,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Alur meja restoran jalan, tetapi baru setelah "Mode Restoran" dinyalakan sendiri.** Secara bawaan mode ini mati, sehingga klien baru tidak bisa dine in, kirim ke dapur, atau menagih pesanan QR (T1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 dan T2 tingkat Tinggi, S7 s.d. R11).
+**Pesan antar (GoFood dan sejenisnya) tidak bisa dipakai.** Koneksi bisa dibuat, tetapi pesanan ditolak karena fiturnya belum aktif, dan tempat menyalakannya tidak bisa dibuka (T3).
+
+**Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
+
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R13).
 
 ## 1. Ketersediaan modul
 
@@ -50,6 +54,10 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal, Manajemen Cabang, Persetujuan, Laporan.
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
+
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Dugaan saya karena saklarnya mati; akan saya cek saat menguji modul itu. ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+
+Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
 ## 2. Temuan
 
@@ -113,6 +121,8 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 
 **T2. Resep boleh memakai satuan yang salah, lalu pembayaran gagal.** Beras distok dalam kg, resep diisi satuan "Pieces" dan tersimpan. Saat menu dibayar muncul "Terjadi Kesalahan" tanpa sebab. Setelah resep diubah ke 0,2 kg, penjualan jalan dan stok turun 10 ke 9,8. ![resep](screenshots-ultimate/19-resep-satuan-pcs-untuk-beras-kg.png) ![gagal](screenshots-ultimate/20-resto-bayar-menu-resep-error.png) ![jalan](screenshots-ultimate/21-resto-menu-resep-terbayar-struk.png)
 
+**T3. Pesan antar tidak bisa dinyalakan.** Saya buat koneksi "UJI GoFood Manual", lalu Catat Pesanan Antar. Saat disimpan ditolak: "Pesan antar makanan belum diaktifkan untuk cabang ini.", tanpa menyebut tempatnya. Manual di aplikasi menulis "Nyalakan pesan antar di Setup Cabang". Menu Setup Cabang tidak ada di bilah sisi maupun pencarian, dan alamat `/client-master/branch-setup` langsung pindah ke Dashboard Canvassing tanpa pesan (dicoba 2 kali). Saklarnya juga tidak ada di Konfigurasi Restoran, Konfigurasi POS, Kelola Cabang, atau Fitur Bisnis. Akibatnya pesanan antar manual dan pemetaan menu tidak bisa diuji. ![ditolak](screenshots-ultimate/39-pesan-antar-ditolak-belum-diaktifkan.png) ![manual](screenshots-ultimate/40-panduan-pesan-antar-nyalakan-di-setup-cabang.png) ![pindah halaman](screenshots-ultimate/43-setup-cabang-loncat-ke-dasbor-canvassing.png)
+
 ### Temuan tingkat Sedang
 
 - **S7. Warna meja "Siap Diantarkan" sama dengan "Tersedia".** Meja terisi yang makanannya siap tampak seperti meja kosong. ![denah](screenshots-ultimate/32-denah-u1-siap-u2-terisi.png)
@@ -129,6 +139,8 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 - **R9.** Menu tanpa resep tampil "Stok Habis"; menu dengan resep tidak menampilkan sisa porsi.
 - **R10.** Produk baru tidak masuk kanal Restoran, jadi halaman Menu restoran kosong sampai kanalnya ditambah. ![menu](screenshots-ultimate/18-resto-menu-item.png)
 - **R11.** Saat edit resep, pilihan tipe komponen tampil kosong. "Area" diterjemahkan "Luas". Nomor meja di denah keluar dari kotaknya.
+- **R12.** Di koneksi GoFood, "Jeda Toko" mati dengan keterangan "Peran Anda tidak diizinkan melakukan ini." padahal saya Owner. Menurut manual, jeda toko memang hanya untuk GrabFood, jadi keterangannya salah. ![jeda](screenshots-ultimate/38-koneksi-antar-jeda-toko-tidak-diizinkan.png)
+- **R13.** Daftar item di Catat Pesanan Antar berisi semua produk, termasuk bahan mentah (UJI Beras) dan produk di luar kanal Restoran.
 
 ### Yang jalan
 
@@ -143,6 +155,7 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 | Kirim ke dapur sebagian | Hanya item yang dikonfirmasi yang terkirim ([gambar](screenshots-ultimate/24-resto-kirim-dapur-hanya-yang-dikonfirmasi.png)) |
 | Sajikan lalu bayar tunai | Jalan, struk memuat meja dan jumlah tamu ([gambar](screenshots-ultimate/36-resto-tagihan-meja-lunas-struk.png)) |
 | Meja setelah lunas | Otomatis kosong ([gambar](screenshots-ultimate/37-denah-u1-kosong-lagi-setelah-lunas.png)) |
+| Komisi koneksi antar 150% | Ditolak: "Persentase komisi maksimal bernilai 100." |
 
 ## 5. Data yang saya tambahkan atau ubah
 
@@ -158,6 +171,7 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 - Produk **UJI Nasi Goreng** dan **UJI Beras** (stok awal 10 kg), resep 0,2 kg.
 - Penjualan **POS/2026/12/25/0004** dan **0005** (masing-masing Rp 25.000).
 - Pesanan **ORD/2026/12/0001** (dari QR, "UJI Tamu", sudah lunas; satu item saya hapus) dan **ORD/2026/12/0002** (meja U2, masih terbuka).
+- Koneksi pesan antar **UJI GoFood Manual** (komisi 20%, entri manual). Pesanan antar tidak tersimpan.
 - **Pengaturan yang saya ubah:** Mode Mesin Kasir "Kasir 1" dari kosong menjadi "Ritel dan Restoran"; **Mode Restoran** di Konfigurasi POS dinyalakan (bawaan mati).
 
 Semua pembayaran hanya catatan di aplikasi uji. Tidak ada yang dihapus.
