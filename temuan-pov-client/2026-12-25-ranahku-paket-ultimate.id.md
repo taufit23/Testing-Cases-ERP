@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), dan 12 (Sewa) sesudahnya. Selama menguji ketiga bagian itu menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), dan 13 (Manufaktur) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -29,6 +29,8 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Sewa perlu dibenahi:** 5 unit bisa disewakan padahal hanya ada 1 (T11), dan pembayaran melebihi tagihan diterima sampai sisa faktur minus (T12).
 
+**Manufaktur: produksi bisa diselesaikan penuh walau bahannya hampir tidak ada.** 1.000 pcs masuk stok hanya dari 1 kg dari 200 kg bahan yang dibutuhkan, dengan harga pokok Rp 12 per pcs (T13).
+
 **Pembelian jalan** dari pesanan sampai bayar dan retur, dan stoknya cocok. Tetapi tombol "Buat Retur" di penerimaan barang mati (S11).
 
 **Penjualan menyesatkan di status pesanan.** Kirim sebagian, tagih sebagian, dan retur jalan dengan stok yang cocok. Tetapi pesanan langsung berstatus "Dibayar" padahal baru 10 dari 25 pcs dikirim dan Rp 180.000 dari Rp 450.000 dibayar (T4). Pembayaran pelanggan juga bisa ditandai diterima tanpa metode bayar (S13).
@@ -43,7 +45,7 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), dan Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), dan Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73).
 
 ## 1. Ketersediaan modul
 
@@ -62,7 +64,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | SDM | HRM | Bermasalah, lihat bagian 11 |
 | Sewa | Sewa | Bermasalah, lihat bagian 12 |
 | Kanvasing | Canvassing | Belum diuji |
-| Manufaktur | Manufaktur | Belum diuji |
+| Manufaktur | Manufaktur | Bermasalah, lihat bagian 13 |
 | Pertambangan | Penambangan | Belum diuji |
 | Proyek dan Tugas | Proyek dan tugas | Belum diuji |
 | Kerjasama | belum ketemu | Tidak ditemukan (masih dicari) |
@@ -75,7 +77,7 @@ Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal,
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 13). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 14). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -511,7 +513,46 @@ Diuji: buat aset, pesanan, aktivasi, faktur, pembayaran, jurnal, pengembalian, d
 
 Belum diuji: penawaran sewa, entri penggunaan, penagihan berdasarkan penggunaan, deposit bernilai, diskon dan pajak sewa, dan aset bersama (lebih dari 1 unit).
 
-## 13. Data yang saya tambahkan atau ubah
+## 13. Manufaktur
+
+Diuji lewat bilah sisi. Data: **BOM/0001** "UJI BOM Nasi Goreng" (1 pcs UJI Nasi Goreng dari 0,2 kg UJI Beras) dan pesanan produksi **MO/2026/12/0001** (1.000 pcs, butuh 200 kg beras, stok 13 kg). BOM, produksi, dan jurnalnya jalan dari awal sampai akhir, tetapi produksi bisa diselesaikan penuh walau bahannya hampir tidak ada.
+
+### Temuan tingkat Tinggi
+
+- **T13. Produksi bisa diselesaikan penuh dengan bahan jauh kurang.** Dari 200 kg beras yang dibutuhkan, hanya **1 kg** (0,5%) yang saya keluarkan. Dialog "Selesaikan Produksi" tetap terisi **1.000 pcs**, dan diterima tanpa peringatan atau penolakan. Hasilnya 1.000 pcs UJI Nasi Goreng masuk stok dengan biaya **Rp 12 per pcs**, padahal menurut BOM sekitar Rp 2.400 per pcs. Pesanan berstatus "Selesai" dengan sisa bahan 199 kg. Akibatnya stok barang jadi bisa muncul dari hampir tidak ada bahan, dan harga pokoknya salah. ![keluarkan 1 kg](screenshots-ultimate/190-produksi-keluarkan-1kg-biaya.png) ![dialog selesai](screenshots-ultimate/193-produksi-selesai-dialog-default-1000.png) ![selesai 1000](screenshots-ultimate/195-produksi-selesai-1000-dari-1kg.png)
+
+### Temuan tingkat Rendah
+
+- **R69.** Selama pesanan berjalan, "Total Biaya" dan "Biaya per Satuan" tetap Rp 0 padahal biaya bahan sudah Rp 12.000. Angkanya baru terisi setelah selesai. ![total nol](screenshots-ultimate/192-produksi-dalam-proses.png)
+- **R70.** BOM yang masih Draf tidak muncul di pilihan BOM pesanan produksi ("Tidak ada data"), tanpa petunjuk bahwa BOM harus diajukan dulu. ![BOM tidak muncul](screenshots-ultimate/176-produksi-bom-draf-tidak-muncul.png)
+- **R71.** Halaman BOM Draf menampilkan "Versi yang disetujui dikunci. Buat versi baru untuk mengubahnya." ![BOM draf](screenshots-ultimate/178-bom-struktur-draf.png)
+- **R72.** Di form Pusat Kerja, isian jam per hari berlabel "**Jenis Permintaan Paket**". ![label salah](screenshots-ultimate/204-pusat-kerja-label-salah.png)
+- **R73.** Pesan validasi Pusat Kerja bercampur bahasa Inggris, misalnya "Daily available hours maksimal bernilai 24." ![validasi](screenshots-ultimate/205-pusat-kerja-validasi-inggris.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| BOM disimpan kosong | Ditolak, nama wajib diisi (![daftar kosong](screenshots-ultimate/171-bom-daftar-kosong.png) ![wajib isi](screenshots-ultimate/172-bom-nama-wajib.png)) |
+| Pilihan komponen BOM | Produk jadinya sendiri tidak ditawarkan (![komponen](screenshots-ultimate/173-bom-komponen-tanpa-produk-jadi.png)) |
+| Jumlah komponen minus | Ditolak (![minus](screenshots-ultimate/174-bom-qty-minus-ditolak.png)) |
+| Simpan BOM lalu ajukan | Tersimpan Draf, lalu langsung "Disetujui" (![tersimpan](screenshots-ultimate/175-bom-tersimpan.png) ![daftar](screenshots-ultimate/177-bom-daftar-draf.png) ![ajukan](screenshots-ultimate/179-bom-menu-ajukan.png) ![disetujui](screenshots-ultimate/180-bom-disetujui.png)) |
+| Hitung biaya BOM | 0,2 kg x Rp 12.000 = Rp 2.400, benar (![biaya](screenshots-ultimate/181-bom-hitung-biaya.png)) |
+| Buat pesanan produksi | Tersimpan Draf (![form](screenshots-ultimate/182-produksi-form-1000.png) ![draf](screenshots-ultimate/183-produksi-draf-bahan-kurang.png)) |
+| Rilis saat bahan kurang | Dirilis dengan peringatan "Tersedia: 13. Diminta: 200." (![konfirmasi](screenshots-ultimate/184-produksi-rilis-konfirmasi.png) ![peringatan](screenshots-ultimate/185-produksi-rilis-peringatan-stok.png) ![status](screenshots-ultimate/186-produksi-rilis-status.png)) |
+| Keluarkan 200 kg padahal stok 13 kg | Ditolak (![ditolak](screenshots-ultimate/188-produksi-keluarkan-200-ditolak.png)) |
+| Jumlah bahan minus | Tombol keluarkan nonaktif (![minus](screenshots-ultimate/189-produksi-qty-minus-tombol-nonaktif.png)) |
+| Mulai produksi | Status "Dalam Proses" (![konfirmasi mulai](screenshots-ultimate/191-produksi-mulai-konfirmasi.png)) |
+| Jumlah diproduksi minus | Ditolak (![minus](screenshots-ultimate/194-produksi-jumlah-minus-ditolak.png)) |
+| Jurnal otomatis | Bahan keluar dan barang jadi masuk tercatat; jurnal hasil produksi debit 1410 Persediaan, kredit 1416 Barang Dalam Proses, seimbang (![daftar jurnal](screenshots-ultimate/196-jurnal-otomatis-produksi.png) ![baris jurnal](screenshots-ultimate/197-jurnal-output-produksi.png)) |
+| MRP | Hitungan MRP/0001 jalan, hasilnya "stok dan order masuk sudah mencukupi" (![daftar](screenshots-ultimate/198-mrp-daftar-kosong.png) ![form](screenshots-ultimate/199-mrp-form-hitung.png) ![hasil](screenshots-ultimate/200-mrp-hasil.png)) |
+| Pesanan kontrak (maklon) disimpan kosong | Ditolak dengan isian wajib (![maklon](screenshots-ultimate/201-maklon-kontrak-wajib-isi.png)) |
+| Pesanan kit disimpan kosong | Ditolak (![kit](screenshots-ultimate/202-pesanan-kit-wajib-isi.png)) |
+| Pusat Kerja: tarif minus dan 30 jam per hari | Ditolak (![daftar](screenshots-ultimate/203-pusat-kerja-daftar-kosong.png) ![ditolak](screenshots-ultimate/205-pusat-kerja-validasi-inggris.png)) |
+
+Belum diuji: perakitan atau pembongkaran sampai selesai, pesanan subkontrak, menyimpan pesanan kontrak, rute produksi, kartu kerja, perubahan BOM, pusat kerja yang dipakai di operasi, serta menu Pengaturan dan Data Pendukung manufaktur.
+
+## 14. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -542,5 +583,6 @@ Belum diuji: penawaran sewa, entri penggunaan, penagihan berdasarkan penggunaan,
 - Penggajian Desember 2026 (diproses) dan November 2026 (diproses, disetujui, ditandai dibayar, hanya catatan), dua jurnal gaji otomatis, serta slip **SLIP/2026/12/00001** dan **00002** (Draf).
 - Jenis pinjaman **UJI Kasbon** dan kasbon **LN/2026/0001** Rp 900.000 (Draf).
 - Sewa: aset **UJI-SW1** UJI Tenda; pesanan **RNT/2026/12/0001** (5 unit, sekarang "Selesai"); faktur **INV-R/2026/12/0001** Rp 500.000 ("Dibayar"); pembayaran **PAY-R/2026/12/0001** Rp 600.000 ("Diterima"); jurnal **RJ-RI-20261225-0001** dan **RJ-PAY-R-20261225-0001**; pengembalian **RTN-R/2026/12/0001** (5 unit, disetujui).
+- Manufaktur: **BOM/0001** UJI BOM Nasi Goreng (disetujui); pesanan produksi **MO/2026/12/0001** (1.000 pcs, "Selesai"); jurnal **IJ-MFG-ISSUE-20261225-0001** dan **IJ-MFG-OUTPUT-20261225-0001** (Rp 12.000); hitungan **MRP/0001**. Akibatnya stok UJI Beras berkurang 1 kg dan UJI Nasi Goreng bertambah 1.000 pcs.
 
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
