@@ -930,6 +930,10 @@ Ringkasan Penjualan POS cocok dengan transaksi uji: 3 transaksi Rp 86.000 (tunai
 - Sebagian besar halaman Laporan dan Dasbor, sebagian Manajemen Cabang, dan Data Master Acara.
 - Daftar rinci per modul ada di akhir tiap bagian.
 
+## Temuan tanpa gambar sendiri
+
+Semua modul yang diuji punya gambar. Temuan berikut saya catat tanpa gambar sendiri: R1 s.d. R4, S10, R6 s.d. R9, R11, R13, R15, R18, R21, S12, R26, R28, R30, R32, R33, R37, R41 s.d. R46, R51 s.d. R56, R58, R59, R68, dan R117. Panel Dasbor Persediaan di bawah layar pertama juga tidak saya gambar.
+
 ## 25. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
