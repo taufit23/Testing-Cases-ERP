@@ -53,11 +53,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Hotel: pesan kamar dan bayar jalan, tamu melebihi kapasitas lolos.** Kamar penuh dan tanggal terbalik ditolak, tetapi 5 dewasa bisa dipesan ke kamar untuk 2 orang (S33). Check-in dan check-out belum diuji karena butuh nomor identitas tamu.
 
-**Meja Layanan jalan** dari permintaan, catatan internal, selesai, sampai dibuka kembali. Temuannya kecil (R112 s.d. R114).
+**Meja Layanan jalan** dari permintaan, catatan internal, selesai, sampai dibuka kembali. Temuannya kecil (R112 s.d. R115).
 
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94), Obrolan di bagian 19 (R95), Acara di bagian 20 (S31, S32, R96 s.d. R105), Hotel di bagian 21 (S33, R106 s.d. R111), dan Meja Layanan di bagian 22 (R112 s.d. R114).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94), Obrolan di bagian 19 (R95), Acara di bagian 20 (S31, S32, R96 s.d. R105), Hotel di bagian 21 (S33, R106 s.d. R111), dan Meja Layanan di bagian 22 (R112 s.d. R115).
 
 ## 1. Ketersediaan modul
 
@@ -85,7 +85,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Live Chat | Obrolan | Diuji sebagian, kirim pesan belum, lihat bagian 19 |
 | Acara | Acara | Diuji sebagian, ada temuan, lihat bagian 20 |
 
-Menu lain yang juga tampil: Hotel dan Reservasi (diuji sebagian, ada temuan, lihat bagian 21), Meja Layanan (diuji sebagian, lihat bagian 22), Layanan Internal, Manajemen Cabang, Persetujuan, Laporan.
+Menu lain yang juga tampil: Hotel dan Reservasi (diuji sebagian, ada temuan, lihat bagian 21), Meja Layanan dan Layanan Internal (satu modul, diuji sebagian, lihat bagian 22), Manajemen Cabang, Persetujuan, Laporan.
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
@@ -836,6 +836,7 @@ Diuji: antrean, permintaan dari "Minta Bantuan", tiket sisi petugas, catatan int
 - **R112. Jam layanan malam ditolak dengan pesan campur bahasa.** Jam 17.00 sampai 08.00 ditolak dengan "Service end harus berisi tanggal setelah service start.", padahal yang diisi jam. Antrean shift malam jadi tidak bisa dibuat. ![jam layanan ditolak](screenshots-ultimate/412-meja-antrean-jam-ditolak.png)
 - **R113. Tiket langsung "Sedang Proses" padahal belum ada petugasnya.** Penerima tugas kosong, baik saat baru masuk maupun setelah dibuka kembali. ![daftar tiket tanpa penerima tugas](screenshots-ultimate/420-meja-tiket-daftar.png) ![tiket dibuka kembali](screenshots-ultimate/432-meja-dibuka-kembali.png)
 - **R114. Keterangan tiket menyisakan pemisah kosong "· ·".** ![rincian tiket petugas](screenshots-ultimate/421-meja-tiket-petugas.png)
+- **R115. Modul yang sama punya dua grup menu dengan nama beda.** "Meja Layanan" dan "Layanan Internal" menuju halaman yang sama: Makro = Balasan Siap Pakai (judul halamannya "Template Balasan"), Tiket = Antrean Permintaan, Artikel = Artikel Bantuan. ![menu Meja Layanan dan Layanan Internal](screenshots-ultimate/433-layanan-menu-ganda.png) ![menu Layanan Internal lengkap](screenshots-ultimate/434-layanan-menu-internal.png)
 
 ### Yang jalan
 
