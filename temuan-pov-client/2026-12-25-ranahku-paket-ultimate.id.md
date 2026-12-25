@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), dan 13 (Manufaktur) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), dan 14 (Proyek dan Tugas) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -45,7 +45,7 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), dan Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), dan Proyek dan Tugas di bagian 14 (R74 s.d. R78).
 
 ## 1. Ketersediaan modul
 
@@ -66,7 +66,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Kanvasing | Canvassing | Belum diuji |
 | Manufaktur | Manufaktur | Bermasalah, lihat bagian 13 |
 | Pertambangan | Penambangan | Belum diuji |
-| Proyek dan Tugas | Proyek dan tugas | Belum diuji |
+| Proyek dan Tugas | Proyek dan tugas | Jalan, temuan kecil di bagian 14 |
 | Kerjasama | belum ketemu | Tidak ditemukan (masih dicari) |
 | General Affairs | Urusan Umum | Belum diuji |
 | Outreach | Penjangkauan | Belum diuji |
@@ -77,7 +77,7 @@ Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal,
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 14). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 15). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -146,7 +146,7 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 
 ### Temuan tingkat Sedang
 
-- **S7. Warna meja "Siap Diantarkan" sama dengan "Tersedia".** Meja terisi yang makanannya siap tampak seperti meja kosong. ![denah](screenshots-ultimate/32-denah-u1-siap-u2-terisi.png)
+- **S7. Warna meja "Siap Diantarkan" sama dengan "Tersedia".** Meja terisi yang makanannya siap tampak seperti meja kosong. ![denah](screenshots-ultimate/32-denah-u1-siap-u2-terisi.png) ![terisi sama dengan kosong](screenshots-ultimate/29-denah-warna-terisi-sama-dengan-kosong.png)
 - **S8. Item pesanan bisa dihapus tanpa alasan** (masih sama seperti ronde resto). ![hapus](screenshots-ultimate/25-resto-hapus-item-tanpa-alasan.png)
 - **S9. Tombol Bayar aktif padahal item belum disajikan.** Ditolak baru setelah layar pembayaran diisi ("Pesanan memiliki item yang belum disajikan."), tanpa petunjuk harus ke mana. Item berlabel "Siap Diantarkan" tetap berlabel itu setelah disajikan, jadi kasir tidak bisa membedakan. ![ditolak](screenshots-ultimate/34-bayar-ditolak-item-belum-disajikan.png)
 - **S10. Bahan mentah bisa dijual Rp 0 di kasir ritel.** Produk bahan (UJI Beras) yang tanpa harga tetap tampil dan bisa dipilih di terminal.
@@ -552,7 +552,40 @@ Diuji lewat bilah sisi. Data: **BOM/0001** "UJI BOM Nasi Goreng" (1 pcs UJI Nasi
 
 Belum diuji: perakitan atau pembongkaran sampai selesai, pesanan subkontrak, menyimpan pesanan kontrak, rute produksi, kartu kerja, perubahan BOM, pusat kerja yang dipakai di operasi, serta menu Pengaturan dan Data Pendukung manufaktur.
 
-## 14. Data yang saya tambahkan atau ubah
+## 14. Proyek dan Tugas
+
+Diuji lewat bilah sisi. Data: proyek **PRJ/2026/0001** "UJI Proyek Renovasi" (kunci UPR), tugas **UPR-1** "UJI Tugas Cat Dinding", dan BOQ **RAB/0001** "UJI BOQ Renovasi". Alur pokoknya jalan dari proyek sampai tugas selesai, dan isian yang salah ditolak. Saya tidak menemukan masalah tingkat Tinggi atau Sedang di bagian yang diuji.
+
+### Temuan tingkat Rendah
+
+- **R74. Tugas bisa selesai di proyek yang belum aktif.** Proyek masih "Perencanaan" (tanpa manajer dan anggota, sehingga tombol Aktif terkunci), tetapi tugasnya bisa dipindah dari Backlog langsung ke Selesai tanpa penerima tugas, dan progres proyek menjadi **100%**. Kalau memang disengaja, abaikan. ![langsung selesai](screenshots-ultimate/217-tugas-langsung-selesai.png) ![progres 100](screenshots-ultimate/218-proyek-progres-100-perencanaan.png)
+- **R75. Nama status tugas tidak sama antar halaman.** Halaman tugas memakai "To Do, In Progress, In Review, Blocked, Done, Cancelled", sedangkan Papan memakai "Daftar Tugas, Dalam Proses, Sedang ditinjau, Diblokir, Selesai, Dibatalkan". ![halaman tugas](screenshots-ultimate/216-tugas-tersimpan-backlog.png) ![papan](screenshots-ultimate/219-papan-tugas.png)
+- **R76. Angka minus baru ditolak setelah konfirmasi simpan, dengan pesan campur bahasa.** Jam atau jumlah anggaran minus tetap memunculkan "Apakah Anda yakin?", lalu ditolak server dengan "Budget hours minimal bernilai 0.", "Budget amount minimal bernilai 0.", atau "Estimated hours minimal bernilai 0.". Salah tanggal langsung ditandai di bawah kolomnya. Untuk pesan jumlah anggaran saya tidak punya gambar notifikasinya. ![konfirmasi](screenshots-ultimate/209-proyek-konfirmasi-simpan-angka-minus.png) ![jam minus](screenshots-ultimate/211-proyek-jam-minus-ditolak.png) ![jam estimasi minus](screenshots-ultimate/215-tugas-jam-minus-ditolak.png)
+- **R77.** Tombol nonaktif menampilkan dua keterangan sekaligus, "Saat ini tidak tersedia." dan alasannya. ![dua keterangan](screenshots-ultimate/213-proyek-aktif-dikunci-alasan.png)
+- **R78.** Tanggal di daftar proyek tampil "2026-12-31", di halaman lain "31 Des 2026". ![format tanggal](screenshots-ultimate/218-proyek-progres-100-perencanaan.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Daftar proyek awal | Kosong (![daftar kosong](screenshots-ultimate/206-proyek-daftar-kosong.png)) |
+| Proyek disimpan kosong | Ditolak, "Nama wajib diisi" (![wajib isi](screenshots-ultimate/207-proyek-nama-wajib.png)) |
+| Jatuh tempo proyek sebelum tanggal mulai | Ditolak (![jatuh tempo](screenshots-ultimate/208-proyek-jatuh-tempo-ditolak.png)) |
+| Anggaran uang atau jam minus | Tidak tersimpan (lihat R76) (![setelah ditolak](screenshots-ultimate/210-proyek-setelah-anggaran-minus-ditolak.png)) |
+| Simpan proyek | PRJ/2026/0001 terbuat (![tersimpan](screenshots-ultimate/212-proyek-tersimpan.png)) |
+| Aktifkan tanpa manajer dan anggota | Tombol terkunci dengan alasan |
+| Jatuh tempo tugas sebelum tanggal mulai | Ditolak (![jatuh tempo tugas](screenshots-ultimate/214-tugas-jatuh-tempo-ditolak.png)) |
+| Simpan tugas di proyek | UPR-1 terbuat, status Backlog (![tugas tersimpan](screenshots-ultimate/216-tugas-tersimpan-backlog.png)) |
+| Pindah status tugas | Selesai, progres 100%, tercatat di riwayat status |
+| Papan dan Linimasa | Tampil, tugas ada di kolom Selesai dan di batang 20 s.d. 28 Desember (![papan](screenshots-ultimate/219-papan-tugas.png) ![linimasa](screenshots-ultimate/220-linimasa.png)) |
+| Tambah tugas dari Papan tanpa memilih proyek | Terkunci, "Pilih proyek untuk menambahkan tugas dari papan" |
+| BOQ: overhead -50% | Ditolak, "Margin harus antara 0 dan 500 persen." (![form BOQ](screenshots-ultimate/221-boq-form-baru.png) ![overhead minus](screenshots-ultimate/222-boq-overhead-minus-ditolak.png)) |
+| BOQ: overhead 10%, simpan | RAB/0001 versi 1 status Draf (![konfirmasi BOQ](screenshots-ultimate/223-boq-konfirmasi-simpan.png) ![RAB draf](screenshots-ultimate/224-boq-rab-draf.png) ![bantuan](screenshots-ultimate/225-boq-bantuan-halaman.png)) |
+| Setujui BOQ tanpa item | Ditolak, "BoQ memerlukan item bernilai sebelum dapat disetujui." (![konfirmasi setujui](screenshots-ultimate/226-boq-konfirmasi-setujui.png) ![ditolak](screenshots-ultimate/228-boq-kosong-ditolak.png)) |
+
+Belum diuji: Tugas saya, Kalender, Folder, Rilis, Waktu dan Kapasitas, Pengaturan proyek, Kontak, Jenis Aktivitas, anggota proyek, tonggak, komentar dan lampiran, item BOQ sampai disetujui, termin dan tagihan progres, subkontraktor, dan portal klien.
+
+## 15. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -586,3 +619,4 @@ Belum diuji: perakitan atau pembongkaran sampai selesai, pesanan subkontrak, men
 - Manufaktur: **BOM/0001** UJI BOM Nasi Goreng (disetujui); pesanan produksi **MO/2026/12/0001** (1.000 pcs, "Selesai"); jurnal **IJ-MFG-ISSUE-20261225-0001** dan **IJ-MFG-OUTPUT-20261225-0001** (Rp 12.000); hitungan **MRP/0001**. Akibatnya stok UJI Beras berkurang 1 kg dan UJI Nasi Goreng bertambah 1.000 pcs.
 
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
+- Proyek **PRJ/2026/0001** "UJI Proyek Renovasi" (UPR), tugas **UPR-1** "UJI Tugas Cat Dinding" (dipindah ke Selesai), dan BOQ **RAB/0001** "UJI BOQ Renovasi" (masih Draf).
