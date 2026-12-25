@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), dan 14 (Proyek dan Tugas) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), dan 15 (Penambangan) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -43,9 +43,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Penggajian belum aman dipakai.** Tabel tarif PPh 21 bulanan beda dengan lampiran resmi (T8), tarif BPJS 2026 kosong sehingga BPJS terhitung Rp 0 tanpa peringatan (T9), dan slip gaji Desember karyawan uji menampilkan pendapatan Rp 0 dengan PPh 21 Rp 1.150.000 padahal seharusnya nihil (T10).
 
+**Penambangan: alur produksi jalan sampai jurnal dan pembatalan, tetapi batasnya longgar.** Produksi 5.000 kg masuk ke stockpile berkapasitas 1.000 tanpa peringatan (S26), dan pengangkutan bisa selesai tanpa produk sehingga stok tidak berkurang (S27).
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), dan Proyek dan Tugas di bagian 14 (R74 s.d. R78).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), dan Penambangan di bagian 15 (S26, S27, R79 s.d. R82).
 
 ## 1. Ketersediaan modul
 
@@ -65,7 +67,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Sewa | Sewa | Bermasalah, lihat bagian 12 |
 | Kanvasing | Canvassing | Belum diuji |
 | Manufaktur | Manufaktur | Bermasalah, lihat bagian 13 |
-| Pertambangan | Penambangan | Belum diuji |
+| Pertambangan | Penambangan | Jalan, ada temuan, lihat bagian 15 |
 | Proyek dan Tugas | Proyek dan tugas | Jalan, temuan kecil di bagian 14 |
 | Kerjasama | belum ketemu | Tidak ditemukan (masih dicari) |
 | General Affairs | Urusan Umum | Belum diuji |
@@ -77,7 +79,7 @@ Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal,
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 15). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 16). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -585,7 +587,40 @@ Diuji lewat bilah sisi. Data: proyek **PRJ/2026/0001** "UJI Proyek Renovasi" (ku
 
 Belum diuji: Tugas saya, Kalender, Folder, Rilis, Waktu dan Kapasitas, Pengaturan proyek, Kontak, Jenis Aktivitas, anggota proyek, tonggak, komentar dan lampiran, item BOQ sampai disetujui, termin dan tagihan progres, subkontraktor, dan portal klien.
 
-## 15. Data yang saya tambahkan atau ubah
+## 15. Penambangan
+
+Diuji lewat bilah sisi. Data: lokasi **UJI-ST** "UJI Site Tambang" (nikel), stockpile **UJI-SP** "UJI Stockpile ROM" (Gudang Utama, kapasitas 1.000), log produksi **MPL/2026/12/0001**, dan pengangkutan **HAL/2026/12/0001**. Alur produksi jalan: simpan, verifikasi, stok bertambah, jurnal otomatis, lalu pembatalan yang membalik stok dan jurnal.
+
+### Temuan tingkat Sedang
+
+- **S26. Produksi melebihi kapasitas stockpile diterima tanpa peringatan.** Kapasitas UJI-SP 1.000, tetapi log produksi 5.000 kg bisa disimpan dan diverifikasi. Tidak ada peringatan di form, saat verifikasi, atau sesudahnya. ![log 5000](screenshots-ultimate/236-mine-log-draf-5000.png) ![terverifikasi](screenshots-ultimate/238-mine-log-terverifikasi.png) ![stok masuk](screenshots-ultimate/239-mine-stok-masuk.png)
+- **S27. Pengangkutan bisa selesai tanpa produk, dan stok tidak berubah.** Kolom Produk tidak wajib. Pengangkutan 4.990 dari UJI-SP ke tujuan luar disimpan, dikirim, lalu dikonfirmasi "Terkirim" tanpa peringatan, padahal isi beras di stockpile itu hanya 12 kg. Jumlah di stockpile tetap sama sesudahnya, jadi muatannya tidak tercatat keluar. Kolom berat juga tidak menulis satuannya. ![draf](screenshots-ultimate/250-mine-angkut-draf.png) ![dalam perjalanan](screenshots-ultimate/251-mine-angkut-dalam-perjalanan.png) ![terkirim](screenshots-ultimate/252-mine-angkut-terkirim.png) ![stok stockpile](screenshots-ultimate/254-mine-kualitas-stockpile.png)
+
+### Temuan tingkat Rendah
+
+- **R79. Stockpile yang memakai gudang umum menampilkan barang toko sebagai isinya.** Saya memasang UJI-SP ke Gudang Utama. Akibatnya Kopi Susu dan Nasi Goreng tampil sebagai isi stockpile dan disandingkan dengan kapasitas 1.000. Form stockpile tidak memperingatkan. ![kualitas stockpile](screenshots-ultimate/254-mine-kualitas-stockpile.png)
+- **R80. Istilah belum seragam.** Di Riwayat Stok, referensinya tertulis "Mining Production Log" (tidak bisa diklik, beda dengan pesanan produksi) dan catatannya berbahasa Inggris. Daftar log menulis jenis bahan "ore", sedangkan form menulis "Bijih", dan tanggalnya "2026-12-25". Tolakan kapasitas minus berbunyi "Capacity qty minimal bernilai 0.". ![riwayat stok](screenshots-ultimate/239-mine-stok-masuk.png) ![daftar log](screenshots-ultimate/241-mine-log-daftar.png) ![kapasitas minus](screenshots-ultimate/234-mine-stockpile-kapasitas-negatif.png)
+- **R81. Daftar kadang tampil kosong saat pertama dibuka.** Riwayat Stok menulis "Mutasi tidak ditemukan" dan Jurnal menulis "Tidak ada data", padahal datanya ada dan muncul setelah tombol segarkan ditekan. Masing-masing saya lihat sekali, sekitar pukul 15.25 WIB. ![stok kosong](screenshots-ultimate/244-mine-stok-tampil-kosong.png) ![setelah segarkan](screenshots-ultimate/245-mine-stok-setelah-segarkan.png) ![jurnal kosong](screenshots-ultimate/246-mine-jurnal-tampil-kosong.png)
+- **R82. Stockpile tujuan tetap terisi setelah jenis tujuan diganti.** Setelah jenis tujuan diubah ke "Lainnya", stockpile tujuan yang lama masih terisi, sehingga stockpile itu hilang dari pilihan asal sampai tujuannya dikosongkan. ![pilihan asal hilang](screenshots-ultimate/249-mine-angkut-asal-hilang.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Buat log produksi sebelum ada lokasi | Ada petunjuk apa yang harus dibuat dulu (![prasyarat](screenshots-ultimate/229-mine-log-prasyarat.png)) |
+| Simpan log kosong | Ditolak, "Site tambang wajib diisi" (![wajib isi](screenshots-ultimate/230-mine-log-simpan-kosong.png)) |
+| Buat lokasi tambang | UJI-ST tersimpan (![form](screenshots-ultimate/231-mine-site-form.png) ![konfirmasi](screenshots-ultimate/232-mine-site-konfirmasi.png) ![tersimpan](screenshots-ultimate/233-mine-site-tersimpan.png)) |
+| Kapasitas stockpile -100 | Ditolak (lihat R80) |
+| Jumlah produksi -5 | Ditolak, "Kuantitas harus lebih besar dari nol." (![minus](screenshots-ultimate/235-mine-log-jumlah-negatif.png)) |
+| Verifikasi log 5.000 kg | Stok UJI Beras menjadi 5.012 dan jurnal Rp 50.000.000 diposting otomatis (![konfirmasi](screenshots-ultimate/237-mine-log-konfirmasi-verifikasi.png) ![jurnal](screenshots-ultimate/240-mine-jurnal-otomatis.png)) |
+| Batalkan log terverifikasi | Status Dibatalkan, stok kembali 12, jurnal pembalik diposting (![konfirmasi batal](screenshots-ultimate/242-mine-log-konfirmasi-batal.png) ![dibatalkan](screenshots-ultimate/243-mine-log-dibatalkan.png) ![stok kembali](screenshots-ultimate/245-mine-stok-setelah-segarkan.png) ![jurnal pembalik](screenshots-ultimate/247-mine-jurnal-pembalik.png)) |
+| Berat tara lebih besar dari berat kotor | Ditolak, "Berat tara tidak boleh melebihi berat kotor" (![tara](screenshots-ultimate/248-mine-angkut-tara-lebih.png)) |
+| Stockpile asal sama dengan tujuan | Tidak bisa dipilih |
+| Daftar stockpile | UJI-SP tampil Aktif (![daftar](screenshots-ultimate/253-mine-stockpile-daftar.png)) |
+
+Belum diuji: Catatan Peralatan, Pengeluaran Material, Rencana Produksi, Perintah Kerja, Proses Pesanan, Rekonsiliasi Survei, Pengiriman dan Kontrak, Biaya Tambang, Konfigurasi, Peralatan, Pit, Parameter Mutu, dan kartu kualitas.
+
+## 16. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -617,6 +652,7 @@ Belum diuji: Tugas saya, Kalender, Folder, Rilis, Waktu dan Kapasitas, Pengatura
 - Jenis pinjaman **UJI Kasbon** dan kasbon **LN/2026/0001** Rp 900.000 (Draf).
 - Sewa: aset **UJI-SW1** UJI Tenda; pesanan **RNT/2026/12/0001** (5 unit, sekarang "Selesai"); faktur **INV-R/2026/12/0001** Rp 500.000 ("Dibayar"); pembayaran **PAY-R/2026/12/0001** Rp 600.000 ("Diterima"); jurnal **RJ-RI-20261225-0001** dan **RJ-PAY-R-20261225-0001**; pengembalian **RTN-R/2026/12/0001** (5 unit, disetujui).
 - Manufaktur: **BOM/0001** UJI BOM Nasi Goreng (disetujui); pesanan produksi **MO/2026/12/0001** (1.000 pcs, "Selesai"); jurnal **IJ-MFG-ISSUE-20261225-0001** dan **IJ-MFG-OUTPUT-20261225-0001** (Rp 12.000); hitungan **MRP/0001**. Akibatnya stok UJI Beras berkurang 1 kg dan UJI Nasi Goreng bertambah 1.000 pcs.
+- Penambangan: lokasi **UJI-ST**, stockpile **UJI-SP**, log produksi **MPL/2026/12/0001** 5.000 kg (diverifikasi lalu dibatalkan; jurnal **IJ-MINE-PROD-20261225-0001** sudah dibalik oleh **IJ-MINE-PROD-REV-20261225-0001**), dan pengangkutan **HAL/2026/12/0001** ("Terkirim", tanpa produk, tidak mengubah stok).
 
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
 - Proyek **PRJ/2026/0001** "UJI Proyek Renovasi" (UPR), tugas **UPR-1** "UJI Tugas Cat Dinding" (dipindah ke Selesai), dan BOQ **RAB/0001** "UJI BOQ Renovasi" (masih Draf).
