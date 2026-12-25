@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Penjangkauan sudah diuji untuk konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, dan draf kampanye. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), dan 17 (Urusan Umum) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), 17 (Urusan Umum), dan 18 (Penjangkauan) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -49,9 +49,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Urusan Umum: penerimaan sampai pengembalian jalan dengan stok yang cocok, dan jumlah berlebih ditolak.** Tetapi jurnalnya aktif tanpa akun sehingga penerimaan tidak masuk pembukuan (S29), dan Stok Minimum tidak dipakai (S30).
 
+**Penjangkauan: prospek tidak bisa ditambahkan lewat form.** Form tidak punya isian Email, tetapi penyimpanan ditolak karena Email (T14).
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), dan Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), dan Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94).
 
 ## 1. Ketersediaan modul
 
@@ -75,7 +77,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Proyek dan Tugas | Proyek dan tugas | Jalan, temuan kecil di bagian 14 |
 | Kerjasama | belum ketemu | Tidak ditemukan (masih dicari) |
 | General Affairs | Urusan Umum | Jalan sebagian diuji, ada temuan, lihat bagian 17 |
-| Outreach | Penjangkauan | Belum diuji |
+| Outreach | Penjangkauan | Jalan sebagian, prospek tidak bisa disimpan, lihat bagian 18 |
 | Live Chat | Obrolan | Belum diuji |
 | Acara | Acara | Belum diuji |
 
@@ -83,7 +85,7 @@ Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal,
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 18). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 19). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -689,7 +691,40 @@ Diuji: barang, stok, konfigurasi, penerimaan barang, permintaan, pengeluaran, da
 
 Belum diuji: Permintaan Saya, Pemesanan, Izin, Kedaluwarsa, Permintaan Pengadaan, Kuota, Unit, Pemeliharaan dan Program, serta Penyelesaian.
 
-## 18. Data yang saya tambahkan atau ubah
+## 18. Penjangkauan
+
+Diuji: konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, dan draf kampanye. Tidak ada email yang dikirim atau dijadwalkan. Alamat yang dipakai hanya domain contoh example.com.
+
+### Temuan tingkat Tinggi
+
+- **T14. Prospek tidak bisa ditambahkan lewat form.** Form "Tambah Prospek" tidak punya isian Email, tetapi Simpan selalu ditolak dengan "Email: Email harus berupa alamat surel yang valid." Saya coba dua kali, dengan situs web salah dan dengan situs web kosong. Akibatnya prospek tidak bisa dibuat manual, sehingga audiens kampanye tetap 0. ![form tanpa isian Email](screenshots-ultimate/307-prospek-form.png) ![ditolak karena Email](screenshots-ultimate/308-prospek-tolak-email.png) ![percobaan kedua tanpa situs web](screenshots-ultimate/309-prospek-tolak-email-tanpa-situs.png)
+
+### Temuan tingkat Rendah
+
+- **R91. Template ditulis sebagai HTML mentah tanpa tombol pratinjau.** Tag script yang saya coba juga tersimpan apa adanya. ![template dengan tag script tersimpan](screenshots-ultimate/313-outreach-template-ubah-script.png)
+- **R92. Kolom Bahasa di daftar template berisi kode "id".** ![kolom Bahasa berisi id](screenshots-ultimate/312-outreach-template-tersimpan.png)
+- **R93. Label nama kampanye berupa kalimat bantuan yang salah.** Nama kampanye diberi label "Nama yang tampil di kotak masuk penerima." ![label pada rincian kampanye](screenshots-ultimate/328-kampanye-draf-detail.png)
+- **R94. Campur bahasa.** Menu "Daftar Pengecualian" membuka halaman berjudul "Daftar Suppression Outreach", dan pesan batas pengirim berbunyi "Daily limit minimal bernilai 0." Notifikasi galat industri juga diawali "Code:" dan "Sort Order:" (notifikasinya tidak ikut terekam). ![judul Daftar Suppression](screenshots-ultimate/317-pengecualian-kosong.png) ![pesan Daily limit](screenshots-ultimate/322-pengirim-tolak-limit.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Konfigurasi Outreach | Terbuka, berisi pemakaian, audiens, dan batas kirim ![konfigurasi outreach](screenshots-ultimate/310-outreach-konfigurasi.png) |
+| Daftar prospek | Terbuka, masih kosong ![daftar prospek kosong](screenshots-ultimate/306-prospek-kosong.png) |
+| Tambah template UJI Template | Tersimpan ![daftar template kosong](screenshots-ultimate/311-outreach-template-kosong.png) ![template tersimpan](screenshots-ultimate/312-outreach-template-tersimpan.png) |
+| Industri: kode berspasi dan urutan minus | Ditolak ![daftar industri kosong](screenshots-ultimate/314-outreach-industri-kosong.png) ![industri ditolak](screenshots-ultimate/315-outreach-industri-tolak.png) |
+| Industri: isian benar | Tersimpan ![industri tersimpan](screenshots-ultimate/316-outreach-industri-tersimpan.png) |
+| Daftar pengecualian: satu alamat salah dan satu benar | Yang salah dilewati dengan peringatan, yang benar tersimpan ![peringatan alamat tidak valid](screenshots-ultimate/318-pengecualian-tidak-valid.png) ![alamat tersimpan](screenshots-ultimate/319-pengecualian-tersimpan.png) |
+| Pengirim: batas harian minus | Ditolak ![daftar pengirim kosong](screenshots-ultimate/320-pengirim-kosong.png) ![form pengirim](screenshots-ultimate/321-pengirim-form.png) ![batas minus ditolak](screenshots-ultimate/322-pengirim-tolak-limit.png) |
+| Pengirim UJI dengan batas 5 | Tersimpan ![pengirim tersimpan](screenshots-ultimate/323-pengirim-tersimpan.png) |
+| Pratinjau audiens kampanye | Menghitung 0 penerima ![daftar kampanye kosong](screenshots-ultimate/324-kampanye-kosong.png) ![form kampanye](screenshots-ultimate/325-kampanye-form.png) ![pratinjau audiens](screenshots-ultimate/326-kampanye-audiens-nol.png) |
+| Simpan kampanye | Ada konfirmasi bahwa hanya disimpan sebagai draf; jadi OUT/2026/12/0001 ![konfirmasi draf](screenshots-ultimate/327-kampanye-konfirmasi-draf.png) |
+| Penjadwalan tanpa pengirim, penyedia email, dan audiens | Tertahan dengan alasan yang jelas ![draf kampanye dan alasannya](screenshots-ultimate/328-kampanye-draf-detail.png) |
+
+Belum diuji: impor dari Excel, cari prospek berdasarkan area, tombol "Tulis dengan AI", pengaturan penyedia email, serta penjadwalan dan pengiriman.
+
+## 19. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -727,3 +762,4 @@ Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat
 - Proyek **PRJ/2026/0001** "UJI Proyek Renovasi" (UPR), tugas **UPR-1** "UJI Tugas Cat Dinding" (dipindah ke Selesai), dan BOQ **RAB/0001** "UJI BOQ Renovasi" (masih Draf).
 - Canvassing: wilayah **UJI-WIL** "UJI Wilayah Kota", rute **UJI-RUTE** "UJI Rute Senin" dengan outlet UJI Pelanggan Toko, kunjungan **VST/2026/12/0001** (28 Desember, Direncanakan), dan target penjualan wilayah itu untuk 2026-12 (5 pcs, Rp 1.000.000).
 - Urusan Umum: barang UJI Kertas A4 (UJI-GA1); konfigurasi diubah (Gudang diisi "Gudang Utama", sebelumnya kosong); penerimaan GAG/2026/12/0001 (10 pcs, total Rp 500.000, Diterima, stok 10); permintaan GAR/2026/12/0001 (50 pcs, Disetujui); pengeluaran GAI/2026/12/0001 (dibuat 50 pcs, ditolak, diubah jadi 3 pcs, Dikeluarkan); pengembalian GAT/2026/12/0001 (1 pcs, Diterima). Stok akhir 8.
+- Penjangkauan: industri **uji_industri**, template **UJI Template** (berisi tag script percobaan), alamat pengecualian uji-tes@example.com, pengirim **UJI Pengirim** (uji-kirim@example.com, 5 per hari), dan kampanye draf **OUT/2026/12/0001**. Tidak ada email yang dikirim.
