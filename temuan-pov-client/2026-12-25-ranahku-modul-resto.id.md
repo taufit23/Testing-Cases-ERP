@@ -8,13 +8,17 @@ Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji baru deng
 
 Alur meja, pesanan, dapur, dan penyajian jalan. Pembayaran tidak, baik untuk tagihan meja maupun penjualan langsung. Akibatnya pecah tagihan, refund, kas, potong stok setelah jual, dan angka laporan belum bisa diuji.
 
+Halaman pesan lewat QR jalan sampai konfirmasi pelayan, tetapi tamu bisa memesan bahan baku seharga Rp 0 (T4), dan tanpa login halamannya tampil tanpa teks (T5).
+
 Urutan perbaikan yang disarankan:
 
 1. K1: aktifkan pembayaran untuk paket Modul Restoran.
-2. T1: validasi diskon.
-3. T2: satuan bahan di resep.
-4. T3: alasan wajib saat void pesanan yang sudah dimasak.
-5. Uji ulang semua yang butuh pembayaran.
+2. T5: teks halaman QR untuk tamu yang tidak login.
+3. T4: bahan baku jangan tampil di menu tamu.
+4. T1: validasi diskon.
+5. T2: satuan bahan di resep.
+6. T3: alasan wajib saat void pesanan yang sudah dimasak.
+7. Uji ulang semua yang butuh pembayaran.
 
 ## 1. Ketersediaan modul
 
@@ -43,7 +47,7 @@ Sumber harapan:
 | Tahan dan lanjutkan pesanan | terminal POS | Jalan | Simpan perubahan saat bayar belum bisa diuji (K1). |
 | Diskon per baris | terminal POS | Bermasalah | T1. |
 | Reservasi | 06 T2 | Bermasalah | Kapasitas dan bentrok ditolak dengan benar. S2: tanggal lewat diterima. |
-| Pesan mandiri lewat QR | RS-03 | Belum diuji | Perlu dipindai dari HP. |
+| Pesan mandiri lewat QR | RS-03 | Bermasalah | Konfirmasi pelayan jalan. T4, T5, S5. |
 | Stok bahan | 06 T3, SSF 8 | Bermasalah | Stok masuk dan tolak buang berlebih jalan. S4: tanpa kolom biaya. |
 | Prakiraan dan selisih bahan | 06 T3 | Belum diuji | Butuh penjualan. |
 | Resep dan biaya bahan | RS-02 | Bermasalah | T2. Potong stok setelah jual belum bisa diuji. |
@@ -94,6 +98,24 @@ Hasil: hanya dialog "Apakah Anda yakin" (kalimatnya tampil dua kali), lalu pesan
 
 Bukti: [dialog void](screenshots-resto/23-void-pesanan-tanpa-alasan.png), [setelah void](screenshots-resto/24-pesanan-voided.png).
 
+**T4. Tamu bisa memesan bahan baku seharga Rp 0 lewat QR**
+
+1. Buka link QR meja 001 di layar seukuran HP.
+2. Pilih Udang beku segar, lalu kirim.
+
+Hasil: kategori Bahan Baku tampil paling atas di menu tamu. Pesanan masuk antrean konfirmasi pelayan dengan harga Rp 0. Item itu lalu saya tolak.
+
+Bukti: [menu tamu](screenshots-resto/34-qr-menu-tamu-bahan-baku-rp0.png), [antrean pelayan](screenshots-resto/40-qr-tamu-pesan-bahan-baku-rp0.png).
+
+**T5. Tanpa login, halaman QR tamu tampil tanpa teks**
+
+1. Akhiri sesi login di browser.
+2. Buka link QR meja, tunggu 25 detik, tambah satu item.
+
+Hasil: judul "Meja", tombol Tambah, tombol Kirim, isian nama, status pesanan, dan catatan bayar semuanya tanpa tulisan. Tamu asli tidak login, jadi mereka kemungkinan melihat tampilan ini. Belum dicek di HP sungguhan. Dugaan penyebab: teks terjemahan hanya dimuat untuk yang sudah login.
+
+Bukti: [menu](screenshots-resto/41-qr-tamu-tanpa-login-tanpa-teks.png), [keranjang](screenshots-resto/42-qr-tamu-tanpa-login-keranjang-tanpa-teks.png).
+
 ### Sedang
 
 **S1. Jumlah tamu di terminal POS boleh melebihi kapasitas.** Meja 001 berkapasitas 2 menerima 99 tamu. Angka -3 ditolak, dan form reservasi menolak 50 tamu di meja yang sama. [Bukti](screenshots-resto/02-denah-meja001-99-tamu.png).
@@ -104,9 +126,15 @@ Bukti: [dialog void](screenshots-resto/23-void-pesanan-tanpa-alasan.png), [setel
 
 **S4. Stok masuk tidak punya kolom biaya per unit.** SSF 8 menyebut biaya per unit bisa diisi. Tanpa biaya, modal porsi dan food-cost tidak akan benar (dugaan, belum bisa diuji). [Form](screenshots-resto/30-sisa-bahan-melebihi-stok-pratinjau-minus.png).
 
+**S5. Menu habis baru ditolak saat dikirim, dan keranjang tamu hilang.** Item berstok 0 tetap punya tombol Tambah. Saat dikirim, seluruh halaman diganti pesan galat berisi kode produk internal, tanpa tombol kembali ([keranjang](screenshots-resto/35-qr-keranjang-tamu.png), [galat](screenshots-resto/36-qr-stok-habis-halaman-diganti-pesan-galat.png)).
+
 ### Rendah
 
 - Tombol bayar mati tanpa alasan yang terlihat, kecuali disorot.
+- Tombol tamu berbunyi "Kirim Pesanan Ke Dapur", padahal pesanan ke pelayan dulu.
+- Minuman keras bisa dipesan tamu lewat QR tanpa keterangan batas usia.
+- Pelayan menolak item tamu tanpa mengisi alasan.
+- Siapa pun yang punya link meja bisa melihat pesanan yang sedang terbuka di meja itu.
 - Pratinjau sisa bahan menampilkan -50 kg dan tombol Simpan tetap aktif; baru ditolak setelah konfirmasi ([bukti](screenshots-resto/30-sisa-bahan-melebihi-stok-pratinjau-minus.png)).
 - Banner "Siapkan Ini Terlebih Dahulu" (Tambah Pelanggan, Tambah Gudang) muncul padahal kontak opsional dan gudang sudah dipilih ([bukti](screenshots-resto/27-reservasi-bentrok-ditolak.png)).
 - Pilihan cara penyajian di halaman Menu menampilkan nilai lama sampai halaman dimuat ulang.
@@ -118,6 +146,9 @@ Bukti: [dialog void](screenshots-resto/23-void-pesanan-tanpa-alasan.png), [setel
 
 | Pemeriksaan | Bukti |
 | --- | --- |
+| Pesanan QR menunggu konfirmasi pelayan dan belum masuk dapur | [tamu](screenshots-resto/37-qr-menunggu-konfirmasi-pelayan.png), [dapur](screenshots-resto/38-qr-belum-masuk-dapur.png), [pelayan](screenshots-resto/39-pos-menunggu-konfirmasi-qr.png) |
+| Pesanan QR kedua masuk ke pesanan yang sama, bukan pesanan baru | [bukti](screenshots-resto/40-qr-tamu-pesan-bahan-baku-rp0.png) |
+| Pelayan bisa menolak item dari tamu | tidak ditangkap layar |
 | Denah menandai meja terisi, lalu bebas lagi setelah void | [terisi](screenshots-resto/02-denah-meja001-99-tamu.png), [bebas](screenshots-resto/25-denah-meja-bebas-setelah-void.png) |
 | Pesanan meja terkirim ke dapur | [POS](screenshots-resto/08-pos-item-terkirim-ke-dapur.png), [tiket](screenshots-resto/09-kds-tiket-meja001.png) |
 | Status dapur berubah sampai disajikan | [disiapkan](screenshots-resto/10-kds-status-preparing.png), [sampaikan](screenshots-resto/11-antrean-siap-sampaikan.png), [item](screenshots-resto/13-item-pesanan-sudah-dibantu.png) |
@@ -133,9 +164,9 @@ Layar lain yang dicatat: [detail pesanan](screenshots-resto/15-detail-pesanan.pn
 ## 4. Belum diuji
 
 - Semua yang butuh pembayaran: tunai, QRIS, kurang bayar, pecah tagihan, refund, struk, total kas, potong bahan setelah jual, food-cost, angka laporan, pencairan platform.
-- Pesan mandiri QR dari sisi tamu (RS-03). Perlu dipindai dari HP.
+- Sisa RS-03: ubah nomor meja di alamat, kirim berulang kali, ubah harga lewat alat peramban, pesan setelah meja ditutup.
 - Pesan antar: pemetaan menu, pesanan manual, settlement.
-- Dua pesanan terbuka pada satu meja (06, coba salah nomor 1).
+- Dua pesanan terbuka pada satu meja dari terminal POS (06, coba salah nomor 1). Dari sisi QR sudah diuji.
 - Buang bahan dengan jumlah valid, hitung fisik, prakiraan, selisih.
 - Peran pelayan dan koki terpisah. Tidak mengundang pengguna.
 - Buka dan tutup sesi kas. Sesi yang sudah terbuka dibiarkan.
@@ -154,3 +185,8 @@ Screenshot tidak ada untuk: cek paket, pembuatan stasiun dapur, aktivasi resep, 
 | Pesanan ORD/2026/12/0001 (meja 001) | voided |
 | Transaksi tertahan POS/2026/12/25/0001 (Rp 15.000) | masih Held |
 | Reservasi BKG/2026/12/0001 "UJI Tamu", meja 001, 1 Desember 2026 19.00 | masih terkonfirmasi |
+| Pesanan ORD/2026/12/0002 (meja 001, 1x Nasi Goreng, lewat QR, nama "UJI Tamu QR") | dikonfirmasi, masih terbuka |
+
+## 6. Cek setelah tes dihentikan
+
+Tes dihentikan 25 Desember sekitar 00.57 WIB saat saya membuka denah di terminal POS, langkah yang tidak mengubah data. Pukul 11.36 WIB sesi login sudah habis, jadi daftar pesanan belum bisa dibuka. Dari halaman QR, meja 001 masih menampilkan ORD/2026/12/0002 berisi 1x Nasi Goreng, sama seperti sebelumnya. Meja lain belum dicek.
