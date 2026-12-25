@@ -2,7 +2,7 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** Modul POS dan pembayaran sudah diuji. Restoran dan modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran: alur meja sampai lunas sudah diuji; pesan antar, limbah, stok opname, dan prakiraan menyusul. Modul lain menyusul.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -17,7 +17,9 @@ Temuan lama yang sekarang sudah tertangani di POS:
 - Diskon minus tidak lagi menaikkan harga.
 - Produk tampil di terminal.
 
-Yang perlu dibereskan sejauh ini ada di bagian Temuan (S1 s.d. R4). Belum ada temuan kritis.
+**Alur meja restoran jalan, tetapi baru setelah "Mode Restoran" dinyalakan sendiri.** Secara bawaan mode ini mati, sehingga klien baru tidak bisa dine in, kirim ke dapur, atau menagih pesanan QR (T1).
+
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 dan T2 tingkat Tinggi, S7 s.d. R11).
 
 ## 1. Ketersediaan modul
 
@@ -26,7 +28,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Modul (dokumen) | Di aplikasi | Status |
 | --- | --- | --- |
 | POS | Titik Penjualan | Jalan, lihat temuan |
-| Restoran | Restoran | Belum diuji |
+| Restoran | Restoran | Bermasalah, lihat bagian 4 |
 | Persediaan | Persediaan | Belum diuji |
 | Pembelian | Pembelian | Belum diuji |
 | Penjualan | Penjualan | Belum diuji |
@@ -99,7 +101,50 @@ Belum diuji di POS:
 - Kirim struk lewat WhatsApp atau email (dimatikan di konfigurasi POS).
 - Cetak struk, mode offline, diskon dari daftar promo, member.
 
-## 4. Data yang saya tambahkan atau ubah
+## 4. Restoran
+
+### Yang harus disiapkan sendiri dulu
+
+Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat data UJI sendiri, lalu menyalakan "Mode Restoran" di Konfigurasi POS (Pengaturan POS Lanjutan). ![tanpa lantai](screenshots-ultimate/15-resto-belum-ada-lantai.png) ![denah](screenshots-ultimate/17-denah-meja.png)
+
+### Temuan tingkat Tinggi
+
+**T1. Mode Restoran mati secara bawaan dan tidak ada petunjuk.** Harapan: paket dengan modul Restoran langsung bisa melayani meja. Kenyataan: terminal POS hanya punya Takeaway/Delivery, meja diabaikan, dan pesanan dari QR tidak bisa dibayar (tombol mati, pesan "Terminal POS belum disiapkan untuk pesanan restoran." tanpa tautan). Mengatur mesin kasir ke "Ritel dan Restoran" tidak cukup. Saklarnya ada di Konfigurasi POS, tab Restoran, bagian lanjutan. ![tanpa dine in](screenshots-ultimate/16-pos-tanpa-dine-in.png) ![tidak bisa dibayar](screenshots-ultimate/26-resto-pesanan-tidak-bisa-dibayar.png) ![saklar mati](screenshots-ultimate/27-mode-restoran-mati-di-pos.png) ![setelah dinyalakan](screenshots-ultimate/28-pos-mode-restoran-tab-meja.png)
+
+**T2. Resep boleh memakai satuan yang salah, lalu pembayaran gagal.** Beras distok dalam kg, resep diisi satuan "Pieces" dan tersimpan. Saat menu dibayar muncul "Terjadi Kesalahan" tanpa sebab. Setelah resep diubah ke 0,2 kg, penjualan jalan dan stok turun 10 ke 9,8. ![resep](screenshots-ultimate/19-resep-satuan-pcs-untuk-beras-kg.png) ![gagal](screenshots-ultimate/20-resto-bayar-menu-resep-error.png) ![jalan](screenshots-ultimate/21-resto-menu-resep-terbayar-struk.png)
+
+### Temuan tingkat Sedang
+
+- **S7. Warna meja "Siap Diantarkan" sama dengan "Tersedia".** Meja terisi yang makanannya siap tampak seperti meja kosong. ![denah](screenshots-ultimate/32-denah-u1-siap-u2-terisi.png)
+- **S8. Item pesanan bisa dihapus tanpa alasan** (masih sama seperti ronde resto). ![hapus](screenshots-ultimate/25-resto-hapus-item-tanpa-alasan.png)
+- **S9. Tombol Bayar aktif padahal item belum disajikan.** Ditolak baru setelah layar pembayaran diisi ("Pesanan memiliki item yang belum disajikan."), tanpa petunjuk harus ke mana. Item berlabel "Siap Diantarkan" tetap berlabel itu setelah disajikan, jadi kasir tidak bisa membedakan. ![ditolak](screenshots-ultimate/34-bayar-ditolak-item-belum-disajikan.png)
+- **S10. Bahan mentah bisa dijual Rp 0 di kasir ritel.** Produk bahan (UJI Beras) yang tanpa harga tetap tampil dan bisa dipilih di terminal.
+
+### Temuan tingkat Rendah
+
+- **R5.** Tombol di Antrean Produksi berbunyi "Sampaikan", mestinya "Sajikan". ![antrean](screenshots-ultimate/35-antrean-produksi-tombol-sampaikan.png)
+- **R6.** "Kirim ke Dapur" mati saat Jumlah Tamu kosong, tetapi pesan di bawahnya tidak menyebut jumlah tamu.
+- **R7.** Daftar pilihan meja masih menawarkan meja yang baru saja terisi (penyimpanan tetap ditolak).
+- **R8.** Jumlah tamu minus tidak dicegah di layar, baru ditolak saat dikirim.
+- **R9.** Menu tanpa resep tampil "Stok Habis"; menu dengan resep tidak menampilkan sisa porsi.
+- **R10.** Produk baru tidak masuk kanal Restoran, jadi halaman Menu restoran kosong sampai kanalnya ditambah. ![menu](screenshots-ultimate/18-resto-menu-item.png)
+- **R11.** Saat edit resep, pilihan tipe komponen tampil kosong. "Area" diterjemahkan "Luas". Nomor meja di denah keluar dari kotaknya.
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Tamu 10 di meja kapasitas 4 | Ditolak ([gambar](screenshots-ultimate/30-resto-tamu-melebihi-kapasitas-ditolak.png)) |
+| Jumlah tamu -2 | Ditolak: "Jumlah tamu minimal bernilai 1." |
+| Pesanan meja dari POS, kirim ke dapur | Jalan ([gambar](screenshots-ultimate/31-resto-pesanan-meja-dikirim-ke-dapur.png)) |
+| Pesanan kedua di meja yang sama dari POS | Ditolak: "Meja memiliki pesanan yang masih terbuka" ([gambar](screenshots-ultimate/33-pesanan-kedua-meja-sama-ditolak.png)) |
+| Dua pesanan QR di meja yang sama | Digabung ke satu pesanan ([gambar](screenshots-ultimate/23-resto-pesanan-qr-digabung.png)) |
+| Menu di halaman QR tamu | Hanya produk kanal Restoran, bahan mentah tidak tampil ([gambar](screenshots-ultimate/22-qr-menu-tamu.png)) |
+| Kirim ke dapur sebagian | Hanya item yang dikonfirmasi yang terkirim ([gambar](screenshots-ultimate/24-resto-kirim-dapur-hanya-yang-dikonfirmasi.png)) |
+| Sajikan lalu bayar tunai | Jalan, struk memuat meja dan jumlah tamu ([gambar](screenshots-ultimate/36-resto-tagihan-meja-lunas-struk.png)) |
+| Meja setelah lunas | Otomatis kosong ([gambar](screenshots-ultimate/37-denah-u1-kosong-lagi-setelah-lunas.png)) |
+
+## 5. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia, bilah sisi diciutkan.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -107,5 +152,12 @@ Belum diuji di POS:
 - Penjualan **POS/2026/12/25/0001** Rp 36.000, lalu refund Rp 18.000.
 - Penjualan **POS/2026/12/25/0002** Rp 18.000, lalu di-void.
 - Kas keluar Rp 10.000 "UJI beli galon air".
+- Sesi kas **CS/2026/12/25/002**: saya tutup dengan hitungan Rp 125.000, sama dengan yang diharapkan. Sesi **003** (saldo awal Rp 100.000) masih terbuka.
+- Pesanan tertahan **POS/2026/12/25/0003** (Rp 18.000), masih tertahan.
+- Lantai **UJI Lantai 1**, area **UJI Ruang Utama**, meja **U1** dan **U2**.
+- Produk **UJI Nasi Goreng** dan **UJI Beras** (stok awal 10 kg), resep 0,2 kg.
+- Penjualan **POS/2026/12/25/0004** dan **0005** (masing-masing Rp 25.000).
+- Pesanan **ORD/2026/12/0001** (dari QR, "UJI Tamu", sudah lunas; satu item saya hapus) dan **ORD/2026/12/0002** (meja U2, masih terbuka).
+- **Pengaturan yang saya ubah:** Mode Mesin Kasir "Kasir 1" dari kosong menjadi "Ritel dan Restoran"; **Mode Restoran** di Konfigurasi POS dinyalakan (bawaan mati).
 
 Semua pembayaran hanya catatan di aplikasi uji. Tidak ada yang dihapus.
