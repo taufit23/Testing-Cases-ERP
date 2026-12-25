@@ -2,7 +2,7 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, dan pengeluaran. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Modul lain menyusul.
 
 Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), dan 17 (Urusan Umum) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
 
@@ -47,7 +47,7 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Canvassing: wilayah, rute, kunjungan terencana, dan target penjualan jalan.** Kunjungan di luar hari rute ditolak. Owner tidak bisa menambah ulasan kunjungan (S28). Check-in lapangan belum diuji karena akun belum ditautkan ke karyawan.
 
-**Urusan Umum: barang, penerimaan, dan permintaan jalan, dan pengeluaran melebihi stok ditolak.** Tetapi jurnalnya aktif tanpa akun sehingga penerimaan tidak masuk pembukuan (S29), dan Stok Minimum tidak dipakai (S30).
+**Urusan Umum: penerimaan sampai pengembalian jalan dengan stok yang cocok, dan jumlah berlebih ditolak.** Tetapi jurnalnya aktif tanpa akun sehingga penerimaan tidak masuk pembukuan (S29), dan Stok Minimum tidak dipakai (S30).
 
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
@@ -657,17 +657,17 @@ Belum diuji: mulai hari kerja dan check-in lapangan (akun saya belum ditautkan k
 
 ## 17. Urusan Umum
 
-Diuji: barang, stok, konfigurasi, penerimaan barang, permintaan, dan pengeluaran barang. Bagian ini masih berjalan.
+Diuji: barang, stok, konfigurasi, penerimaan barang, permintaan, pengeluaran, dan pengembalian barang.
 
 ### Temuan tingkat Sedang
 
 - **S29. Jurnal Urusan Umum aktif tanpa akun, dan penerimaan barang tidak masuk pembukuan.** Secara bawaan "Jurnal diaktifkan" menyala dengan ketiga akun jurnal kosong, padahal teksnya menyebut akun diperlukan. Konfigurasi bisa disimpan begitu saja. Penerimaan 10 pcs senilai Rp 500.000 selesai berstatus Diterima tanpa peringatan, dan tidak ada jurnal baru di daftar Jurnal. ![konfigurasi tersimpan, akun jurnal kosong](screenshots-ultimate/281-ga-konfigurasi-akun-kosong.png) ![penerimaan diterima](screenshots-ultimate/285-ga-penerimaan-diterima.png) ![daftar jurnal tanpa jurnal penerimaan](screenshots-ultimate/287-ga-daftar-jurnal.png) ![pencarian jurnal GA kosong](screenshots-ultimate/288-ga-cari-jurnal-kosong.png)
-- **S30. Stok Minimum tidak dipakai.** Barang dengan Stok Minimum 5 dan stok 0 tetap berstatus "Stok OK". ![stok nol berstatus Stok OK](screenshots-ultimate/278-ga-stok-nol-status-ok.png)
+- **S30. Stok Minimum tidak dipakai.** Barang dengan Stok Minimum 5 dan stok 0 tetap berstatus "Stok OK". Halaman Stok hanya punya kolom Titik Pemesanan Ulang, yang kosong untuk barang ini. ![stok nol berstatus Stok OK](screenshots-ultimate/278-ga-stok-nol-status-ok.png)
 
 ### Temuan tingkat Rendah
 
-- **R87. Menu pengeluaran barang bernama "Permasalahan".** Halamannya berisi Pengeluaran Barang; kata "Issues" tampaknya diterjemahkan sebagai masalah. ![menu Permasalahan untuk pengeluaran barang](screenshots-ultimate/296-ga-form-pengeluaran.png)
-- **R88. Kalimat pesan galat kurang rapi.** Campur bahasa ("Min Stock: Stok minimum minimal bernilai 0.") dan tanda baca ganda ("Stok di gudang tidak mencukupi.: UJI Kertas A4"). ![pesan campur bahasa](screenshots-ultimate/276-ga-stok-minimum-minus-ditolak.png) ![tanda baca ganda](screenshots-ultimate/298-ga-pengeluaran-stok-kurang.png)
+- **R87. Menu pengeluaran barang bernama "Permasalahan".** Halamannya berisi Pengeluaran Barang; kata "Issues" tampaknya diterjemahkan sebagai masalah. Di form pengembalian, nomor pengeluarannya juga berlabel "Masalah". ![menu Permasalahan untuk pengeluaran barang](screenshots-ultimate/296-ga-form-pengeluaran.png)
+- **R88. Kalimat pesan galat kurang rapi.** Campur bahasa ("Min Stock: Stok minimum minimal bernilai 0.") dan tanda baca ganda ("Stok di gudang tidak mencukupi.: UJI Kertas A4", "Jumlah yang masih dipegang karyawan.: 3"). ![pesan campur bahasa](screenshots-ultimate/276-ga-stok-minimum-minus-ditolak.png) ![tanda baca ganda](screenshots-ultimate/298-ga-pengeluaran-stok-kurang.png)
 - **R89. Label rincian dokumen berupa kalimat bantuan, dan satu salah.** Di penerimaan barang tertulis "Gudang tempat barang dikeluarkan." ![label salah di penerimaan](screenshots-ultimate/283-ga-penerimaan-draf.png)
 - **R90. Stok tersedia tidak ditampilkan saat meminta atau mengeluarkan.** Permintaan 50 pcs dari stok 10 langsung Disetujui dan draf pengeluarannya tersimpan; baru ditolak saat diposting. Teks di samping kuantitas, "Dibiarkan Sesuai Permintaan: 50", juga sulit dipahami. ![permintaan 50 disetujui](screenshots-ultimate/295-ga-permintaan-disetujui.png) ![form pengeluaran tanpa info stok](screenshots-ultimate/296-ga-form-pengeluaran.png)
 
@@ -683,8 +683,11 @@ Diuji: barang, stok, konfigurasi, penerimaan barang, permintaan, dan pengeluaran
 | Permintaan tanpa pemohon | Ditolak ![daftar permintaan kosong](screenshots-ultimate/289-ga-permintaan-kosong.png) ![form permintaan](screenshots-ultimate/290-ga-form-permintaan.png) ![isian 50 pcs](screenshots-ultimate/291-ga-permintaan-lima-puluh.png) ![ditolak tanpa pemohon](screenshots-ultimate/292-ga-permintaan-tanpa-pemohon.png) |
 | Simpan dan ajukan permintaan | Draf, lalu Disetujui (tidak ada alur persetujuan yang disetel) ![konfirmasi simpan](screenshots-ultimate/293-ga-konfirmasi-simpan.png) ![permintaan draf](screenshots-ultimate/294-ga-permintaan-draf.png) |
 | Posting pengeluaran 50 pcs, stok 10 | Ditolak, dokumen tetap Draf ![pengeluaran draf](screenshots-ultimate/297-ga-pengeluaran-draf.png) ![ditolak stok kurang](screenshots-ultimate/298-ga-pengeluaran-stok-kurang.png) |
+| Ubah draf jadi 3 pcs lalu posting | Berstatus Dikeluarkan ![konfirmasi ubah pengeluaran](screenshots-ultimate/299-ga-konfirmasi-ubah-pengeluaran.png) ![pengeluaran dikeluarkan](screenshots-ultimate/300-ga-pengeluaran-dikeluarkan.png) |
+| Kembalikan 5 pcs padahal dipegang 3 | Ditolak ![form pengembalian](screenshots-ultimate/301-ga-form-pengembalian.png) ![pengembalian melebihi ditolak](screenshots-ultimate/302-ga-pengembalian-melebihi-ditolak.png) |
+| Kembalikan 1 pcs lalu terima | Diterima, stok jadi 8 (10 dikurangi 3 ditambah 1) ![pengembalian draf](screenshots-ultimate/303-ga-pengembalian-draf.png) ![pengembalian diterima](screenshots-ultimate/304-ga-pengembalian-diterima.png) ![stok 8](screenshots-ultimate/305-ga-stok-delapan.png) |
 
-Belum diuji: posting pengeluaran dengan jumlah yang cukup, Pengembalian, Permintaan Saya, Pemesanan, Izin, Kedaluwarsa, Permintaan Pengadaan, Kuota, Unit, Pemeliharaan dan Program, serta Penyelesaian.
+Belum diuji: Permintaan Saya, Pemesanan, Izin, Kedaluwarsa, Permintaan Pengadaan, Kuota, Unit, Pemeliharaan dan Program, serta Penyelesaian.
 
 ## 18. Data yang saya tambahkan atau ubah
 
@@ -723,4 +726,4 @@ Belum diuji: posting pengeluaran dengan jumlah yang cukup, Pengembalian, Permint
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
 - Proyek **PRJ/2026/0001** "UJI Proyek Renovasi" (UPR), tugas **UPR-1** "UJI Tugas Cat Dinding" (dipindah ke Selesai), dan BOQ **RAB/0001** "UJI BOQ Renovasi" (masih Draf).
 - Canvassing: wilayah **UJI-WIL** "UJI Wilayah Kota", rute **UJI-RUTE** "UJI Rute Senin" dengan outlet UJI Pelanggan Toko, kunjungan **VST/2026/12/0001** (28 Desember, Direncanakan), dan target penjualan wilayah itu untuk 2026-12 (5 pcs, Rp 1.000.000).
-- Urusan Umum: barang UJI Kertas A4 (UJI-GA1); konfigurasi diubah (Gudang diisi "Gudang Utama", sebelumnya kosong); penerimaan GAG/2026/12/0001 (10 pcs, total Rp 500.000, Diterima, stok 10); permintaan GAR/2026/12/0001 (50 pcs, Disetujui); pengeluaran GAI/2026/12/0001 (50 pcs, masih Draf karena stok tidak cukup).
+- Urusan Umum: barang UJI Kertas A4 (UJI-GA1); konfigurasi diubah (Gudang diisi "Gudang Utama", sebelumnya kosong); penerimaan GAG/2026/12/0001 (10 pcs, total Rp 500.000, Diterima, stok 10); permintaan GAR/2026/12/0001 (50 pcs, Disetujui); pengeluaran GAI/2026/12/0001 (dibuat 50 pcs, ditolak, diubah jadi 3 pcs, Dikeluarkan); pengembalian GAT/2026/12/0001 (1 pcs, Diterima). Stok akhir 8.
