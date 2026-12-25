@@ -2,7 +2,7 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Modul lain menyusul.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -29,9 +29,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Penjualan menyesatkan di status pesanan.** Kirim sebagian, tagih sebagian, dan retur jalan dengan stok yang cocok. Tetapi pesanan langsung berstatus "Dibayar" padahal baru 10 dari 25 pcs dikirim dan Rp 180.000 dari Rp 450.000 dibayar (T4). Pembayaran pelanggan juga bisa ditandai diterima tanpa metode bayar (S13).
 
+**Akuntansi: angkanya seimbang, tetapi penjualan tidak otomatis masuk pembukuan.** Jurnal POS dan pembelian dibuat sendiri, sedangkan faktur dan pembayaran penjualan baru masuk setelah diekspor manual satu per satu (T5). Jurnal juga bisa diposting ke akun induk (S14). Tolakan untuk jurnal tidak seimbang dan bulan yang sudah ditutup jalan.
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), dan Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), dan Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39).
 
 ## 1. Ketersediaan modul
 
@@ -44,7 +46,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Persediaan | Persediaan | Stok opname dan riwayat stok jalan, lihat bagian 5 |
 | Pembelian | Pembelian | Jalan, ada temuan, lihat bagian 6 |
 | Penjualan | Penjualan | Bermasalah, lihat bagian 7 |
-| Akuntansi | Akuntansi | Belum diuji |
+| Akuntansi | Akuntansi | Bermasalah, lihat bagian 8 |
 | Keuangan | Keuangan | Belum diuji |
 | Aset Tetap | Aset Tetap | Belum diuji |
 | SDM | HRM | Belum diuji |
@@ -277,7 +279,46 @@ Diuji: tambah pelanggan, pesanan 25 pcs (stok 18), konfirmasi pelanggan, surat j
 
 Belum diuji: penawaran penjualan, negosiasi dan penolakan pelanggan, kirim ulang ke pelanggan dan tautan pembayaran (sengaja tidak, supaya tidak ada pesan keluar), nota kredit atau pengembalian uang untuk retur pada faktur lunas, pajak (saklarnya terkunci), multi pembayaran, dan jurnal akuntansi dari penjualan.
 
-## 8. Data yang saya tambahkan atau ubah
+## 8. Akuntansi
+
+Diuji: daftar jurnal, jurnal manual (tidak seimbang, seimbang, posting, balik), periode, neraca saldo, laba rugi, dan neraca.
+
+### Temuan tingkat Tinggi
+
+**T5. Penjualan tidak otomatis masuk pembukuan.** Setelah faktur INV-S/2026/12/0001 (Rp 180.000) diajukan dan dibayar, tidak ada jurnal penjualan sama sekali, padahal halaman faktur menyatakan bahwa faktur yang diterbitkan menjadi piutang dan memposting pendapatan ke pembukuan. Jurnalnya baru ada setelah saya tekan "Ekspor ke Jurnal" di faktur dan di pembayaran, satu per satu. Jurnal hasil ekspor manual itu pun berdeskripsi "Diposting otomatis". POS dan Pembelian membuat jurnal sendiri. Akibatnya pemilik yang tidak tahu harus mengekspor akan melihat pendapatan dan piutang lebih kecil dari sebenarnya. Retur penjualan 2 pcs juga tidak membuat jurnal, jadi pendapatan tidak dikurangi. ![daftar jurnal tanpa penjualan](screenshots-ultimate/88-jurnal-tanpa-penjualan.png) ![jurnal faktur hasil ekspor](screenshots-ultimate/89-jurnal-faktur-hasil-ekspor.png) ![jurnal pembayaran hasil ekspor](screenshots-ultimate/90-jurnal-pembayaran-hasil-ekspor.png)
+
+### Temuan tingkat Sedang
+
+- **S14. Jurnal bisa diposting ke akun induk.** Pilihan akun di form jurnal ikut menampilkan akun induk (1-000 Aset, GRP11, dan lainnya). Saya posting Rp 1.000 ke "1-000 Aset", berhasil, dan neraca menampilkan baris "Aset Rp 1.000" di bawah kelompok Aset. Harapan: hanya akun rincian yang bisa dipilih. Jurnalnya sudah saya balik. ![jurnal ke akun induk](screenshots-ultimate/99-jurnal-akun-induk-diposting.png) ![neraca memuat akun induk](screenshots-ultimate/100-neraca-akun-induk.png)
+- **S15. Menu tingkat tiga tidak bisa dibuka saat bilah sisi diciutkan.** Akuntansi lalu "Jurnal dan Buku Besar" tidak membuka apa pun, baik diklik, disorot, maupun dari keyboard. Jalan lain: pencarian menu (Ctrl+K). ![submenu tidak terbuka](screenshots-ultimate/86-menu-tingkat-tiga-tidak-bisa-dibuka.png)
+- **S16. Laba Rugi dan Neraca memperingatkan jurnal draf yang tidak ada.** Keduanya menulis "1 jurnal masih berstatus draf atau menunggu peninjauan", padahal daftar jurnal tanpa filter hanya berisi jurnal yang sudah diposting atau dibalik. Pemilik akan mencari jurnal yang tidak ada dan ragu pada angkanya. ![peringatan draf](screenshots-ultimate/98-laba-rugi-peringatan-draf.png)
+
+### Temuan tingkat Rendah
+
+- **R34.** Neraca Saldo, kolom "Saldo Akhir", menampilkan total debit dan kredit sekaligus, bukan saldo bersih. Contoh Kas: debit 284.000 dan kredit 48.000, padahal saldonya debit 236.000. ![neraca saldo](screenshots-ultimate/97-neraca-saldo.png)
+- **R35.** Tanggal di bulan yang sudah ditutup memang ditolak, tetapi pesannya menyesatkan: "Tidak ada periode akuntansi ... Buat periode akuntansi terlebih dahulu" di jurnal baru, dan "Tidak ada periode akuntansi aktif" saat membalik. Periodenya ada, hanya sudah ditutup. ![pesan jurnal bulan ditutup](screenshots-ultimate/93-jurnal-bulan-ditutup-pesan-salah.png) ![pesan balik bulan ditutup](screenshots-ultimate/95-balik-ke-bulan-ditutup-ditolak.png)
+- **R36.** Riwayat Status jurnal mencatat "Draf ke Tinjauan tertunda" dua kali, tetapi pembalikan tidak dicatat (tidak ada siapa dan kapan jurnal dibalik). ![dua baris riwayat](screenshots-ultimate/92-jurnal-manual-tinjauan-tertunda.png) ![status Dibalik tanpa riwayat](screenshots-ultimate/101-riwayat-tanpa-catatan-pembalikan.png)
+- **R37.** "Dokumen Sumber" di jurnal menampilkan kode internal, bukan nomor dokumen (di gambar saya buramkan).
+- **R38.** Di pencarian menu, beberapa baris "Baru dibuka" kosong tanpa nama. ![baru dibuka kosong](screenshots-ultimate/87-pencarian-baru-dibuka-kosong.png)
+- **R39.** Penolakan tutup periode diawali kode "#248:". ![tutup periode ditolak](screenshots-ultimate/94-tutup-periode-ditolak.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Jurnal otomatis POS dan Pembelian | Jual, refund, void, kas keluar, selisih kas, terima barang, faktur, bayar, dan retur masuk jurnal |
+| Jurnal tidak seimbang (50.000 dan 40.000) | Ditolak (![jurnal tidak seimbang](screenshots-ultimate/91-jurnal-tidak-seimbang-ditolak.png)) |
+| Jurnal manual Rp 50.000, lalu posting | Tinjauan tertunda, lalu Sudah Diposting; Ubah dan Hapus terkunci |
+| Balik jurnal | Jurnal pembalik dibuat, asalnya berstatus Dibalik (![daftar setelah dibalik](screenshots-ultimate/96-daftar-jurnal-setelah-dibalik.png)) |
+| Jurnal baru atau pembalikan di November (sudah ditutup) | Ditolak |
+| Tutup Desember saat ada jurnal belum diposting | Ditolak |
+| Neraca Saldo | Debit dan kredit sama, Rp 804.000 |
+| Laba Rugi Desember | Pendapatan Rp 248.000, beban Rp 2.000, laba Rp 246.000 (setelah ekspor manual penjualan) |
+| Neraca | Seimbang, dan memberi tahu bila ada dokumen tanpa jurnal serta akun bersaldo terbalik |
+
+Belum diuji: anggaran dan jurnal berulang (saklarnya mati), mata uang asing, konsolidasi cabang, tinjauan akuntan eksternal, tutup tahun, menu Beban, pusat biaya, dan jurnal nilai stok dari opname (barang yang diopname tidak punya harga pokok).
+
+## 9. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia, bilah sisi diciutkan.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -296,6 +337,7 @@ Belum diuji: penawaran penjualan, negosiasi dan penolakan pelanggan, kirim ulang
 - Stok opname **STK/2026/12/0001**: UJI Kopi Susu dari 19 menjadi 18 pcs.
 - Pemasok **UJI Pemasok Beras**, pesanan **PO/2026/12/0001**, penerimaan **GR/2026/12/0001**, faktur **INV-P/2026/12/0001**, pembayaran **PAY-P/2026/12/0001** (ditandai dibayar, Transfer Bank), retur **RTN-P/2026/12/0001** (1 kg), permintaan **PR/2026/12/0001** (Draf). Stok UJI Beras sekarang 13 kg.
 - Pelanggan **UJI Pelanggan Toko**, pesanan **SO/2026/12/0001** (25 pcs; 10 dikirim, Rp 180.000 ditagih), surat jalan **DO/2026/12/0001** (disetujui, 10 pcs), faktur **INV-S/2026/12/0001**, pembayaran **PAY-S/2026/12/0001** (ditandai diterima, tanpa metode), retur **RTN/2026/12/0001** (2 pcs). Stok UJI Kopi Susu sekarang 10 pcs.
+- Jurnal **SJ-SI-20261225-0001** dan **SJ-SPB-20261225-0001** (ekspor manual dari faktur dan pembayaran di atas). Jurnal manual **JRN-202612-0001** (Rp 50.000) dan **JRN-202612-0002** (Rp 1.000 ke akun induk), keduanya sudah diposting lalu dibalik. Uji tutup periode Desember ditolak, tidak ada periode yang berubah.
 - **Pengaturan yang saya ubah:** Mode Mesin Kasir "Kasir 1" dari kosong menjadi "Ritel dan Restoran"; **Mode Restoran** di Konfigurasi POS dinyalakan (bawaan mati).
 
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
