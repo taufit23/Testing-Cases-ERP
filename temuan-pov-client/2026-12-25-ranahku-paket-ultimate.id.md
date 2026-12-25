@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Penjangkauan sudah diuji untuk konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, dan draf kampanye. Obrolan dan Acara sudah diuji sebagian. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Manufaktur sudah diuji untuk BOM, pesanan produksi sampai selesai, jurnalnya, dan MRP. Proyek dan Tugas sudah diuji untuk proyek, tugas, papan, linimasa, dan BOQ. Penambangan sudah diuji untuk lokasi, stockpile, log produksi sampai dibatalkan, dan pengangkutan. Canvassing sudah diuji untuk wilayah, rute, kunjungan terencana, dan target penjualan. Urusan Umum sudah diuji untuk barang, penerimaan, permintaan, pengeluaran, dan pengembalian. Penjangkauan sudah diuji untuk konfigurasi, prospek, template, industri, daftar pengecualian, pengirim, dan draf kampanye. Obrolan, Acara, dan Hotel sudah diuji sebagian. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), 17 (Urusan Umum), 18 (Penjangkauan), 19 (Obrolan), dan 20 (Acara) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), 12 (Sewa), 13 (Manufaktur), 14 (Proyek dan Tugas), 15 (Penambangan), 16 (Canvassing), 17 (Urusan Umum), 18 (Penjangkauan), 19 (Obrolan), 20 (Acara), dan 21 (Hotel) sesudahnya. Selama menguji bagian-bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -51,9 +51,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Penjangkauan: prospek tidak bisa ditambahkan lewat form.** Form tidak punya isian Email, tetapi penyimpanan ditolak karena Email (T14).
 
+**Hotel: pesan kamar dan bayar jalan, tamu melebihi kapasitas lolos.** Kamar penuh dan tanggal terbalik ditolak, tetapi 5 dewasa bisa dipesan ke kamar untuk 2 orang (S33). Check-in dan check-out belum diuji karena butuh nomor identitas tamu.
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), dan Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94), Obrolan di bagian 19 (R95), Acara di bagian 20 (S31, R96 s.d. R104).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68), Manufaktur di bagian 13 (T13 tingkat Tinggi, R69 s.d. R73), Proyek dan Tugas di bagian 14 (R74 s.d. R78), Penambangan di bagian 15 (S26, S27, R79 s.d. R82), Canvassing di bagian 16 (S28, R83 s.d. R86), Urusan Umum di bagian 17 (S29, S30, R87 s.d. R90), Penjangkauan di bagian 18 (T14 tingkat Tinggi, R91 s.d. R94), Obrolan di bagian 19 (R95), Acara di bagian 20 (S31, S32, R96 s.d. R105), dan Hotel di bagian 21 (S33, R106 s.d. R111).
 
 ## 1. Ketersediaan modul
 
@@ -81,11 +83,11 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Live Chat | Obrolan | Diuji sebagian, kirim pesan belum, lihat bagian 19 |
 | Acara | Acara | Diuji sebagian, ada temuan, lihat bagian 20 |
 
-Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal, Manajemen Cabang, Persetujuan, Laporan.
+Menu lain yang juga tampil: Hotel dan Reservasi (diuji sebagian, ada temuan, lihat bagian 21), Meja Layanan, Layanan Internal, Manajemen Cabang, Persetujuan, Laporan.
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 21). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 22). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -751,6 +753,8 @@ Diuji: penyiapan, jenis acara, paket, permintaan informasi, pembuatan acara dari
 
 - **S31. Acara ditandai "Lunas" padahal masih kurang Rp 4.000.000.** Di tab Ringkasan tertulis "Lunas" saat pembayaran masih Rp 0 dari Rp 5.000.000, dan tetap "Lunas" setelah dibayar Rp 1.000.000. Tab Keuangan menulis sisa tagihan Rp 4.000.000. Orang yang hanya melihat Ringkasan bisa tidak menagih sisanya. ![Lunas saat baru dibayar sebagian](screenshots-ultimate/358-acara-lunas-padahal-kurang.png) ![tab Keuangan menulis sisa tagihan](screenshots-ultimate/359-acara-keuangan-sisa.png)
 
+- **S32. Daftar tamu menulis "invited" untuk tamu yang belum diundang.** Di menu Daftar tamu, UJI Tamu berstatus "invited" dengan jenis "guest", padahal di tab acara tertulis belum diundang. Panitia bisa mengira undangannya sudah terkirim. ![Daftar tamu berstatus invited](screenshots-ultimate/373-acara-daftar-tamu.png) ![tab tamu belum diundang](screenshots-ultimate/362-acara-tamu-tersimpan.png)
+
 ### Temuan tingkat Rendah
 
 - **R96. Pesan validasi campur bahasa.** Contohnya "Service price minimal bernilai 0.", "Max guests harus ...", "Expected guests minimal bernilai 1.", "Target participants ...", dan "Duration minutes minimal bernilai 1." ![pesan Service price](screenshots-ultimate/340-acara-paket-tolak-harga.png) ![pesan Duration minutes](screenshots-ultimate/365-acara-rundown-tolak-durasi.png)
@@ -762,6 +766,7 @@ Diuji: penyiapan, jenis acara, paket, permintaan informasi, pembuatan acara dari
 - **R102. Tamu yang belum diundang dihitung "Total diundang: 1" dan "Menunggu: 1".** Menekan Tambah tanpa nama tidak memberi pesan apa pun. ![hitungan tamu](screenshots-ultimate/362-acara-tamu-tersimpan.png) ![tambah tanpa nama tanpa pesan](screenshots-ultimate/361-acara-tamu-tanpa-nama.png)
 - **R103. "Kalender Acara" membuka kalender tugas modul Proyek.** Di bulan ini isinya tugas proyek biasa, bukan acara. Di bawah Dasbor ada juga menu bernama "Peristiwa", istilah yang beda dari "Acara" (menu ini tidak ikut terekam). ![Kalender Acara berisi tugas proyek](screenshots-ultimate/369-acara-kalender.png)
 - **R104. "Buat Penawaran" langsung membuat penawaran tanpa konfirmasi.** Jadi QUO/2026/12/0001 (draf), dan catatannya memuat tanggal berformat "2020-01-01". ![penawaran langsung terbuat](screenshots-ultimate/367-acara-penawaran-draf.png)
+- **R105. Halaman daftar masih memakai teks pengisi.** Di bawah judul tertulis "Sumber daya ditampilkan di sini." pada Pesanan Peserta, Daftar tamu, Vendor, dan Insiden. ![Pesanan Peserta](screenshots-ultimate/370-acara-pesanan-peserta.png) ![Vendor](screenshots-ultimate/376-acara-vendor-acara.png) ![Insiden](screenshots-ultimate/377-acara-insiden.png)
 
 ### Yang jalan
 
@@ -779,10 +784,48 @@ Diuji: penyiapan, jenis acara, paket, permintaan informasi, pembuatan acara dari
 | Tab vendor | Terbuka, masih kosong ![tab vendor](screenshots-ultimate/363-acara-vendor-kosong.png) |
 | Rundown: durasi minus ditolak, yang benar tersimpan | Jalan ![rundown kosong](screenshots-ultimate/364-acara-rundown-kosong.png) ![rundown tersimpan](screenshots-ultimate/366-acara-rundown-tersimpan.png) |
 | Daftar acara | Acara uji muncul ![daftar acara](screenshots-ultimate/368-acara-daftar.png) |
+| Tema undangan dan pustaka musik | Terbuka, berisi bawaan ![tema undangan](screenshots-ultimate/371-acara-tema-undangan.png) ![pustaka musik](screenshots-ultimate/372-acara-pustaka-musik.png) |
+| Kampanye undangan dan album media | Terbuka, masih kosong; tidak ada yang dikirim ![kampanye undangan](screenshots-ultimate/374-acara-kampanye-undangan.png) ![album media](screenshots-ultimate/375-acara-album-media.png) |
+| Uang muka klien | Pembayaran uji tercatat sebagai uang muka ![uang muka](screenshots-ultimate/378-acara-uang-muka.png) |
+| Tagihan aplikasi | Terbuka; tombol beli tidak saya tekan ![tagihan aplikasi](screenshots-ultimate/379-acara-tagihan-aplikasi.png) |
 
 Catatan: pada gambar dialog paket, sisi kiri dialog ikut terpotong saat saya membuang bilah sisi. Notifikasi penolakan URL "javascript:" ("Format map url tidak valid.") hilang sebelum gambar diambil; pesan itu juga termasuk R96.
 
-## 21. Data yang saya tambahkan atau ubah
+## 21. Hotel dan Reservasi
+
+Diuji: tipe kamar, kamar, reservasi, pembayaran tamu, check-in sampai ditolak, batas kamar penuh, dan membuka halaman utama lewat bilah sisi. Audit malam tidak saya jalankan karena mengunci tanggal.
+
+### Temuan tingkat Sedang
+
+- **S33. Tamu melebihi kapasitas kamar diterima.** Tipe UJI Deluxe maksimal 2 tamu, tetapi reservasi 5 dewasa tersimpan tanpa peringatan. ![form 5 dewasa](screenshots-ultimate/386-hotel-reservasi-form.png) ![reservasi tersimpan](screenshots-ultimate/391-hotel-reservasi-tersimpan.png) ![tipe kamar maksimal 2](screenshots-ultimate/383-hotel-tipe-kamar-tersimpan.png)
+
+### Temuan tingkat Rendah
+
+- **R106. Pembayaran melebihi total diterima tanpa peringatan.** Total menginap Rp 600.000, saya catat Rp 1.000.000, lalu Saldo jadi Rp -1.000.000. Uang muka bisa saja sah, tetapi tidak ada konfirmasi. ![bayar lebih diterima](screenshots-ultimate/393-hotel-bayar-lebih-diterima.png)
+- **R107. Rincian reservasi memakai kode mentah.** Sumber tertulis "walk_in", tanggal berbentuk "2026-12-28", dan perkiraan total tidak tampil (Biaya Rp 0 sampai audit malam). ![rincian reservasi](screenshots-ultimate/391-hotel-reservasi-tersimpan.png) ![daftar reservasi](screenshots-ultimate/395-hotel-reservasi-daftar.png)
+- **R108. Pesan validasi campur bahasa.** "Guest email harus ...", "Max occupancy harus ...", "Base price minimal ...", dan "Commission Percent: ...". ![pesan email](screenshots-ultimate/388-hotel-reservasi-email-tolak.png) ![pesan tipe kamar](screenshots-ultimate/381-hotel-tipe-kamar-tolak.png) ![pesan komisi](screenshots-ultimate/384-hotel-kamar-komisi-tolak.png)
+- **R109. Identitas tanpa nomor bilang "Berhasil", tetapi check-in tetap ditolak.** Pesannya "Catat identitas tamu sebelum check-in." tanpa menyebut apa yang kurang. Dugaan saya karena nomornya kosong. ![identitas tersimpan](screenshots-ultimate/408-hotel-identitas-tersimpan-tanpa-nomor.png) ![check-in tetap ditolak](screenshots-ultimate/409-hotel-checkin-tetap-ditolak.png)
+- **R110. Lantai dikosongkan, daftar menulis "Lantai Hotel 1".** ![lantai dikosongkan](screenshots-ultimate/384-hotel-kamar-komisi-tolak.png) ![daftar kamar](screenshots-ultimate/385-hotel-kamar-tersimpan.png)
+- **R111. Menu hotel ganda dan namanya tidak sama dengan judul.** Ada "Hotel dan Reservasi" serta "Hotel" yang menuju halaman yang sama. Menu "Jenis Sumber Daya" membuka "Tipe Kamar", "Sumber daya" membuka "Kamar". ![menu hotel](screenshots-ultimate/404-hotel-menu-keuangan.png) ![judul Tipe Kamar](screenshots-ultimate/380-hotel-tipe-kamar-kosong.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Tipe kamar: maksimum di bawah standar, harga minus, harga tertinggi di bawah terendah | Ditolak; yang benar tersimpan ![tipe kamar kosong](screenshots-ultimate/380-hotel-tipe-kamar-kosong.png) ![harga tertinggi ditolak](screenshots-ultimate/382-hotel-tipe-kamar-tolak-tertinggi.png) ![tipe kamar tersimpan](screenshots-ultimate/383-hotel-tipe-kamar-tersimpan.png) |
+| Kamar: komisi 150 persen | Ditolak; yang benar tersimpan ![komisi ditolak](screenshots-ultimate/384-hotel-kamar-komisi-tolak.png) ![kamar tersimpan](screenshots-ultimate/385-hotel-kamar-tersimpan.png) |
+| Reservasi: email salah, check-out sebelum check-in | Ditolak ![konfirmasi simpan](screenshots-ultimate/387-hotel-reservasi-konfirmasi-simpan.png) ![tanggal ditolak](screenshots-ultimate/389-hotel-reservasi-tanggal-tolak.png) |
+| Harga 2 malam | Rp 600.000, benar ![harga 2 malam](screenshots-ultimate/390-hotel-reservasi-harga.png) ![reservasi hari ini](screenshots-ultimate/405-hotel-checkin-reservasi-form.png) |
+| Pembayaran nominal minus | Ditolak ![bayar minus ditolak](screenshots-ultimate/392-hotel-bayar-negatif-tolak.png) |
+| Check-in sebelum tanggal kedatangan | Ditolak ![check-in awal ditolak](screenshots-ultimate/394-hotel-checkin-awal-tolak.png) |
+| Kamar sudah penuh | Sisa unit 0 dan simpan ditolak ![sisa unit 0](screenshots-ultimate/396-hotel-overbooking-sisa-nol.png) ![penuh ditolak](screenshots-ultimate/397-hotel-overbooking-tolak.png) |
+| Check-in tanpa identitas tamu | Ditolak ![identitas diminta](screenshots-ultimate/406-hotel-checkin-tolak-identitas.png) ![form identitas](screenshots-ultimate/407-hotel-identitas-tamu-form.png) |
+| Resepsionis, Kalender Kamar, Tata Graha, Audit Malam, Laporan | Terbuka ![resepsionis](screenshots-ultimate/398-hotel-resepsionis.png) ![kalender kamar](screenshots-ultimate/399-hotel-kalender.png) ![papan tata graha](screenshots-ultimate/400-hotel-papan-tata-graha.png) ![tugas tata graha](screenshots-ultimate/403-hotel-tugas-tata-graha.png) ![audit malam](screenshots-ultimate/401-hotel-audit-malam.png) ![laporan okupansi](screenshots-ultimate/402-hotel-laporan-okupansi.png) |
+| Menu Hotel, Keuangan | Terbuka ![identitas masih ada setelah dibuka lagi](screenshots-ultimate/410-hotel-identitas-masih-ada.png) |
+
+Belum diuji: check-in sampai check-out, biaya tambahan, tugas tata graha, grup, koneksi channel, keanggotaan, skema dan aturan tarif, denah kamar, dan komisi staf. Check-in butuh nomor identitas tamu, dan saya tidak mengisi nomor identitas walau karangan. Bagian ini bisa lu coba sendiri.
+
+## 22. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -823,3 +866,4 @@ Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat
 - Penjangkauan: industri **uji_industri**, template **UJI Template** (berisi tag script percobaan), alamat pengecualian uji-tes@example.com, pengirim **UJI Pengirim** (uji-kirim@example.com, 5 per hari), dan kampanye draf **OUT/2026/12/0001**. Tidak ada email yang dikirim.
 - Obrolan: tidak ada data yang dibuat atau pesan yang dikirim.
 - Acara: jenis **UJI-SEM** "UJI Seminar", paket **UJI Paket Seminar** (Rp 5.000.000), permintaan **INQ/2026/12/0001**, kontak klien **UJI Penanya**, acara **EVT/2026/12/0001** dengan pembayaran tercatat Rp 1.000.000 (data uji, bukan uang asli), tamu **UJI Tamu**, rundown **UJI Pembukaan**, penawaran **QUO/2026/12/0001** (draf, tidak diajukan).
+- Hotel: tipe kamar **UJI Deluxe** (UJI-DLX, Rp 300.000), kamar **UJI-101**, reservasi **RSV/2026/12/0001** (UJI Tamu Hotel, 28 s.d. 30 Desember) dengan pembayaran tercatat Rp 1.000.000 (data uji, bukan uang asli), dan **RSV/2026/12/0002** (UJI Tamu CheckIn, 25 s.d. 26 Desember) dengan identitas tamu tanpa nomor. Keduanya belum check-in.
