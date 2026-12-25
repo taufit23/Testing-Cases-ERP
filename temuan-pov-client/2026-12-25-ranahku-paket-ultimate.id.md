@@ -2,7 +2,7 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran: alur meja sampai lunas sudah diuji; pesan antar terhenti karena tidak bisa dinyalakan (T3); limbah, stok opname, dan prakiraan menyusul. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Modul lain menyusul.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -21,9 +21,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Pesan antar (GoFood dan sejenisnya) tidak bisa dipakai.** Koneksi bisa dibuat, tetapi pesanan ditolak karena fiturnya belum aktif, dan tempat menyalakannya tidak bisa dibuka (T3).
 
+**Pencatatan bahan jalan.** Stok berkurang sesuai resep, limbah dan hitung fisik tercatat, dan angka laporan selisih cocok. Sisanya masalah tampilan dan istilah (R14 s.d. R18).
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R13).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18).
 
 ## 1. Ketersediaan modul
 
@@ -141,6 +143,11 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 - **R11.** Saat edit resep, pilihan tipe komponen tampil kosong. "Area" diterjemahkan "Luas". Nomor meja di denah keluar dari kotaknya.
 - **R12.** Di koneksi GoFood, "Jeda Toko" mati dengan keterangan "Peran Anda tidak diizinkan melakukan ini." padahal saya Owner. Menurut manual, jeda toko memang hanya untuk GrabFood, jadi keterangannya salah. ![jeda](screenshots-ultimate/38-koneksi-antar-jeda-toko-tidak-diizinkan.png)
 - **R13.** Daftar item di Catat Pesanan Antar berisi semua produk, termasuk bahan mentah (UJI Beras) dan produk di luar kanal Restoran.
+- **R14.** Hitung fisik diisi `-1`: tombol Simpan mati, tetapi keterangannya "Isi Bahan dan Kuantitas" padahal keduanya sudah diisi, dan pratinjau "-1 kg" tidak diberi warna merah. ![minus](screenshots-ultimate/46-hitung-fisik-minus-ditolak.png)
+- **R15.** Jenis catatan untuk limbah tertulis "Sisa Bahan", padahal di tempat lain disebut bahan terbuang. Salah satu pilihan alasannya "Alasan Bahan Tersisa", terbaca seperti judul kolom, bukan alasan.
+- **R16.** Prakiraan Bahan menulis "Stok dalam sistem" 8,8 kg, sedangkan halaman stok 9 kg. Selisih 0,2 kg cocok dengan satu porsi di pesanan terbuka (saklar "Hitung Bahan Pesanan Terbuka" menyala), tetapi labelnya tidak bilang begitu. "Perkiraan Habis 01.11 – 01.11" tanpa tanggal, dan batas awal sama dengan batas akhir. ![prakiraan](screenshots-ultimate/47-prakiraan-bahan.png)
+- **R17.** Di Konfigurasi Prakiraan Bahan, "Metode Pembagian" dan "Jendela Tingkat Pemakaian" kosong dan kotaknya gepeng seperti garis. ![pilihan kosong](screenshots-ultimate/49-konfigurasi-prakiraan-pilihan-kosong.png)
+- **R18.** Halaman Stok Bahan, Prakiraan, dan Selisih Bahan ada di bilah sisi (Restoran, Dapur dan Bahan), tetapi tidak muncul di daftar pencarian menu Ctrl+K.
 
 ### Yang jalan
 
@@ -156,6 +163,15 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 | Sajikan lalu bayar tunai | Jalan, struk memuat meja dan jumlah tamu ([gambar](screenshots-ultimate/36-resto-tagihan-meja-lunas-struk.png)) |
 | Meja setelah lunas | Otomatis kosong ([gambar](screenshots-ultimate/37-denah-u1-kosong-lagi-setelah-lunas.png)) |
 | Komisi koneksi antar 150% | Ditolak: "Persentase komisi maksimal bernilai 100." |
+| Bahan berkurang sesuai resep (2 porsi, 0,2 kg per porsi) | Stok 10 menjadi 9,6 kg |
+| Pilihan bahan di Stok Bahan | Hanya bahan yang ada di resep |
+| Limbah 100 kg, melebihi stok | Ditolak, pratinjau merah dan Simpan mati ([gambar](screenshots-ultimate/44-limbah-melebihi-stok-simpan-mati.png)) |
+| Limbah 0,1 kg, alasan Gagal Dimasak | Tercatat ADJ/2026/12/0001, stok 9,6 ke 9,5 kg |
+| Hitung fisik 9 kg | Tercatat ADJ/2026/12/0002, stok 9,5 ke 9 kg, langsung diposting tanpa persetujuan ([gambar](screenshots-ultimate/45-limbah-dan-stok-opname-tercatat.png)) |
+| Prakiraan porsi | 44 porsi dari 8,8 kg, terjual hari ini 2 ([gambar](screenshots-ultimate/47-prakiraan-bahan.png)) |
+| Laporan selisih bahan | Teoretis 0,4 kg, limbah 0,1, kurang 0,5, bersih 0,6 kg; angkanya cocok ([gambar](screenshots-ultimate/48-laporan-selisih-bahan.png)) |
+
+Belum diuji: batas persentase selisih yang memerlukan persetujuan (Pengaturan Bahan Lanjutan).
 
 ## 5. Data yang saya tambahkan atau ubah
 
@@ -172,6 +188,7 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 - Penjualan **POS/2026/12/25/0004** dan **0005** (masing-masing Rp 25.000).
 - Pesanan **ORD/2026/12/0001** (dari QR, "UJI Tamu", sudah lunas; satu item saya hapus) dan **ORD/2026/12/0002** (meja U2, masih terbuka).
 - Koneksi pesan antar **UJI GoFood Manual** (komisi 20%, entri manual). Pesanan antar tidak tersimpan.
+- Catatan bahan UJI Beras: limbah 0,1 kg (**ADJ/2026/12/0001**) dan hitung fisik ke 9 kg (**ADJ/2026/12/0002**).
 - **Pengaturan yang saya ubah:** Mode Mesin Kasir "Kasir 1" dari kosong menjadi "Ritel dan Restoran"; **Mode Restoran** di Konfigurasi POS dinyalakan (bawaan mati).
 
 Semua pembayaran hanya catatan di aplikasi uji. Tidak ada yang dihapus.
