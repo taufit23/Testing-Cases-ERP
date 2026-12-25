@@ -2,7 +2,7 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Modul lain menyusul.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -27,9 +27,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Pembelian jalan** dari pesanan sampai bayar dan retur, dan stoknya cocok. Tetapi tombol "Buat Retur" di penerimaan barang mati (S11).
 
+**Penjualan menyesatkan di status pesanan.** Kirim sebagian, tagih sebagian, dan retur jalan dengan stok yang cocok. Tetapi pesanan langsung berstatus "Dibayar" padahal baru 10 dari 25 pcs dikirim dan Rp 180.000 dari Rp 450.000 dibayar (T4). Pembayaran pelanggan juga bisa ditandai diterima tanpa metode bayar (S13).
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), dan Pembelian di bagian 6 (S11 s.d. R26).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), dan Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33).
 
 ## 1. Ketersediaan modul
 
@@ -41,7 +43,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Restoran | Restoran | Bermasalah, lihat bagian 4 |
 | Persediaan | Persediaan | Stok opname dan riwayat stok jalan, lihat bagian 5 |
 | Pembelian | Pembelian | Jalan, ada temuan, lihat bagian 6 |
-| Penjualan | Penjualan | Belum diuji |
+| Penjualan | Penjualan | Bermasalah, lihat bagian 7 |
 | Akuntansi | Akuntansi | Belum diuji |
 | Keuangan | Keuangan | Belum diuji |
 | Aset Tetap | Aset Tetap | Belum diuji |
@@ -208,8 +210,8 @@ Alur pesan, terima, faktur, bayar, dan retur jalan. Stok UJI Beras cocok: 9 kg, 
 
 ### Temuan tingkat Rendah
 
-- **R22.** Kolom alasan di form Retur Pembelian berlabel "Hapus permanen retur ini?". ![label retur](screenshots-ultimate/64-label-alasan-retur-salah.png)
-- **R23.** Tanggal terima diisi 25 Des 2026 06:15, tetapi tampil "24 Desember 2026". Browser uji memakai UTC. Dugaan saya jam disimpan memakai zona perusahaan lalu ditampilkan memakai zona perangkat. Di perangkat WIB mungkin tidak muncul; cek di perangkat WITA atau WIT. ![tanggal terima](screenshots-ultimate/58-terima-draf-tanggal-24.png)
+- **R22.** Kolom alasan di form Retur Pembelian (dan Retur Penjualan) berlabel "Hapus permanen retur ini?". ![label retur](screenshots-ultimate/64-label-alasan-retur-salah.png)
+- **R23.** Tanggal terima diisi 25 Des 2026 06:15, tetapi tampil "24 Desember 2026". Browser uji memakai UTC. Dugaan saya jam disimpan memakai zona perusahaan lalu ditampilkan memakai zona perangkat. Di perangkat WIB mungkin tidak muncul; cek di perangkat WITA atau WIT. Di Penjualan sama: surat jalan dan pembayaran tertulis 24 Des, termasuk "Tanggal Diterima" yang isinya hanya tanggal. ![tanggal terima](screenshots-ultimate/58-terima-draf-tanggal-24.png)
 - **R24.** Peringatan "Siapkan Ini Terlebih Dahulu: Tambah Pemasok" tetap tampil setelah pemasok dibuat dan dipilih. ![peringatan pemasok](screenshots-ultimate/55-po-peringatan-pemasok-tetap-tampil.png)
 - **R25.** "Buat Tagihan Otomatis" menjanjikan tagihan "saat faktur disimpan", tetapi setelah disimpan faktur menulis "Tidak Ada Tagihan Pembayaran". Tagihan baru muncul setelah faktur diajukan. ![tanpa tagihan](screenshots-ultimate/60-faktur-tanpa-tagihan.png) ![dengan tagihan](screenshots-ultimate/61-faktur-dengan-tagihan.png)
 - **R26.** Jumlah -3 di Permintaan Pembelian ditolak dengan pesan "Jumlah wajib diisi", padahal sudah diisi.
@@ -234,7 +236,48 @@ Alur pesan, terima, faktur, bayar, dan retur jalan. Stok UJI Beras cocok: 9 kg, 
 
 Belum diuji: RFQ, penawaran pemasok, mengubah permintaan menjadi pesanan, perencanaan pembelian, biaya landed dan logistik, dan jurnal akuntansi dari pembelian.
 
-## 7. Data yang saya tambahkan atau ubah
+## 7. Penjualan
+
+Diuji: tambah pelanggan, pesanan 25 pcs (stok 18), konfirmasi pelanggan, surat jalan, faktur, pembayaran, dan retur.
+
+### Temuan tingkat Tinggi
+
+**T4. Status pesanan menulis selesai padahal baru sebagian.** Pesanan SO/2026/12/0001: 25 pcs, Rp 450.000. Setelah dikirim 10 pcs, status pesanan menjadi "Terkirim". Setelah faktur Rp 180.000 dibayar, menjadi "Dibayar". Tombol "Buat Surat Jalan" dan "Buat Faktur Penjualan" hilang dari halaman pesanan. Pesanannya masih bisa dipilih dari form Pengiriman dan Faktur di menu (saya tidak menyimpan dokumen kedua setelah status Dibayar), tetapi pemilik yang melihat pesanan akan mengira sudah beres. Sebaliknya, surat jalan yang sudah disetujui justru berstatus "Sebagian". Harapan: pesanan "Terkirim sebagian" dan "Dibayar sebagian", tombol tetap ada. ![pesanan Dibayar](screenshots-ultimate/85-so-berstatus-dibayar.png) ![surat jalan Sebagian](screenshots-ultimate/73-sj-disetujui-berstatus-sebagian.png) ![sisa 15](screenshots-ultimate/74-sj-sisa-15-masih-bisa.png)
+
+### Temuan tingkat Sedang
+
+- **S13. Pembayaran pelanggan bisa diterima tanpa metode pembayaran.** Di PAY-S/2026/12/0001 saya tekan "Tandai Diterima" dengan Metode Pembayaran kosong. Diterima, dan faktur jadi Dibayar dengan metode "—", sehingga tidak ketahuan uang masuk ke kas atau bank. Di Pembelian hal yang sama ditolak. ![form tanpa metode](screenshots-ultimate/77-tandai-diterima-tanpa-metode.png) ![diterima](screenshots-ultimate/78-pembayaran-diterima-tanpa-metode.png)
+
+### Temuan tingkat Rendah
+
+- **R27.** Surat jalan Draf tidak bisa diubah (hanya Ajukan dan Hapus), padahal pesan di form pengiriman menyuruh "Ubah atau hapus pengiriman tersebut". Salah isi jumlah harus hapus dan buat ulang. ![pesan ubah atau hapus](screenshots-ultimate/72-sj-jumlah-dicadangkan-draf.png) ![draf tanpa Ubah](screenshots-ultimate/70-sj-draf-25.png)
+- **R28.** Halaman detail surat jalan tidak menampilkan gudang sumber.
+- **R29.** Tabel tagihan di faktur menulis Tanggal Terjadwal "—", padahal tagihannya berjadwal 25 Desember 2026. ![tabel tagihan](screenshots-ultimate/76-faktur-diajukan-tagihan.png)
+- **R30.** Riwayat Status memakai kode Inggris ("Sales Order Auto Awaiting Customer Response", "Delivery Approved"), dan "Catat Konfirmasi Pelanggan" tidak menambah baris riwayat.
+- **R31.** Tombol "Hapus" tetap aktif di faktur yang sudah dibayar. Penolakannya baru muncul setelah dikonfirmasi, dengan salah ketik "tidak dapat di hapus". ![hapus ditolak](screenshots-ultimate/81-hapus-faktur-dibayar-ditolak.png)
+- **R32.** Saat form surat jalan masih memuat, sempat tampil "Pesanan penjualan tidak memiliki item".
+- **R33.** Perlu dicek: setelah surat jalan draf DO/2026/12/0001 dihapus, surat jalan berikutnya memakai nomor yang sama. Untuk audit, nomor biasanya tidak dipakai ulang.
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Tambah pelanggan dari form pesanan | UJI Pelanggan Toko terbuat |
+| Ajukan pesanan, lalu catat konfirmasi pelanggan | SO/2026/12/0001 Terkonfirmasi ([gambar](screenshots-ultimate/68-so-terkonfirmasi.png)) |
+| Surat jalan 25 pcs saat stok 18 | Diberi peringatan, tersimpan sebagai Draf, ditolak saat diajukan: "Tersedia: 18. Diminta: 25." ([peringatan](screenshots-ultimate/69-sj-peringatan-stok-kurang.png), [ditolak](screenshots-ultimate/71-sj-ajukan-ditolak-stok.png)) |
+| Jumlah pesanan yang dipakai draf | Tercadang, lepas lagi setelah draf dihapus |
+| Kirim 10 pcs | Disetujui, stok 18 ke 8 |
+| Faktur Rp 500.000 untuk pesanan Rp 450.000 | Ditolak ([gambar](screenshots-ultimate/75-faktur-melebihi-total-ditolak.png)) |
+| Faktur Rp 180.000 dengan tagihan otomatis, lalu ajukan | INV-S/2026/12/0001, tagihan PAY-S/2026/12/0001, lalu Dibayar ([gambar](screenshots-ultimate/79-faktur-dibayar.png)) |
+| Bayar Rp 50.000 pada faktur yang sudah lunas | Ditolak ([gambar](screenshots-ultimate/80-bayar-lebih-ditolak.png)) |
+| Hapus faktur yang sudah dibayar | Ditolak |
+| Retur 12 pcs dari kiriman 10 pcs | Ditolak ([gambar](screenshots-ultimate/82-retur-jual-melebihi-ditolak.png)) |
+| Retur 2 pcs, ajukan | RTN/2026/12/0001 Disetujui, stok 8 ke 10 ([gambar](screenshots-ultimate/83-retur-jual-disetujui.png)) |
+| Riwayat Stok | Kirim dan retur tercatat dengan saldo yang benar ([gambar](screenshots-ultimate/84-riwayat-stok-penjualan.png)) |
+
+Belum diuji: penawaran penjualan, negosiasi dan penolakan pelanggan, kirim ulang ke pelanggan dan tautan pembayaran (sengaja tidak, supaya tidak ada pesan keluar), nota kredit atau pengembalian uang untuk retur pada faktur lunas, pajak (saklarnya terkunci), multi pembayaran, dan jurnal akuntansi dari penjualan.
+
+## 8. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia, bilah sisi diciutkan.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -252,6 +295,7 @@ Belum diuji: RFQ, penawaran pemasok, mengubah permintaan menjadi pesanan, perenc
 - Catatan bahan UJI Beras: limbah 0,1 kg (**ADJ/2026/12/0001**) dan hitung fisik ke 9 kg (**ADJ/2026/12/0002**).
 - Stok opname **STK/2026/12/0001**: UJI Kopi Susu dari 19 menjadi 18 pcs.
 - Pemasok **UJI Pemasok Beras**, pesanan **PO/2026/12/0001**, penerimaan **GR/2026/12/0001**, faktur **INV-P/2026/12/0001**, pembayaran **PAY-P/2026/12/0001** (ditandai dibayar, Transfer Bank), retur **RTN-P/2026/12/0001** (1 kg), permintaan **PR/2026/12/0001** (Draf). Stok UJI Beras sekarang 13 kg.
+- Pelanggan **UJI Pelanggan Toko**, pesanan **SO/2026/12/0001** (25 pcs; 10 dikirim, Rp 180.000 ditagih), surat jalan **DO/2026/12/0001** (disetujui, 10 pcs), faktur **INV-S/2026/12/0001**, pembayaran **PAY-S/2026/12/0001** (ditandai diterima, tanpa metode), retur **RTN/2026/12/0001** (2 pcs). Stok UJI Kopi Susu sekarang 10 pcs.
 - **Pengaturan yang saya ubah:** Mode Mesin Kasir "Kasir 1" dari kosong menjadi "Ritel dan Restoran"; **Mode Restoran** di Konfigurasi POS dinyalakan (bawaan mati).
 
-Semua pembayaran hanya catatan di aplikasi uji. Tidak ada yang dihapus.
+Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
