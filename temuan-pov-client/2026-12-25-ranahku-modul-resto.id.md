@@ -190,3 +190,21 @@ Screenshot tidak ada untuk: cek paket, pembuatan stasiun dapur, aktivasi resep, 
 ## 6. Cek setelah tes dihentikan
 
 Tes dihentikan 25 Desember sekitar 00.57 WIB saat saya membuka denah di terminal POS, langkah yang tidak mengubah data. Pukul 11.36 WIB sesi login sudah habis, jadi daftar pesanan belum bisa dibuka. Dari halaman QR, meja 001 masih menampilkan ORD/2026/12/0002 berisi 1x Nasi Goreng, sama seperti sebelumnya. Meja lain belum dicek.
+
+## Catatan perbaikan (Claude, 2026-12-25)
+
+Kode sudah di-commit, **belum di-push dan belum di-deploy**, jadi uji ulang setelah deploy. "Selesai" berarti sudah dikoding; hanya sebagian yang punya tes otomatis, dan belum ada yang dicoba lagi lewat peramban.
+
+| Temuan | Status | Keterangan |
+| --- | --- | --- |
+| K1 | 🟢 Selesai | Tidak muncul lagi pada uji ulang Ultimate setelah Mode Restoran menyala; Mode Restoran kini menyala bawaan. `4936145a` |
+| T1, T2, T3 | 🟢 Selesai | Diskon dibatasi, satuan resep diperiksa, pembatalan minta alasan. `f046f9a0`, `81fe48b4`, `d6420248` |
+| T4, T5, S5 | 🟢 Selesai | Menu tamu hanya barang jual berharga, teks tampil tanpa login, makanan habis bertanda dan keranjang tidak hilang. `c29e7e99`, `f3fe6ce4` |
+| S1, S2 | 🟢 Selesai | Dipastikan beres pada uji ulang Ultimate. |
+| S3 | 🟢 Selesai | Barang tanpa harga jual ditolak di kasir. `c29e7e99` |
+| S4 | 🟢 Selesai | Kolom biaya per unit tersedia pada stok masuk. |
+| Rendah: tombol, alasan tolak, pratinjau minus, label | 🟢 Selesai | `c29e7e99`, `f3fe6ce4` |
+| Rendah: minuman beralkohol | 🟢 Selesai | Restoran bisa menulis catatan sendiri untuk tamu di Konfigurasi Restoran; tidak ada batas usia otomatis. |
+| Rendah: pesanan terbuka terlihat lewat link meja | 🟡 Dibiarkan | Bawaan cara kerja QR per meja: semua tamu di meja itu berbagi satu pesanan. |
+| Rendah: halaman login kosong setelah keluar | 🟡 Dibiarkan | Penyebabnya tidak ditemukan dari kode. |
+| Rendah: Mulai Cepat Jenis Pesanan 0/3 | 🟡 Dibiarkan | Belum ditelusuri. |

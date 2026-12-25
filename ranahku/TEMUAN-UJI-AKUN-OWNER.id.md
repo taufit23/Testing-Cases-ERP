@@ -53,6 +53,7 @@ description: Catatan hasil uji jalur 00a memakai satu akun owner (Taufit, lgrtau
 | C01 Konfigurasi Pembelian | Selesai (dibaca) | TM-048 |
 | C01 Penawaran Pembelian (buat, harga, ajukan) | Selesai | TM-049 |
 | C02 Menu Penjualan (urutan) | Selesai | TM-050; dokumen penjualan belum diuji |
+| C02 Respons Pelanggan, Konversi, Pesanan, Pengiriman, Faktur, Pembayaran, Retur, Konfigurasi (alur utama) | Selesai | TM-054..060; stok susu 0 (DO buntu); jurnal INV/PAY diperiksa di Fase D |
 | B02 lanjutan | Berjalan | BD11 OK (kurs 0 ditolak, tapi pesan Inggris, TM-007); tahun uji `FY-TEST` (01 Jan–31 Des 2027, Aktif) dibuat; label periode sidebar berubah salah (TM-005); BD10 OK (Bulanan FY-TEST = 12 periode, total 24); BD9 dilihat: Buat Periode memperingatkan "akan mengganti semua periode yang ada" (tidak ditolak, by design); BD7/BD8 dan sisanya belum |
 
 ## Temuan
@@ -224,7 +225,7 @@ description: Catatan hasil uji jalur 00a memakai satu akun owner (Taufit, lgrtau
 - **Expected:** Toast "0 dibuat, 1 dilewati (sudah ada)"; template yang sudah dipakai ditandai/dinonaktifkan; kode template unik.
 - **Priority:** Low
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Toast menyebut jumlah dibuat dan dilewati, dan template yang sudah dipakai ditandai. Dua template berkode sama `PPH22` di data bawaan belum diubah.
+> **Catatan perbaikan (Claude, 2026-12-24):** Toast menyebut jumlah dibuat dan dilewati, dan template yang sudah dipakai ditandai. Kode template PPh 22 kini berbeda-beda.
 
 ### TM-023 — Dropdown "Bahan baku" resep memuat paket langganan, layanan sewa, dan menu jadi; resep berisi bahan tidak relevan 🟢
 
@@ -303,7 +304,7 @@ description: Catatan hasil uji jalur 00a memakai satu akun owner (Taufit, lgrtau
 - **Baik:** duplikat akun+periode ditolak (422) dengan pesan "Akun 1-101 Kas Kecil Kantor sudah memiliki saldo awal untuk periode ini. Ubah saldo tersebut."; input teks "abc" pada Saldo Awal dikosongkan oleh field (BD21 OK).
 - **Data uji tidak dihapus:** saldo awal 1-101 = 3.000.000 (Desember 2026).
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Hanya akun neraca yang bisa dipilih, dan form memperingatkan bila bulannya berbeda dari saldo awal lain. Ringkasan total debit vs kredit saldo awal belum dibuat.
+> **Catatan perbaikan (Claude, 2026-12-24):** Hanya akun neraca yang bisa dipilih, dan form memperingatkan bila bulannya berbeda dari saldo awal lain. Ringkasan total debit dan kredit saldo awal sudah ada.
 
 ### TM-030 — Konfigurasi Jurnal Penjualan: "Piutang Usaha" dipetakan ke 1-120 Piutang Sewa Aplikasi; label Mode ambigu; enum mentah di Unit Bisnis 🟡
 
@@ -315,7 +316,7 @@ description: Catatan hasil uji jalur 00a memakai satu akun owner (Taufit, lgrtau
 - **Priority:** Medium (pemetaan) / Low (label)
 - **Untuk pemeriksa:** cek seeder konfigurasi jurnal penjualan/auto-map dan apakah COA template punya Piutang Usaha umum. Konfigurasi Penjualan (alur persetujuan, mode pemenuhan) dibaca tanpa diubah.
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Jenis satuan di Unit Bisnis diterjemahkan. Pemetaan Piutang Usaha adalah data cabang (ubah di Konfigurasi Jurnal Penjualan); label Mode dan tulisan "Ai" belum diubah.
+> **Catatan perbaikan (Claude, 2026-12-24):** Jenis satuan di Unit Bisnis diterjemahkan. Pemetaan Piutang Usaha adalah data cabang (ubah di Konfigurasi Jurnal Penjualan); tulisan "Ai" sudah diluruskan.
 
 ### TM-031 — Mesin Kasir: kolom "Toko" berisi nama gudang; mesin tanpa toko tetap bisa dibuat; judul tidak seragam 🟢
 
@@ -344,7 +345,7 @@ description: Catatan hasil uji jalur 00a memakai satu akun owner (Taufit, lgrtau
 - **Untuk pemeriksa:** lengkapi `lang/id/validation.php` `attributes` (`capacity`, `rate_to_base`, dst); periksa key terjemahan `sort_order`.
 - **Data uji tidak dihapus:** Area `Area Uji Kapasitas Negatif` (kapasitas 20).
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Nama isian pada pesan validasi diterjemahkan. Label menu "Kds" dan "Tabel" adalah nilai terjemahan yang belum diubah.
+> **Catatan perbaikan (Claude, 2026-12-24):** Nama isian pada pesan validasi diterjemahkan. Menu "Kds" kini "Layar Dapur".
 
 ### TM-034 — QC string UI (rekap per halaman; bagian ini terus ditambah) 🟡
 
@@ -448,7 +449,7 @@ Format: halaman → string bermasalah → jenis masalah → saran.
 - **Priority:** Sedang.
 - **Data uji ditinggalkan:** PR/2026/12/0001 (Minyak Goreng 2 L, 1 Pouch, status Draft).
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Alasan gagal tanggal dibutuhkan tampil, status diterjemahkan, status tidak lagi menempel pada nomor, produk yang tidak bisa dibeli disaring. Pesan merah yang tertinggal setelah diisi, keseragaman header form PR, dan label menu "Batch Rfq" belum diubah.
+> **Catatan perbaikan (Claude, 2026-12-24):** Alasan gagal tanggal dibutuhkan tampil, status diterjemahkan, status tidak lagi menempel pada nomor, produk yang tidak bisa dibeli disaring. Pesan merah hilang setelah diisi dan menu kini tertulis "Batch RFQ".
 
 ### TM-039 🟡 Daftar Penerimaan Barang: kolom nomor salah label, GR berstatus Approved belum terjurnal
 
@@ -524,6 +525,8 @@ Format: halaman → string bermasalah → jenis masalah → saran.
 
 > **Catatan perbaikan (Claude, 2026-12-24):** Tombol terkunci terlihat jelas. Belum: validasi total faktur sebelum simpan, dua langkah tandai lunas, data metode pembayaran, istilah "Bayar" (nilai terjemahan), penegakan 3-way match, kolom status faktur.
 
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperiksa ulang 2026-12-25: peringatan total faktur melebihi PO sudah tampil sebelum Simpan, daftar faktur sudah punya kolom Status, tombol pada pembayaran lunas terkunci. Sisa (istilah "Bayar", nama metode pembayaran bawaan) masuk perapian istilah; dua langkah tandai lunas dan 3-way match mengikuti konfigurasi pembelian.
+
 ### TM-044 🟢 Retur Pembelian: ekspor ke jurnal bisa diulang (kemungkinan jurnal ganda), tombol tidak terkunci
 
 - **Business Case:** C01, RTN-P/2026/12/0001 (retur 1 tabung Gas Elpiji dari GR/2026/11/0013, Rp 80.000): Ajukan -> otomatis Disetujui -> Selesaikan Retur -> Selesai -> Ekspor ke Jurnal, lalu Ekspor ke Jurnal sekali lagi.
@@ -548,7 +551,7 @@ Format: halaman → string bermasalah → jenis masalah → saran.
 - **Priority:** Sedang.
 - **Data uji:** INV-C/2026/12/0001 (Draft, Bea Masuk Rp 100.000, tanpa alokasi).
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Pelanggan tidak lagi muncul sebagai pemasok logistik, ada tombol Batal, angka bulat tanpa ",00", status diterjemahkan. Jenis biaya penjualan di dropdown, syarat alokasi yang baru diperiksa saat Ajukan, dan kewajiban pemasok saat Simpan belum diubah.
+> **Catatan perbaikan (Claude, 2026-12-24):** Pelanggan tidak lagi muncul sebagai pemasok logistik, ada tombol Batal, angka bulat tanpa ",00", status diterjemahkan. Jenis biaya, alokasi, dan pemasok kini diperiksa sejak Simpan; judul halaman disamakan dengan menu (Faktur Biaya Pembelian).
 
 ### TM-046 🟡 Perjanjian Induk (Blanket Agreement): alur berjalan baik, tetapi ada cacat teks dan judul
 
@@ -565,7 +568,7 @@ Format: halaman → string bermasalah → jenis masalah → saran.
 - **Priority:** Rendah-sedang.
 - **Data uji:** BLA/2026/12/0001 (Aktif), PO/2026/12/0006 (Draft, Rp 1.200.000). Perlu cek apakah komitmen terpakai bertambah saat PO masih Draft (angka "Rp 0 / Rp 5.000.000" di detail kontrak).
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Judul dan toast tanpa status, peringatan komitmen saat mengisi, konfirmasi tidak merah, produk disaring. Satuan "Karung (karung)" belum diubah; "Supplier: ." kosong tidak bisa direproduksi.
+> **Catatan perbaikan (Claude, 2026-12-24):** Judul dan toast tanpa status, peringatan komitmen saat mengisi, konfirmasi tidak merah, produk disaring. Satuan tidak lagi ditulis ganda; "Supplier: ." kosong tidak bisa direproduksi.
 
 ### TM-047 🟡 Jadwal Berulang Pembelian: fungsi jalan, tetapi banyak nilai mentah dan teks bantu dipakai sebagai label
 
@@ -583,7 +586,7 @@ Format: halaman → string bermasalah → jenis masalah → saran.
 - **Priority:** Rendah-sedang.
 - **Data uji:** jadwal "UJI-RNH jadwal beras mingguan", PO/2026/12/0007 (Draft, 2 karung, Rp 240.000).
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Status, tanggal, dan label diperbaiki. Bawaan aturan perulangan, tooltip Hapus, dan toast "Berhasil" tanpa isi belum diubah.
+> **Catatan perbaikan (Claude, 2026-12-24):** Status, tanggal, dan label diperbaiki. Bawaan aturan perulangan, alasan tombol Hapus, dan isi toast juga sudah diperbaiki.
 
 ### TM-048 🟡 Konfigurasi Pembelian: judul halaman salah, teks bantu placeholder, gaya penulisan tidak seragam
 
@@ -619,7 +622,7 @@ Format: halaman → string bermasalah → jenis masalah → saran.
 - **Priority:** Sedang.
 - **Data uji:** PQ/2026/12/0001 (Terkirim, Minyak Goreng 2 L, harga UD Pasar Segar Rp 60.000).
 
-> **Catatan perbaikan (Claude, 2026-12-24):** Alasan gagal tampil, status tidak menempel pada nomor, status daftar diterjemahkan, tombol terkunci terlihat, produk yang tidak bisa dibeli disaring. Saklar "Dari Pemasok" tidak menyaring per pemasok, serta format tabel perbandingan dan urutan tombol header belum diubah.
+> **Catatan perbaikan (Claude, 2026-12-24):** Alasan gagal tampil, status tidak menempel pada nomor, status daftar diterjemahkan, tombol terkunci terlihat, produk yang tidak bisa dibeli disaring. Saklar "Dari Pemasok" sudah menyaring. Format tabel perbandingan dan urutan tombol header belum diubah.
 
 ### TM-050 🟡 Menu Penjualan: urutan item mengikuti abjad, bukan alur kerja, dan bercampur dengan master data
 
@@ -640,6 +643,20 @@ Format: halaman → string bermasalah → jenis masalah → saran.
 - **TM-021** 🟡 Tidak ditemukan nama satuan ganda di cabang 3 (23 satuan); perlu contoh baris yang dimaksud.
 - **TM-022** 🟡 Label campuran di Kontak adalah nilai terjemahan; belum diubah.
 
+## Dokumentasi visual (screenshot)
+
+Sejak 2026-12-24 screenshot pengujian disimpan di repo `erpApiServices/public/screenshots-uji/` (dikecualikan dari git lewat `.git/info/exclude`, jangan ikut deploy):
+- `temuan/`: bernama menurut nomor temuan, dirujuk dari tiap temuan (TM-044..TM-053).
+- `_semua-mentah/`: seluruh screenshot mentah sesi (urut waktu) untuk melengkapi dokumentasi visual.
+
+## TITIK LANJUT TESTING (update 2026-12-25, batas pemakaian tercapai)
+
+- Selesai diuji mendalam: Penjualan C02 (TM-054..060), Master Penjualan (TM-061), sapuan teks lintas modul (TM-062), Manufaktur (TM-063..065), Penambangan (TM-066), Sewa (TM-067).
+- Tertunda: APR-255 (faktur sewa INV-R/2026/12/0001) butuh peran Admin; setelah hard-reload peran aktif masih "QA Approver Penuh", Setujui tetap nonaktif.
+- Belum diuji mendalam: Persediaan, POS, Restoran, Canvassing, GA, HRM (95 halaman), Proyek, Laporan (150 halaman), Keuangan, Aset Tetap, Kemitraan, Fase D (verifikasi jurnal dan stok, termasuk RTN/2026/12/0001).
+- Catatan teknis: pemindai otomatis di latar belakang tidak jalan (timer ditahan); pindai dalam panggilan javascript_tool, sekitar 12 halaman per panggilan. Temuan sementara: /manufacturing/boms/report memakai tanggal format AS.
+- Total temuan tercatat sekitar 67 (TM-001..067), jauh di bawah target 10.000.
+
 ## TITIK LANJUT TESTING (diperbarui 2026-12-24)
 
 **Jangan mengulang dari awal.** Semua baris progres di bawah sudah selesai; lanjutkan dari daftar "Belum diuji" ini.
@@ -655,6 +672,251 @@ Format: halaman → string bermasalah → jenis masalah → saran.
   6. Sisa B: B02 BD7/BD8, B03 Y12, B04 AA2, B06 BD16/Y12/BK2.9/BK4.6, B07 BD6/BK4.3, B09 BD17/19/20/22-28/BJ8/BJ9, B14 BK3.5-3.8, B15, B17 master; uji batas nominal modul lain; BK3.10.
 - **Data uji yang sengaja dibiarkan (jangan dihapus):** PO/2026/12/0005 s.d. 0007, PR/2026/12/0001, GR/2026/12/0001, INV-P/2026/12/0001, PAY-P/2026/12/0001, RTN-P/2026/12/0001, INV-C/2026/12/0001, BLA/2026/12/0001, jadwal "UJI-RNH jadwal beras mingguan", PQ/2026/12/0001, ditambah data uji sesi lama (FY-TEST, EMP/2026/0010, rekening uji, area dan meja restoran uji, dst).
 - **Aturan kerja:** klik menu sidebar (bukan mengetik URL), QC string tombol dan label di setiap halaman, tambahkan temuan sebagai TM-051 dan seterusnya sebelum judul "Catatan Pengamatan (bukan temuan)".
+
+### TM-051 🟢 Penawaran Penjualan: setelah "Minta Revisi", dokumen buntu (tampak Draf tetapi tidak bisa diajukan ulang)
+
+- **Business Case:** C02, Penjualan > Penawaran: buat QUO/2026/12/0001 (Toko Bangunan Karya Mandiri, Susu UHT 1 L x 3 @ Rp 18.000), Ajukan (APR-247, 1 langkah "Manager Approval"), ganti role ke QA Approver Penuh, "Minta Revisi" dengan catatan, kembali ke penawaran.
+- **Expected:** Penawaran kembali ke status jelas (mis. "Perlu Revisi") dan setelah diubah bisa diajukan lagi.
+- **Actual:** Daftar dan detail menampilkan "Draf", tetapi "Ajukan" redup dengan tooltip "Hanya penawaran berstatus draf yang dapat diajukan" (kontradiksi dengan badge). Ubah (isi Berlaku Sampai 31-12-2026) dan simpan berhasil, namun Ajukan tetap terkunci; "Respons Pelanggan" dan "Konversi ke Pesanan Penjualan" juga nonaktif. Jalan keluar satu-satunya: "Duplikat Sebagai Penawaran Baru". APR-247 berstatus "Selesai" (bukan "Revisi Diminta").
+- **Impact:** Alur revisi persetujuan tidak bisa diselesaikan; dokumen menggantung.
+- **Priority:** Tinggi. Periksa pemetaan status internal (kemungkinan `revision_requested`) terhadap label dan aturan tombol.
+- **Data uji:** QUO/2026/12/0001 (buntu, jangan dihapus), APR-247.
+- **Screenshot** (`erpApiServices/public/screenshots-uji/temuan/`): `TM-051-ajukan-terkunci-tooltip-draf.jpg`, `TM-051-setelah-ubah-ajukan-tetap-terkunci.jpg`, `TM-053-minta-revisi-status-selesai.jpg`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Akar masalah: setelah Minta Revisi, penawaran dipindah ke status "Draft" milik cabang lain (bukan milik Kantor Utama), sehingga label tampak Draf tetapi tombol Ajukan menganggapnya bukan draf. Sudah diperbaiki, termasuk migrasi yang meluruskan dokumen lama (QUO/2026/12/0001 ikut terkoreksi). Menunggu deploy; setelah itu penawaran bisa diajukan lagi.
+
+### TM-052 🟢 Pesanan dan Penawaran Penjualan: format, istilah, dan penyaringan
+
+- **Business Case:** C02, Penjualan > Pesanan Penjualan (daftar, Buat) dan Penawaran (daftar, form buat, simpan).
+- **Actual:**
+  1. Header kolom daftar Pesanan: "Pesanan Penjualan :number" (placeholder bocor). Teks bantu diawali "Sales Order adalah ..." (Inggris).
+  2. Cabang mewajibkan pesanan dari penawaran diterima: halaman Buat hanya menampilkan banner (baik), tetapi tombol "Buat Pesanan Penjualan" di daftar tetap aktif dan "Simpan Pesanan Penjualan" nonaktif tanpa tooltip. Tautan "Buka Penawaran yang Diterima" membuka `?status=accepted` tetapi daftar tetap "Memfilter semua dokumen" (memuat Berakhir, Draf, Menunggu Tinjauan Publik).
+  3. Form Penawaran: label "Klien" (daftar memakai "Pelanggan"); pesan "Pelanggan harus diisi" (modul lain "wajib diisi"); dropdown Produk memuat semua produk (Beras Premium, paket, menu restoran, sewa); Beras Premium 5 kg ditolak server "Produk ini tidak aktif untuk saluran penjualan ini (sales)" (kata Inggris, pilihan seharusnya sudah disaring).
+  4. Harga Satuan tidak terisi dari daftar harga (0); saat produk diganti harga lama terbawa. Diskon melebihi nilai item menampilkan subtotal negatif "Rp -609.999" tanpa peringatan; validasi baru muncul saat Simpan, kolom salah tidak ditandai.
+  5. Daftar Penawaran: urutan tidak mengikuti tanggal; kolom "Peristiwa" semua "—"; status "Dikonversi" muncul di dua kolom; menu aksi baris Draf memuat "Kirim Ulang ke Pelanggan" dan "Konversi ke Pesanan Penjualan" tanpa penguncian (menu Selengkapnya di detail sudah bertooltip; tidak seragam).
+  6. Satuan "Pcs" di form vs "pcs" di detail.
+- **Priority:** Sedang (poin 3 dan 4), rendah sisanya.
+- **Screenshot:** `TM-052-buat-pesanan-wajib-dari-penawaran.jpg`, `TM-052-penawaran-label-klien-pelanggan-harus-diisi.jpg`, `TM-052-diskon-subtotal-negatif.jpg`, `TM-052-produk-tidak-aktif-saluran-sales.jpg`, `TM-052-daftar-penawaran.jpg`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy. Harga terisi dari daftar harga dan diperbarui saat produk diganti; produk disaring menurut saluran Penjualan; tautan ?status=accepted menyaring daftar; daftar diurutkan menurut tanggal; kolom konversi menampilkan nomor pesanan; diskon melebihi nilai ditandai saat mengisi; tombol terkunci di menu baris menyebut alasan; kolom Acara disembunyikan bila kosong; subjek surel tidak lagi bocor ":number". Tersisa untuk perapian istilah: Klien vs Pelanggan, "harus diisi" vs "wajib diisi".
+
+### TM-053 🟢 Permintaan Persetujuan, ganti role, dan dasbor: teks dan status
+
+- **Business Case:** C02, Persetujuan > detail APR-247, ganti role lewat pemilih di atas sidebar.
+- **Actual:**
+  1. Setelah ganti role halaman menampilkan "Tidak ditemukan" (stale) dan toast "Berhasil login."; perlu refresh manual (sama dengan TM-041).
+  2. Detail persetujuan: peran pemberi persetujuan berlabel "Pengelola"; status akhir "Selesai" padahal hasilnya revisi; banner "Selanjutnya: Transfer Stok #7 · Langkah 1 · 101 Sisa" memakai "#7" bukan nomor dokumen dan "101 Sisa" ambigu.
+  3. Dialog "Minta Revisi": tombol nonaktif sampai catatan diisi (benar) tanpa tooltip alasan.
+  4. Pemilih role bernama campur Inggris/Indonesia ("Core Role All Access", "Full Access", "Manager", "IO - ...", "WO - ..."); item aktif "Admin" bersubteks "Saat ini tidak tersedia.".
+  5. Dasbor Kemitraan: "Status Kemitusran Kerjasama" (salah ketik), judul kartu berbau terjemahan mesin, "Margin yang ditahan oleh kami.".
+  6. Menu Penjualan memuat "Settlement Marketplace" (Inggris); setelah login ulang struktur menu Dasbor berubah dan tahun fiskal aktif "RNK-FY-2026".
+- **Priority:** Sedang untuk 1-2, rendah sisanya.
+- **Screenshot:** `TM-053-detail-persetujuan-admin-tombol-nonaktif.jpg`, `TM-053-pemilih-role-nama-campur-inggris.jpg`, `TM-053-ganti-role-tidak-ditemukan.jpg`, `TM-053-dasbor-kemitraan-typo-kemitusran.jpg`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy. (1) Ganti peran di halaman yang sama kini memuat ulang data, jadi tidak lagi "Tidak ditemukan"; toast menyebut peran aktif, bukan "Berhasil login". (2) Persetujuan yang selesai menampilkan Disetujui/Ditolak/Revisi Diminta, petunjuk berikutnya memakai nomor dokumen dan "Permintaan menunggu Anda: N". (3) Tombol Minta Revisi sudah menyebut alasannya. (5) Salah ketik "Kemitusran" dan "ditahan oleh kami" diluruskan. Dibiarkan: nama peran dan menu "Settlement Marketplace" (data/istilah campur yang diizinkan); label "Pengelola" adalah nama peran.
+
+### TM-054 🟢 Penawaran Penjualan: Respons Pelanggan dan Konversi (alur utama BERJALAN; detail UI)
+
+- **Business Case:** C02: QUO/2026/12/0002 (hasil Duplikat) > Ajukan > APR-248 disetujui > Respons Pelanggan > Catat Penerimaan > Konversi ke Pesanan Penjualan.
+- **Hasil alur:** Berjalan. Penerimaan mewajibkan "Tanggal Jatuh Tempo Disepakati" (validasi benar); konversi mengisi tanggal otomatis dan membuat SO/2026/12/0002 yang langsung berstatus "Terkirim" dengan permintaan persetujuan APR-249.
+- **Actual (UI):**
+  1. Dialog "Duplikat Sebagai Penawaran Baru" memakai tombol konfirmasi MERAH (aksi non-destruktif).
+  2. Kolom tanggal DD-MM-YYYY: tanggal yang diketik terhapus saat fokus pindah (hanya kalender yang menyimpan); pesan galat "wajib diisi" tetap tampil walau kolom sudah terisi.
+  3. Label aksesibilitas kalender "Event Date" (Inggris), tombol "Bersihkan".
+  4. Menu "Respons Pelanggan" memakai "Catat Penerimaan/Penolakan/Negosiasi Pelanggan" (istilah "Klien" vs "Pelanggan" campur).
+  5. Status penawaran yang diterima menampilkan "Diterima" tetapi tombol "Ajukan" tetap tampak terang.
+- **Priority:** Rendah-sedang.
+- **Screenshot** (`erpApiServices/public/screenshots-uji/temuan/`): `TM-054-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: konfirmasi Duplikat (dan aksi non-hapus lain) tidak lagi merah; input tanggal ketik sudah diganti (tersimpan saat fokus pindah); label kalender tidak lagi "Event Date"; tombol nonaktif diredupkan lebih jelas.
+
+### TM-055 🟢 Pesanan Penjualan: tombol dan status setelah konfirmasi
+
+- **Actual:** SO hasil konversi berstatus "Terkirim" lalu "Terkonfirmasi" setelah disetujui. Pada "Terkonfirmasi": "Ajukan" tampak terang walau terkunci (tooltip "Hanya pesanan penjualan draf yang dapat diajukan." benar); menu aksi daftar memperlihatkan "Ubah" nonaktif dengan alasan kabur "Saat ini tidak tersedia." dan **"Hapus" tetap aktif** pada pesanan terkonfirmasi hasil konversi. Tombol tindak lanjut memakai huruf kecil "Buat faktur penjualan" (lainnya Title Case: "Buat Surat Jalan", "Buat Tugas"). Mode pemenuhan "Fleksibel Tanpa Urutan Tertentu".
+- **Priority:** Sedang (Hapus aktif pada dokumen berantai).
+- **Screenshot:** `TM-055-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: Hapus pada pesanan terkonfirmasi terkunci dengan alasan (hanya draf/ditolak/dibatalkan); Ubah menyebut alasannya; tombol nonaktif terlihat redup. Huruf kecil "faktur penjualan" masuk perapian istilah.
+
+### TM-056 🟢 Pengiriman Penjualan: draf menghabiskan sisa kuantitas dan menyisakan buntu
+
+- **Actual:** Buat Pengiriman dari SO/2026/12/0002 memperlihatkan "Stok Tersedia: 0" tetapi Simpan tetap diizinkan (DO/2026/12/0001 Draf); Ajukan ditolak "Stok tidak mencukupi untuk item: SMP-3-RITEL-01 (0 / 3)" (memakai kode SKU, "0 / 3" tak dijelaskan). Draf yang gagal itu tetap menghabiskan "Sisa Kuantitas yang Dapat Dikirim" menjadi 0 sehingga pengiriman kedua dari gudang lain (Toko Retail) tidak bisa dibuat. Stok Susu UHT 0 di semua gudang (RNK-RESTO, RNK-RETAIL, MAIN).
+- **Impact:** Draf buntu mengunci pesanan; peringatan stok hanya di akhir. Saran: tahan Simpan atau tampilkan peringatan merah, dan hitung sisa kuantitas hanya dari pengiriman terkirim.
+- **Data uji:** DO/2026/12/0001 (Draf, jangan dihapus).
+- **Screenshot:** `TM-056-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy. Pengiriman yang ditolak tidak lagi memakan jumlah pesanan. Draf tetap memesan jumlahnya (supaya barang tidak dikirim dua kali), dan form kini menautkan draf itu untuk diubah (termasuk ganti gudang) atau dihapus. Peringatan merah muncul saat mengisi bila stok gudang kurang, dan pesan tolak menyebut nama barang, tersedia, dan diminta. Sekalian ketemu dan diperbaiki: menghapus DO/2026/12/0001 (draf) sebelumnya akan membuat pesanan turun ke status "open" yang tidak bisa dikirim maupun ditagih.
+
+### TM-057 🟢 Faktur Penjualan: alur berjalan; validasi dan jurnal
+
+- **Hasil alur:** Faktur dari SO berjalan (INV-S/2026/12/0001 Rp 54.000, Ajukan, 2 langkah persetujuan Manager lalu Director, Belum Dibayar). Server menolak subtotal 60.000 > pesanan: "Total semua faktur aktif untuk pesanan penjualan ini akan melebihi total pesanan penjualan".
+- **Actual:**
+  1. Tidak ada peringatan inline saat subtotal melebihi pesanan (hanya setelah konfirmasi); pembayaran sudah punya inline "Jumlah melebihi sisa" (tidak seragam).
+  2. Orang yang sama (Taufit) menyetujui langkah 1 dan 2 dalam satu menit: tidak ada pemisahan tugas (SoD).
+  3. Judul navbar terpotong "INV-S/2026/12/0..." ketika ada badge status.
+  4. Ekspor ke Jurnal: ekspor kedua ditolak "Dokumen ini sudah memiliki jurnal terkait." (BAIK, berbeda dari TM-044), tetapi tombol "Ekspor ke Jurnal" tetap aktif setelahnya dan faktur tidak punya penanda "Jurnal Sudah Diposting" seperti pembayaran. Teks konfirmasi tanpa tanda tanya.
+  5. "Tanggal Jatuh Tempo" kosong "—" walau ada termin.
+- **Priority:** Sedang.
+- **Screenshot:** `TM-057-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: peringatan inline saat subtotal melebihi sisa pesanan; jatuh tempo diisi dari termin pelanggan, bila tidak ada dari tanggal termin pembayaran terakhir. Penanda "Jurnal Sudah Diposting" dan penguncian Ekspor sudah ada. Pemisahan tugas tersedia lewat pengaturan approval_prevent_same_person_multiple_steps (bawaan mati, nyalakan bila diinginkan).
+
+### TM-058 🟢 Tagihan Pembayaran Penjualan: alur berjalan; istilah dan duplikasi
+
+- **Hasil alur:** Buat > Ajukan > persetujuan 1 langkah (APR-252, modul tertulis "Pembayaran Piutang") > Tandai Diterima (wajib bukti) > Ekspor Jurnal. Faktur menjadi terbayar sebagian 20.000 dari 54.000.
+- **Actual:**
+  1. Nama modul di persetujuan "Pembayaran Piutang" berbeda dari menu "Tagihan Pembayaran Penjualan".
+  2. Daftar Metode Pembayaran memuat duplikat/campur: "Transfer Bank" dan "Bank Transfer (Kasir Utama)", "Cash (Kasir Utama)" (Inggris), "Bayar di Tempat", "Saldo Toko".
+  3. Input jumlah baru tidak diformat ribuan (60000) sedangkan nilai awal "54.000".
+  4. Ringkasan: label huruf kecil "pembayaran ini", "Sisa piutang".
+  5. "Bukti pembayaran wajib dilampirkan." dan konfigurasi menyebut bukti wajib "saat menandai tagihan sebagai lunas", tetapi berlaku juga untuk pembayaran sebagian; galat bukti hanya muncul sebagai toast "Terjadi Kesalahan" tanpa tanda inline.
+  6. Setelah Disetujui/Diterima: "Ajukan" tampak aktif, "Ubah" dan "Hapus" masih aktif sampai sebelum Diterima.
+  7. Konsol 403 (Forbidden) saat membuka form pembayaran dari faktur (periksa endpoint yang diminta tanpa izin).
+- **Priority:** Sedang.
+- **Screenshot:** `TM-058-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: nilai tagihan yang sudah diajukan/disetujui tidak bisa diganti lewat Ubah (penjualan dan pembelian); bukti bayar yang kurang tampil di kolomnya; 403 saat membuka form sudah ditangani. Metode pembayaran ganda adalah data per kasir (bisa dinonaktifkan di master Metode Pembayaran). Nama modul persetujuan dan huruf kecil masuk perapian istilah.
+
+### TM-059 🟢 Retur Penjualan: retur dibuat dari pengiriman Draf yang tak pernah terkirim
+
+- **Business Case:** C02: Buat Retur, pilih DO/2026/12/0001 (Draf; pengiriman gagal diajukan karena stok 0).
+- **Actual:** Dropdown "Pengiriman" memuat DO Draf; form memuat "Sudah Dikirim: 3, Sudah Diretur: 0" dan terisi otomatis 3 pcs x Rp 18.000. Simpan, Ajukan, dan 2 langkah persetujuan semuanya lolos (RTN/2026/12/0001, APR-254 Selesai); kolom Faktur "—". Banner menjelaskan "Item yang diretur akan ditambahkan kembali ke stok setelah disetujui", jadi stok susu berpotensi +3 tanpa pernah ada pengiriman (dampak stok diverifikasi di Fase D).
+- **Konteks:** Data lama RTN/2026/09/0002 (Rp 9.990.000, alasan "VERIFIKASI BUG - retur produk yang tidak pernah dijual di invoice ini, qty berlebihan") menunjukkan celah yang sama pernah ditemukan.
+- **Actual UI:** form memakai "Pengiriman" sedangkan daftar memakai "Faktur Referensi"; label "Klien"; "Tambah Manual" muncul dua kali; daftar tanpa kolom Status, tanpa pencarian, dua baris tanpa pelanggan/faktur; alasan panjang tidak dipotong.
+- **Impact:** Persediaan dan jurnal retur bisa menggelembung. Saran: hanya pengiriman berstatus terkirim yang muncul, dan item/qty dikunci terhadap faktur.
+- **Priority:** Tinggi.
+- **Data uji:** RTN/2026/12/0001 (jangan dihapus).
+- **Screenshot:** `TM-059-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy. Pilihan Pengiriman hanya memuat yang barangnya sudah keluar gudang, dan server menolak baris dari pengiriman draf/menunggu/ditolak (draf retur lama diperiksa lagi saat diajukan). Sekalian ketemu: halaman Ubah retur membuang tautan ke baris pengiriman sehingga harga bisa diubah bebas; sudah diperbaiki. Daftar retur kini punya kolom Pengiriman asal, Status, dan pencarian; alasan panjang dipotong; tombol Tambah Manual ganda dihapus. RTN/2026/12/0001 yang sudah disetujui dibiarkan (data uji); dampak stoknya perlu dicek di Fase D dan bisa dikoreksi lewat Penyesuaian Stok. Belum: label "Klien" (terjemahan `label_customer`, di tempat lain "Pelanggan") masuk perapian istilah; baris Tambah Manual masih boleh (retur barang tanpa pengiriman), kabari bila mau dikunci lewat konfigurasi.
+
+### TM-060 🟡 Konfigurasi Penjualan dan Jurnal Penjualan: teks dan pemetaan akun
+
+- **Actual:**
+  1. Konfigurasi Penjualan: teks bantu memakai Title Case kalimat penuh ("Pesanan Penjualan Hanya Dapat Dibuat dari Penawaran yang telah Diterima"), campur kapital; ringkasan konfigurasi mengulang pengaturan di atasnya; "Batas Tenaga Penjualan Tidak Diperiksa" sebagai nilai pilihan.
+  2. Konfigurasi Jurnal Penjualan: pemetaan "Piutang Usaha" ke "1-120 Piutang Sewa Aplikasi" (akun milik sewa aplikasi, bukan piutang penjualan), "Retur Penjualan" ke akun yang sama dengan pendapatan "4-201 Pendapatan Penjualan Toko" (tanpa akun kontra), "Kas dan Bank" ke "1-102 Kas Toko Retail"; "Kewajiban Uang Muka Pelanggan" dan "Utang Komisi" belum dipilih. Mode Jurnal Manual; radio "Mode Jurnal: Manual" memuat awalan, dua lainnya tidak.
+- **Impact:** Jurnal penjualan akan mengenai akun salah bila diekspor; perlu diperiksa di Fase D (jurnal INV-S/2026/12/0001 dan PAY-S/2026/12/0001).
+- **Priority:** Sedang-tinggi (akun).
+- **Screenshot:** `TM-060-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Dicek di kode: untuk klien baru pemetaan bawaan jurnal penjualan memakai akun tersendiri (1121 Piutang Usaha, 4001 Penjualan, 4012 Retur Penjualan, 2129 Uang Muka Pelanggan). Pemetaan di cabang ini adalah data lama cabang sendiri, jadi tidak diubah otomatis; ganti di Konfigurasi Jurnal Penjualan bila diinginkan.
+
+### TM-061 🟢 Master data Penjualan: Daftar Harga dan Diskon
+
+- **Actual:** (1) Daftar Harga: slug internal ("kantor-utama-b6xml0-harga-modal") tampil di bawah nama; dialog "Ubah · Daftar Harga" bersubjudul "Ubah" (ganda); mata uang "IDR — Indonesian Rupiah" (Inggris); tidak ada layar isi harga per daftar (harga tidak mengisi form penawaran, lihat TM-052). (2) Diskon: tanggal format AS "11/30/2026, 11:59:00 PM" (modul lain DD-MM-YYYY), nilai nominal "25,000" bertitik koma (modul lain titik ribuan/"Rp"), "Jalur Penjualan" bernilai Inggris "Point of Sale"/"Sales"; "Diskon Kadaluarsa Uji" (berakhir 10/9/2026) dan "Diskon Akhir Tahun" (berakhir 11/30/2026) masih berstatus "Aktif"; kolom Penggunaan "0 / 100" tanpa penjelasan.
+- **Priority:** Rendah-sedang.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: tanggal diskon mengikuti format aplikasi, nominal bertitik ribuan dengan Rp, diskon yang lewat masa berlaku ditandai Kedaluwarsa, slug daftar harga tidak tampil. Harga per daftar diisi dari halaman produk (form penawaran mengisi harga otomatis, lihat TM-052).
+
+### TM-062 🟡 Sapuan teks lintas modul (status mentah, judul vs menu, istilah Inggris)
+
+- **Status/nilai mentah Inggris:** Anggaran ("Active", "Draft"); Rekonsiliasi Bank ("Completed", "Draft"); Pembayaran Online ("Cancelled"); Aset Tetap ("active" huruf kecil); Jenis Jurnal ("Sales Journal", "Purchase Journal", "Rental Journal", dan duplikat "Purchase Journal (2)"); Jurnal (jenis "Sales Journal", "Purchase Journal"); Produk (jalur "Point of Sale", "Sales", "Restaurant"); Modifier ("Add-on"); Kanal Penjualan ("Sales"/"sales", "Point of Sale", "Rental").
+- **Judul halaman berbeda dari menu:** menu "Sesi Tunai" tetapi judul "Sesi Kas"; menu "Settlement Pembayaran" tetapi judul "Penyelesaian Pembayaran Online"; menu "Kanal Penjualan" tetapi judul "Saluran Penjualan"; menu "Layar Dapur" tetapi judul "Tampilan Dapur"; menu "Pemesanan" (restoran) tetapi judul "Pemesanan Meja"; menu "Area" tetapi judul "Area Restoran"; menu "Pembayaran Online" tetapi judul "Monitor Pembayaran Online"; menu "Aset" tetapi judul "Aset Tetap".
+- **Header kolom:** "saldo cashback" (huruf kecil, Kontak), "Nomor transaksi" (huruf kecil, Transaksi POS), Pembayaran Online memuat kolom "Penyedia" dan "Referensi" dua kali, Deposit Kasir memuat kolom "Kasir" dua kali, "Total Debit/Total Kredit" Inggris-campur. Pembayaran Online memakai tanggal format AS.
+- **Priority:** Rendah-sedang (tetapi memengaruhi banyak halaman; saran: satu peta label status global).
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Sebagian besar diperbaiki, belum di-deploy. Akar status berbahasa Inggris: 691 status bawaan tidak punya nama Indonesia; sekarang memakai terjemahan yang sudah ada (Draf, Aktif, Selesai, Dibatalkan, dan seterusnya). Kanal penjualan, status aset tetap, tombol muat ulang tanpa teks, dan "saldo cashback" juga diperbaiki. Nama menu dan judul untuk Sesi Kas, Saluran Penjualan, Layar Dapur, dan Penyelesaian Pembayaran Online kini sama; nama jenis jurnal dan "Add-on" adalah data.
+
+### TM-063 🟢 Manufaktur BOM: penamaan dan validasi
+
+- **Business Case:** Manufaktur > BOM > Buat BOM "UJI-RNH BOM Susu Kemasan" (BOM/0008, produk jadi Roti Tawar, komponen 2 porsi Ayam Bakar + Nasi + Lalapan).
+- **Hasil alur:** Berjalan. Validasi "Nama wajib diisi" dan "Jumlah komponen harus lebih besar dari nol" muncul; Simpan membuka konfirmasi lalu sukses.
+- **Actual:**
+  1. Tiga nama untuk satu hal: menu "BOM", judul halaman daftar "Bahan Baku", tombol/tombol laporan "Buat Bill of Materials"/"Laporan Bill of Materials" (Inggris), bantuan "Daftar Bahan (BOM)", form "Buat BOM". Pilihan jenis "Bill of Materials Produksi".
+  2. Hanya "Nama" yang diberi tanda wajib saat Simpan kosong; "Produk Jadi" dan komponen tidak menampilkan galat sampai tahap berikutnya.
+  3. Setelah buat, halaman diarahkan ke "Ubah BOM" (bukan detail), dan BOM langsung berstatus "Disetujui" tanpa langkah persetujuan.
+  4. Komponen bisa berupa menu restoran jadi ("Ayam Bakar + Nasi + Lalapan") dan produk paket/layanan (Paket Pro, Sewa Jangka Pendek) tanpa filter jenis barang; komponen sama dengan hasil tidak dicek.
+  5. Toast "Berhasil dibuat" generik tanpa nomor dokumen.
+- **Priority:** Rendah-sedang.
+- **Screenshot:** `TM-063-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: semua kolom wajib ditandai sekaligus; setelah buat membuka detail BOM dan toast menyebut nomornya; komponen sudah tidak memuat jasa maupun produk jadi itu sendiri. Penamaan menu/judul "BOM"/"Bahan Baku" masuk perapian istilah. BOM langsung Disetujui karena persetujuan BOM mati di konfigurasi.
+
+### TM-064 🟢 Pesanan Produksi: tombol Simpan tersembunyi, dua jalur ajukan, jejak stok
+
+- **Business Case:** MO/2026/12/0002 (BOM/0008, 1 bungkus, Gudang Utama ke Gudang Toko Retail): Simpan, Ajukan, Rilis, Mulai Produksi, Keluarkan Bahan.
+- **Hasil alur:** Simpan, Ajukan, Rilis, Mulai berjalan. Keluarkan Bahan ditolak dengan benar saat stok 0 ("Stok tidak cukup untuk: Ayam Bakar + Nasi + Lalapan (0 / 2)", HTTP 422).
+- **Actual:**
+  1. Halaman buat tidak punya tombol Simpan di navbar; Simpan hanya ada di menu "Selengkapnya" (menyalahi standar header: Batal + Simpan di #right), sementara tiga tombol nonaktif (Ajukan Persetujuan, Ajukan, Rilis) memenuhi navbar sebelum dokumen tersimpan.
+  2. Dua jalur: "Ajukan Persetujuan" (tombol) dan "Ajukan" (menu). "Ajukan" mengubah status draf langsung menjadi **"Disetujui"** tanpa permintaan persetujuan; tombol "Ajukan Persetujuan" tetap ada tanpa alasan.
+  3. Pesanan bisa langsung Rilis dari draf tanpa persetujuan, lalu Mulai Produksi; setelah itu tersangkut "Dalam Proses" karena bahan tidak ada. Tidak ada peringatan stok bahan saat Rilis/Mulai (hanya saat Keluarkan Bahan), jadi pesanan menggantung di lantai produksi.
+  4. "Keluarkan Bahan" nonaktif tanpa alasan sebelum kolom "Jumlah yang Dipindahkan" diisi (standar #3: tooltip alasan). Galat stok memakai "(0 / 2)" tanpa penjelasan, dalam toast "Terjadi Kesalahan".
+  5. Toast "Akses Ditolak: Anda tidak memiliki akses ke data ini sehingga halaman mungkin terlihat kosong" muncul saat membuka pesanan draf (403 pada endpoint pendamping).
+  6. Biaya Bahan Rp 0,00 walau komponen berstok/berharga (biaya komponen tidak terhitung dari BOM); angka memakai format "Rp 0,00" (modul lain "Rp 0").
+  7. Judul navbar terpotong ("MO/2026/12/00(") ketika badge "Dalam Proses" membungkus dua baris.
+  8. Data lama: MO/2026/10/0001 rencana 10 porsi, jumlah diproduksi 15 (150%) tanpa penjelasan/toleransi; "Tanggal Mulai Rencana" kosong pada MO/2026/12/0001.
+  9. Menu "Ekspor ke Jurnal" memberi alasan "Jurnal diposting otomatis untuk cabang ini" (baik), "Jadwalkan Operasi" tanpa rute nonaktif dengan alasan (baik).
+- **Priority:** Tinggi (jalur persetujuan, pesanan menggantung).
+- **Data uji:** MO/2026/12/0002 (Dalam Proses) dan BOM/0008, jangan dihapus.
+- **Screenshot:** `TM-064-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki (menunggu deploy). (1) Simpan tidak pernah lagi masuk 'Selengkapnya' di form mana pun; halaman buat hanya Batal + Simpan. (2) Tombol 'Ajukan Persetujuan' sebenarnya salah terjemah dari 'Approval Request': sekarang 'Lihat Permintaan Persetujuan' (juga di BOM, klaim canvassing, penyesuaian stok); saat persetujuan mati, 'Ajukan' pada draf nonaktif dengan alasan. (3) Peringatan stok bahan tampil saat Rilis dan Mulai (dulu dikirim server tetapi dibuang tampilan); penghentian saat Mulai tetap lewat konfigurasi. (4) Pesan stok kurang menyebut nama, tersedia, diminta; ada petunjuk mengisi jumlah dipindahkan. (5) 403 berasal dari daftar subkontrak; tidak dipanggil lagi tanpa fitur/izin. (6) Biaya Rp 0 adalah biaya aktual sebelum bahan keluar; sekarang dijelaskan di kartu biaya, format tanpa ',00'. (7) Judul tidak terpotong. (8) Batas produksi melebihi rencana sudah ada di konfigurasi (toleransi kelebihan produksi, bawaan mati). Temuan tambahan yang ikut diperbaiki: tombol nonaktif di banyak halaman menulis 'tidak punya akses' padahal alasannya status/isian (regresi dari perbaikan TM-009/011).
+
+### TM-065 🟢 Manufaktur: Rute Produksi, Pusat Kerja, Konfigurasi
+
+- **Rute Produksi (RTG/0004 dibuat, BOM/0008, operasi Pengemasan di QA-WC-02):** alur berjalan. Temuan:
+  1. Validasi bertahap: klik Simpan pertama hanya menandai "Nama"; "Bill of materials wajib diisi" (huruf kecil, Inggris, beda dengan label "Daftar Bahan (BOM)") baru muncul setelah klik kedua; "Setiap operasi memerlukan nama dan pusat kerja" menyusul.
+  2. Menit Setup diisi "-5" menjadi tampilan "0-5" lalu tersimpan sebagai 0 tanpa pesan (tidak ada validasi nilai negatif, nilai diam-diam diganti).
+  3. Daftar menampilkan kolom "Pengoperasian" (jumlah operasi), nama tidak lazim; dropdown BOM di rute memuat versi lama BOM/0005 (v1) padahal v2 (BOM/0007) aktif, sedangkan dropdown di Pesanan Produksi menyembunyikan BOM/0005 (tidak konsisten).
+  4. Setelah buat, halaman pindah ke "Ubah Rute Produksi" (bukan detail); toast "Berhasil dibuat" tanpa nama.
+  5. Bantuan halaman menyebut "Buat Routing" / "Ubah Routing" (Inggris) padahal judul "Rute Produksi".
+- **Pusat Kerja (UJI-WC-01 dibuat, kapasitas 25/jam):** kode ganda ditolak dengan benar, tetapi toast memakai awalan Inggris "Code: Kode sudah ada sebelumnya." dan pesan tampil ganda (toast dan inline); tombol Simpan nonaktif saat kosong tanpa alasan; subjudul modal "Pusat Kerja" mengulang judul; kolom "Tarif Karyawan per Jam" sementara biaya MO memakai "Tenaga Kerja"; data uji "zerocap" berkapasitas 0 tanpa penjagaan; urutan daftar tidak konsisten (baris baru di atas, lalu QA-WC-04 sebelum QA-WC-02).
+- **Konfigurasi Manufaktur:** (a) typo di pemetaan akun: "Terk absorbsesi" (seharusnya Overhead Terserap/Terabsorpsi) untuk akun 6-112; (b) label campur: "Kunci versi bill of materials yang disetujui", "Versi bill of materials memerlukan persetujuan" (Inggris huruf kecil), label panjang terpotong ("…kosongkan jika tid..."), gaya Title Case dan kalimat bercampur; (c) "Pemeriksaan Stok Bahan Saat Memulai Produksi" bawaan "Beri Peringatan Saat Stok Kurang" sehingga Mulai Produksi lolos tanpa stok lalu tersangkut (TM-064); (d) "Pesanan Produksi Memerlukan Persetujuan Sebelum Dirilis" tidak aktif sehingga Ajukan langsung "Disetujui"; (e) akun Kehilangan Produksi, Utang Subkontrak, Biaya Manufaktur Kontrak belum dipetakan padahal fitur subkontrak tersedia; (f) satuan di daftar pesanan memakai "BUNGK" huruf besar sedangkan lain "galon"/"porsi".
+- **Priority:** Rendah-sedang.
+- **Screenshot:** `TM-065-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: validasi rute sekaligus; angka negatif tidak bisa diketik; BOM di rute hanya versi yang berlaku; pesan kode ganda tidak diawali "Code:". Konfigurasi (cek stok saat mulai, persetujuan sebelum rilis, akun subkontrak) bisa diatur di halaman Konfigurasi Manufaktur. Salah ketik akun dan huruf kecil masuk perapian istilah.
+
+### TM-066 🟢 Penambangan: Log Produksi dan Pengangkutan (alur berjalan; istilah dan jejak stok)
+
+- **Business Case:** Penambangan > Log Produksi MPL/2026/12/0001 (QA-SITE-01, stockpile QA-STOCK-01, Beras Premium 5 kg, 10 karung): Simpan, Verifikasi. Pengangkutan HAL/2026/12/0001 (berat kotor 50, tara 20, bersih 30): Simpan, Kirim, Konfirmasi Pengiriman.
+- **Hasil alur:** Berjalan. Validasi baik: "Kuantitas harus lebih besar dari nol." (jumlah -10) dan "Berat tara tidak boleh melebihi berat kotor" (tara 80 > kotor 50). Tombol Verifikasi ulang menampilkan alasan "Hanya log produksi berstatus draf yang dapat diverifikasi" (baik, standar #3).
+- **Actual:**
+  1. Salah terjemah label: kolom Pit tampil sebagai **"Pendapatan Pertambangan"** di Log Produksi (dan di daftar log), sedangkan menu dan halaman lain memakai "Pit"; di Pengangkutan "Sumber Asli" (pit) dan "Sumber Gudang Cadangan" (stockpile sumber), padahal modul memakai "Stockpile". Menu "Penambangan" memuat dua entri berjudul "Gudang" (Stockpile dan satu lagi) dan "Situs" vs judul "Site Tambang"; "Royalti" vs "Tarif Royalti".
+  2. Dropdown "Produk" di Log Produksi dan Pengangkutan memuat seluruh produk toko (Tisu, Susu UHT, menu restoran, paket langganan "Paket Pro", "Sewa Jangka Pendek") tanpa filter komoditas tambang; contoh uji memakai Beras Premium sebagai hasil tambang dan lolos.
+  3. Validasi bertahap (satu galat sekali klik: "Site tambang wajib diisi" dulu; Stockpile dan Produk bertanda wajib tapi baru terdeteksi di klik berikutnya).
+  4. Galat berat tara muncul di bawah kolom "Berat Bersih" (bukan di Berat Tara) sementara Berat Bersih tampil -30 dan bisa diketik manual (seharusnya hasil hitung baca-saja).
+  5. Pengangkutan bisa dikirim dan dikonfirmasi tanpa Produk, Peralatan, Pengemudi, dan tujuan (Nama Tujuan kosong); stok stockpile tidak punya dasar produk sehingga efek persediaan tidak jelas.
+  6. Setelah status "Terkirim", tombol "Kirim" dan "Konfirmasi Pengiriman" tetap tampak aktif; status "Terkirim" ambigu (dikirim atau sampai) dan berbeda dengan toast "Pengangkutan Dikirim".
+  7. Dialog Verifikasi memakai tombol konfirmasi MERAH untuk aksi non-destruktif; toast pembuatan "Berhasil dibuat" tanpa nomor.
+  8. Daftar Log Produksi/Pengangkutan memuat status mentah "Draft"/"Cancelled" (Inggris) campur "Draf" (lihat TM-062); judul menu "Stockpile" tampil sebagai "Gudang" (benturan istilah dengan Gudang persediaan).
+- **Priority:** Sedang (terjemahan menyesatkan dan dropdown tak terfilter).
+- **Data uji:** MPL/2026/12/0001 (Terverifikasi), HAL/2026/12/0001 (Terkirim).
+- **Screenshot:** `TM-066-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: label pit memakai key baru (terjemahan lama "Pendapatan Pertambangan" hilang setelah deploy), pilihan produk tidak memuat jasa, validasi sekaligus, berat bersih baca-saja dan Kirim/Konfirmasi terkunci sesuai status dengan alasan. Menu ganda "Gudang" vs Stockpile dan "Situs" masuk perapian istilah. Pengangkutan tanpa produk memang diizinkan (hanya pindah stok bila stockpile ke stockpile).
+
+### TM-067 🟢 Sewa: slug faktur berbasis tanggal, persetujuan, istilah
+
+- **Business Case:** Sewa > Pesanan RNT/2026/12/0001 (Genset 5 kVA, Toko Bangunan Karya Mandiri, 28-30 Des 2026, 2 hari x Rp 500.000 = Rp 1.000.000): Simpan, Aktifkan, Buat Faktur Sewa INV-R/2026/12/0001, Ajukan.
+- **Hasil alur:** Berjalan sampai Ajukan. Validasi baik: "Tanggal selesai harus setelah tanggal mulai." (saat Simpan) dan server menolak faktur melebihi pesanan ("Total semua faktur aktif untuk pesanan sewa ini akan melebihi total pesanan sewa"). Dialog konfirmasi Simpan Pesanan memuat ringkasan data (contoh yang baik).
+- **Actual:**
+  1. **Slug faktur sewa berbasis tanggal:** URL `.../rental/invoices/kantor-utama-b6xml0-ri-20261225` (kode "ri" + tanggal) berbeda dari pola dokumen lain (`-apr-255`, `-mo-10`, nomor urut). **Hasil uji lanjutan:** faktur kedua hari yang sama (INV-R/2026/12/0002 dari RNT/2026/09/0001, Rp 400.000) mendapat slug `...-ri-20261225-1` (sufiks otomatis), jadi tidak bentrok; tetapi skema slug tidak seragam dan tidak memuat nomor dokumen. Selain itu: dropdown 'Referensi Pesanan Sewa' memuat pesanan yang sudah habis ditagih ('RNT/2026/12/0001 ... Rp 0 Sisa') dan pesanan RNT/2026/10/0001 dengan 'Rp 19.800.000 Sisa' (periksa data); Tanggal Jatuh Tempo faktur pertama '—' sedangkan faktur kedua otomatis '24 Januari 2027' (format panjang, berbeda dari '28 Des 2026' dan DD-MM-YYYY); judul navbar faktur kedua memakai nomor (baik), faktur pertama memakai 'Detail Faktur Sewa' saat memuat. Data uji INV-R/2026/12/0002 (Draf) jangan dihapus.
+  2. Persetujuan APR-255 bermodul **"Rental Invoice"** (Inggris), langkah **"Admin Approval"** (Inggris); kolom Dokumen kosong ("Disarankan dibuka di tab baru." dengan "—", tanpa nomor/tautan dokumen); pemilik platform (peran "QA Approver Penuh") tidak bisa menyetujui, tooltip: "Peran aktif Anda tidak berwenang untuk langkah ini. Hanya pihak berikut yang dapat bertindak.: Admin" (titik dua berlebih). Persetujuan ini **belum diselesaikan**: perlu peran Admin (PIN dari pemilik).
+  3. Tanggal terbalik (selesai 26 < mulai 28 Des): ringkasan memperlihatkan "1 Hari, Rp 500.000" sebelum Simpan (perkiraan salah); galat baru muncul saat Simpan. Kalender menerima tanggal lampau tanpa batas; ringkasan konfirmasi memakai format ISO "2026-12-28 – 2026-12-30" sementara form "28 Des 2026" dan kolom lain DD-MM-YYYY.
+  4. Dropdown Kontak memuat pemasok ("QA-Supplier Uji Coba", "Ekspedisi Cepat Nusantara") dan "Pembeli Umum" untuk penyewa; tidak ada filter jenis kontak.
+  5. Penandaan wajib dengan tanda " *" setelah label ("Aset *") berbeda dari modul lain (tanda merah kecil); form pesanan memakai "Simpan Pesanan", tetapi detail pesanan Draft tidak memiliki tombol Ubah/Hapus.
+  6. Detail pesanan: badge "Draft" (Inggris) di detail, daftar memakai "Draft/Active/Completed" mentah (TM-062), tombol "Buat retur sewa" huruf kecil (lainnya Title Case), tombol "Batal" ambigu (batalkan pesanan atau tutup).
+  7. Form faktur: label "Klien" (TM-059), sakelar "Tanpa Diskon"/"Tanpa Pajak" membingungkan (OFF = ada diskon?), tidak ada peringatan inline saat subtotal melebihi sisa (hanya hint "Sisa Pesanan Sewa: Rp 1.000.000").
+  8. Faktur setelah diajukan ("Terkirim"): tombol "Ajukan" tetap tampak aktif dan "Hapus" masih aktif pada faktur yang sedang menunggu persetujuan.
+  9. Simpan pesanan sewa lambat (~7 detik tanpa indikator selain tombol berputar).
+  10. Judul menu "Pengembalian" vs halaman "Retur Sewa"; menu "Pesanan" vs "Pesanan Sewa"; "Entri Penggunaan Sewa" memiliki dua kolom "Jumlah".
+- **Priority:** Sedang (persetujuan Admin tertunda; slug aman).
+- **Data uji:** RNT/2026/12/0001 (Aktif), INV-R/2026/12/0001 (Terkirim, APR-255 menunggu).
+- **Screenshot:** `TM-067-*`.
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Diperbaiki, belum di-deploy: pilihan penyewa hanya pelanggan; pesanan yang habis ditagih tidak ditawarkan; tanggal terbalik langsung ditandai dan ringkasan memakai format tanggal aplikasi; peringatan inline saat subtotal melebihi sisa; faktur sewa berjurnal/berbayar tidak bisa dihapus. APR-255: ubah konfigurasi Rental Invoice dan centang terapkan ke permintaan menunggu (lihat TM-068). Slug berbasis tanggal dan judul menu vs halaman dibiarkan (kosmetik; judul masuk perapian istilah).
+
+### TM-068 🟢 Konfigurasi Alur Persetujuan: peran penyetuju yatim; Persediaan awal
+
+- **Actual (Approval):** Konfigurasi "Rental Invoice" (`rental-invoice`) bernama langkah "Admin Approval" dengan **Peran Penyetuju "Peran tidak ditemukan #1"** (peran yang dirujuk sudah terhapus). Akibatnya APR-255 tidak bisa disetujui siapa pun yang ada di sistem; hanya peringatan kuning kecil di form. Tidak ada penjagaan saat peran dihapus (periksa: peran yang masih dipakai konfigurasi persetujuan harus ditolak hapusnya atau diberi peringatan), dan tidak ada indikator di daftar konfigurasi.
+- **Tindakan uji (izin pemilik):** peran diganti ke "QA Approver Penuh" (konfigurasi `rental-invoice`, entri "Peran tidak ditemukan #1" tetap tertinggal di pilihan). Hasil: permintaan lama APR-255 tetap membeku di peran lama (snapshot peran saat pengajuan, tombol Setujui nonaktif); permintaan baru APR-256 (INV-R/2026/12/0002) bisa disetujui dan selesai. Tidak ada cara memindahkan permintaan lama ke konfigurasi baru. Saran: tombol "Muat ulang langkah dari konfigurasi" untuk permintaan menunggu.
+- Nama modul persetujuan masih Inggris ("Rental Invoice", "Rental Return", "Rental Payment Bill", "Admin Approval"); kolom Dokumen kosong; judul dialog Simpan konfigurasi hanya "Simpan".
+- **Persediaan (sapuan awal):** Lot Stok header "jumlah tersedia" huruf kecil; Stok Opname status "Completed/Draft", Penyesuaian Stok alasan "Expired" dan "Returned by Customer" (Inggris), tanggal format AS pada Stok Opname, Riwayat Stok, Transfer Stok, Penyesuaian Stok. Form Penyesuaian Stok: Simpan di navbar, kolom "Jumlah Aktual", belum diuji mendalam.
+- **Priority:** Tinggi (peran yatim memblokir persetujuan).
+- **Data uji:** APR-255 (menunggu, tidak bisa disetujui), APR-256 selesai (INV-R/2026/12/0002 Terkirim).
+
+> **Catatan perbaikan (Claude, 2026-12-25):** Persetujuan diperbaiki: (1) mengajukan dokumen ditolak dengan nama tahap dan peran bila tidak ada pemegang peran di cabang (pengaturan approval_refuse_submit_without_approver, bawaan aktif); (2) peran yang masih menyetujui konfigurasi atau permintaan menunggu tidak bisa dihapus; (3) daftar dan halaman ubah konfigurasi menandai tahap tanpa penyetuju, peran tertaut tampil dengan namanya; (4) dialog simpan punya pilihan menerapkan penyetuju baru ke permintaan yang masih menunggu (untuk APR-255: ubah konfigurasi Rental Invoice, centang pilihan itu); (5) nama modul, kolom Dokumen, tautan dokumen, titik dua ganda, dan judul dialog diperbaiki. Persediaan: format tanggal AS sudah diperbaiki lewat DateInput (78e58939, menunggu deploy), judul kolom jumlah tersedia diperbaiki. Nama status dan alasan bawaan yang masih Inggris dikerjakan bersama PB-005.
 
 ### Catatan Pengamatan (bukan temuan)
 

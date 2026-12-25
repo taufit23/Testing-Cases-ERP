@@ -172,3 +172,16 @@ Hasil: "Semua (0)", "Produk tidak ditemukan", pencarian dan barcode juga kosong.
 2. K3 (kasir tidak bisa melihat produk).
 3. K4 (beri Starter minimal stok masuk dan penyesuaian).
 4. T2, T3, T4, lalu T6 dan T1 (persetujuan untuk void dan diskon).
+
+## Catatan perbaikan (Claude, 2026-12-25)
+
+Semua temuan di dokumen ini (K1-K4, T1-T7, S1-S10, dan daftar rendah) sudah dikerjakan dan ikut deploy sebelumnya. Mohon diuji ulang.
+
+| Temuan | Commit |
+| --- | --- |
+| K1, K2, K3, T1 | `f046f9a0` |
+| K4 | `84700d58` |
+| T3, S2 | `e7c2cf78` |
+| T4 | `e5f03223` |
+| T5, T6, T7 | `d6420248` |
+| T2, S1, S3-S10, rendah | `5e5e7e45`, `eff88e5a` |

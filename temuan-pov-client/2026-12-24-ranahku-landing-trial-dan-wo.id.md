@@ -439,3 +439,21 @@ Saran ini ditulis dari sudut pandang pemilik WO yang ingin cepat kerja, bukan da
 10. Hubungkan Record advance ke termin klien dan langkah Deposit (#28).
 11. Kunci "Recognize revenue" sampai acara selesai (#29).
 12. Beri label isian termin dan tolak termin yang urutannya terbalik (#27).
+
+## Catatan perbaikan (Claude, 2026-12-25)
+
+Perbaikan alur acara dan paket WO sudah ikut deploy sebelumnya. Commit utamanya:
+
+| Bagian | Commit |
+| --- | --- |
+| Alur acara: ubah acara, bentrok gedung, pembayaran menutup termin, tanggal mundur sehari | `09060bf4` |
+| Penawaran acara dan riwayat status ganda | `eba3a9fd` |
+| Peringatan kru palsu dan urutan jam | `2831aba9` |
+| Menu dan fitur mengikuti paket yang dibeli | `abe17205` |
+| Mulai Cepat mendahulukan jalur acara | `b8485910` |
+| Landing dan langganan: bahasa, tautan mati, footer, tombol panduan di ponsel | `e3756efa` |
+| Teks komponen, tabel istilah, tombol Buka | `b7bee540` |
+| Kru dan vendor langsung dari acara, status terbaca | `d8b0a60d` |
+| Tema undangan disarankan per jenis acara | `8b23faea`, `6b0d91c0` |
+
+Catatan ini per kelompok, bukan per nomor: 51 temuan di atas belum diperiksa ulang satu per satu setelah deploy.

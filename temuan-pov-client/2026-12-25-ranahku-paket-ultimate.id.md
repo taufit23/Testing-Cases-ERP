@@ -978,3 +978,62 @@ Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat
 - Hotel: tipe kamar **UJI Deluxe** (UJI-DLX, Rp 300.000), kamar **UJI-101**, reservasi **RSV/2026/12/0001** (UJI Tamu Hotel, 28 s.d. 30 Desember) dengan pembayaran tercatat Rp 1.000.000 (data uji, bukan uang asli), dan **RSV/2026/12/0002** (UJI Tamu CheckIn, 25 s.d. 26 Desember) dengan identitas tamu tanpa nomor. Keduanya belum check-in.
 - Meja Layanan: antrean **UJI Antrean IT** (08.00 sampai 17.00), tiket **UAI-1** "UJI Printer kasir macet" (deskripsinya berisi tag script percobaan) dengan catatan internal, diselesaikan lalu dibuka kembali (sekarang "Sedang Proses").
 - Persetujuan: alur **Permintaan Pembelian** satu tingkat (penyetuju peran Owner) saya pasang dari template. Bisa dihapus di Konfigurasi Alur Persetujuan.
+
+## Catatan perbaikan (Claude, 2026-12-25)
+
+Kode sudah di-commit, **belum di-push dan belum di-deploy**, jadi uji ulang setelah deploy. "Selesai" berarti sudah dikoding; hanya sebagian yang punya tes otomatis, dan belum ada yang dicoba lagi lewat peramban.
+
+| Temuan | Status | Keterangan |
+| --- | --- | --- |
+| T1, T3 | 🟢 Selesai | Saklar fitur cabang (Mode Restoran, pesan antar, dan 16 lainnya) bisa diubah klien di halaman Fitur yang Dipakai, dan pesan penolakannya menunjuk ke sana. Mode Restoran menyala bawaan. `4936145a`, `10e0fe7f` |
+| T2 | 🟢 Selesai | Satuan bahan resep dan BOM diperiksa saat disimpan. `81fe48b4` |
+| T4 | 🟢 Selesai | Status pesanan membedakan sebagian dan penuh dari jumlahnya. `b4e487bf` |
+| T5, T6, T7 | 🟢 Selesai | Jurnal penjualan dan sewa otomatis untuk cabang baru, akun bawaan beban dan pelepasan aset. Cabang yang modenya sudah manual tidak diubah. `3cac4d31`, `e06f723a` |
+| T8, T9, T10 | 🟢 Selesai | Tabel TER sesuai PP 58/2023, tarif BPJS 2026 terisi, PPh 21 Desember dihitung setahun penuh. Batas upah JP per Maret 2026 perlu diperiksa pemilik. `cf4a254a`, `7c77e033` |
+| T11, T12 | 🟢 Selesai | Sewa diperiksa terhadap unit yang tersedia per tanggal; pembayaran di atas sisa ditolak. `b4e487bf`, `0a688b10` |
+| T13 | 🟢 Selesai | Hasil produksi diperiksa terhadap bahan yang dikeluarkan. `d1e1b88b` |
+| T14 | 🟢 Selesai | Isian email ada, tetapi labelnya tampil "Alamat". Label diperbaiki. `cc62c7f8` |
+| T15 | 🟢 Selesai | Sebabnya satu-satunya gudang toko tertandai sebagai gudang Urusan Umum. Pilihan itu sekarang ditolak, dan gudang yang terlanjur tercampur dipisahkan otomatis saat deploy. `38e595e6` |
+| S1, S15 | 🟢 Selesai | `/dashboard` mengantar ke dasbor pertama yang boleh dibuka; menu bertingkat tetap terbuka saat bilah sisi diciutkan. `3beaa130` |
+| S2 | 🟢 Selesai | Hitungan Mulai Cepat dipercepat pada perbaikan sebelumnya. `81fe48b4`. Mohon diuji ulang. |
+| S3, S7, S8, S9, S10 | 🟢 Selesai | Semua metode bayar tampil, warna meja dibedakan, hapus item minta alasan, Bayar terkunci selama ada item belum disajikan, barang tanpa harga ditolak. `c29e7e99`, `f3fe6ce4` |
+| S4, S24, R23 | 🟢 Selesai | Jam dan tanggal memakai zona waktu aplikasi bila perangkat di luar WIB/WITA/WIT. `0a688b10` |
+| S5, R47, R54, R56, R73, R76, R85, R96, R108 | 🟢 Selesai | Nama isian pada pesan validasi diterjemahkan (ribuan nama). `b4e487bf`, `436dd587` |
+| S6 | 🟢 Selesai | Isian uang diberi `autocomplete="off"`. Penyebab kotak abu-abu di peramban uji tidak bisa dipastikan dari kode. `f3fe6ce4` |
+| S11, S12, S13 | 🟢 Selesai | Buat Retur aktif setelah barang diterima, halaman tagihan tidak lagi jatuh saat metode kosong, metode pembayaran wajib. `b4e487bf`, `0a688b10` |
+| S14 | 🟢 Selesai | Akun induk tidak bisa dipilih di jurnal. `3d690d9d` |
+| S16 | 🟢 Selesai | Peringatan menyebut nomor jurnalnya, supaya bisa ditelusuri. `0f8676c5` |
+| S17, S19 | 🟢 Selesai | Kode kembar ditolak. `0f8676c5` |
+| S18 | 🟢 Sudah benar | Nilai sisa yang tidak di bawah biaya perolehan ditolak server. |
+| S20 | 🟢 Selesai | Persetujuan cuti menyala untuk cabang baru; bila mati, pengajuan menampilkan keterangannya. `0f8676c5` |
+| S21, S22, S23 | 🟢 Selesai | Slip terbit saat periode diproses, hanya untuk karyawan di penggajian itu, dan jurnal mengikuti periodenya. `cf4a254a` |
+| S25 | 🟢 Selesai | Ketersediaan aset dihitung per tanggal. `b4e487bf` |
+| S26, S27 | 🟢 Selesai | Peringatan kapasitas stockpile; pengangkutan wajib berproduk. `d1e1b88b`, `01455ca8` |
+| S28 | 🟢 Selesai | Ulasan kunjungan memakai izin modulnya sendiri. Baru berlaku setelah `permission:sync`. `0f8676c5` |
+| S29, S30, R87, R89, R90 | 🟢 Selesai | Peringatan akun jurnal kosong, stok minimum dipakai, nama menu Pengeluaran Barang, stok rak tampil di form. `5881e2d6`, `adac35f6` |
+| S31, S32, R97, R98, R100, R101, R102, R104 | 🟢 Selesai | Sisa tagihan acara benar, tamu belum diundang dibedakan, peringatan tanggal lewat, konfirmasi sebelum membuat penawaran. `436dd587`, `cc62c7f8` |
+| S33, R106, R107, R109 | 🟢 Selesai | Tamu melebihi kapasitas diberi peringatan (bisa diatur menjadi ditolak), bayar lebih ditanyakan dulu, rincian reservasi tidak lagi memakai kode. `436dd587`, `cc62c7f8` |
+| S34 | 🟢 Selesai | Sebabnya saklar "wajib persetujuan" di konfigurasi modul masih mati. Halaman alur sekarang menandainya, dan riwayat menyebut dokumen yang disetujui tanpa penyetuju. `436dd587` |
+| R1 s.d. R8, R10 s.d. R18 | 🟢 Selesai | `c29e7e99`, `f3fe6ce4`. R16: tulisannya kini menjelaskan stok setelah pesanan terbuka. |
+| R9 | 🟡 Sebagian | Menu tanpa resep kini bertanda "Resep belum diatur". Sisa porsi untuk menu beresep belum ditampilkan. |
+| R19 | 🟢 Selesai | Dialog memakai kalimat peringatannya. `52da69e3` |
+| R20, R21, R88 | 🟢 Selesai | Referensi dan catatan stok berbahasa pengguna, tanda baca ganda dirapikan. `0c773eb6`, `5881e2d6` |
+| R22, R25, R41, R72, R83, R84, R94, R103, R105, R110 | 🟢 Selesai | Nilai terjemahan diluruskan langsung di database, jadi sudah berlaku. |
+| R24 | 🟢 Selesai | Panel prasyarat memeriksa ulang setelah data dibuat. `adac35f6` |
+| R26 | 🟢 Sudah benar | Form menulis bahwa jumlah harus lebih dari nol. |
+| R27, R28, R29, R31, R35, R36, R37, R40 | 🟢 Selesai | `0c773eb6`, `6b128a80` |
+| R30, R32, R51 | 🟢 Selesai | Jawaban pelanggan masuk riwayat status, tulisan memuat saat item dimuat, dialog aset ditutup sebelum pesan tampil. `38e595e6`, `99b335a2` |
+| R33 | 🟡 Dibiarkan | Nomor draf yang dihapus dipakai lagi. Draf belum menjadi dokumen sah; perlu keputusan pemilik bila nomor harus hangus. |
+| R34 | 🟢 Selesai | Saldo akhir ditampilkan bersih. `bdfe4fe7` |
+| R38, R39, R42, R45, R50, R57, R65, R66, R67, R69, R70, R71, R79, R80, R82 | 🟢 Sudah benar | Diperiksa di kode terbaru: perilakunya sudah sesuai harapan. |
+| R43, R44, R46, R48 | 🟢 Selesai | Akun induk terkunci di aturan bank dan aset, kode internal dihapus, saklar cashback disembunyikan bila tidak dipakai. `adac35f6` |
+| R49, R52, R53, R55, R58, R59, R64, R68, R75, R78, R86 | 🟢 Selesai | `0c773eb6`, `6b128a80` |
+| R60, R62, R63, R77 | 🟢 Selesai | Pesan kasbon menyebut angka yang diisi dan batasnya, pengingat menyelesaikan sewa, pesan tarif minus, satu tooltip saja. `5881e2d6`, `adac35f6`, `52da69e3` |
+| R61 | 🟡 Dibiarkan | Memang butuh pengguna berperan penyetuju; pesannya sudah menyebut peran itu. |
+| R74 | 🟡 Dibiarkan | Disengaja. Syarat perpindahan status bisa diatur di alur kerja proyek. |
+| R81 | 🟡 Dibiarkan | Tidak bisa direproduksi dari kode. Mohon dicatat halaman dan waktunya bila muncul lagi. |
+| R91, R92, R93, R95 | 🟢 Selesai | Pratinjau templat, skrip ditolak saat disimpan, label bahasa dan nama kampanye, alasan akses ditolak ditampilkan. `5881e2d6`, `adac35f6`, `cc62c7f8` |
+| R99 | 🟢 Selesai | Tanggal di luar batas kini diberi tahu, tidak lagi hilang diam-diam. `6b128a80` |
+| R111, R115 | 🟡 Sebagian | Nama menu dan judul sudah disamakan. Grup ganda dibiarkan karena menu modul bersama memang sengaja tampil di dua tempat. |
+| R112, R113, R114, R116 | 🟢 Selesai | Jam layanan boleh melewati tengah malam, tiket tanpa petugas tertulis belum diambil, pemisah kosong hilang, nama modul diterjemahkan. `436dd587`, `cc62c7f8`, `adac35f6` |
+| R117 | 🟢 Selesai | Dasbor memakai nama status dan jenis dokumen yang diterjemahkan. `38e595e6`, `99b335a2` |
