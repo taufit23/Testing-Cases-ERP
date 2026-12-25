@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap) sesudahnya. Selama menguji bagian 10 menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap) dan 11 (HRM) sesudahnya. Selama menguji kedua bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -37,9 +37,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Penyusutan aset masuk pembukuan, tetapi penjualan aset tidak.** Aset yang sudah dijual berstatus "Terjual" dengan rugi Rp 250.000 di layar, tetapi tidak ada jurnalnya, padahal aplikasi menulis jurnal diposting otomatis (T7).
 
+**Penggajian belum aman dipakai.** Tabel tarif PPh 21 bulanan beda dengan lampiran resmi (T8), tarif BPJS 2026 kosong sehingga BPJS terhitung Rp 0 tanpa peringatan (T9), dan slip gaji Desember karyawan uji menampilkan pendapatan Rp 0 dengan PPh 21 Rp 1.150.000 padahal seharusnya nihil (T10).
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), dan Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), dan HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61).
 
 ## 1. Ketersediaan modul
 
@@ -55,7 +57,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Akuntansi | Akuntansi | Bermasalah, lihat bagian 8 |
 | Keuangan | Keuangan | Bermasalah, lihat bagian 9 |
 | Aset Tetap | Aset Tetap | Bermasalah, lihat bagian 10 |
-| SDM | HRM | Belum diuji |
+| SDM | HRM | Bermasalah, lihat bagian 11 |
 | Sewa | Sewa | Belum diuji |
 | Kanvasing | Canvassing | Belum diuji |
 | Manufaktur | Manufaktur | Belum diuji |
@@ -71,7 +73,7 @@ Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal,
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 11). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 12). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -396,7 +398,76 @@ Diuji: buat aset, penyusutan satu aset dan massal, dan penjualan aset. Dua aset 
 
 Belum diuji: ubah estimasi, penilaian ulang, jurnal perolehan (perlu pengaturan cabang), dan hapus aset.
 
-## 11. Data yang saya tambahkan atau ubah
+## 11. HRM
+
+Diuji: departemen, karyawan, saldo dan pengajuan cuti, penggajian November dan Desember 2026, jurnal gaji, slip gaji, dan kasbon. Dua karyawan uji: **UJI Karyawan Satu** (TK/0, Rp 3.000.000, masuk 25 Desember) dan **UJI Karyawan Dua** (TK/0, Rp 10.000.000, masuk 1 November).
+
+Di Konfigurasi HRM, persetujuan cuti, persetujuan penggajian, dan persetujuan akses slip gaji mati secara bawaan. Saya tidak mengubahnya.
+
+### Temuan tingkat Tinggi
+
+**T8. Tabel tarif PPh 21 bulanan (TER) salah.** Saya bandingkan tabel TER A di aplikasi dengan lampiran PP 58/2023 dari pajak.go.id (https://www.pajak.go.id/sites/default/files/lampiran/Lampiran%20PP58TAHUN2023.pdf).
+
+| Penghasilan bruto sebulan | TER A resmi | TER A di aplikasi |
+| --- | --- | --- |
+| Rp 8.550.001 - 9.650.000 | 1,75% | 2% |
+| Rp 9.650.001 - 10.050.000 | 2% | 2,5% |
+| Rp 10.050.001 - 10.350.000 | 2,25% | 3% |
+| Rp 10.350.001 - 10.700.000 | 2,5% | 3,5% |
+| Rp 12.500.001 - 13.750.000 | 5% | 5,5% |
+
+Tabel di aplikasi juga berhenti di "di atas Rp 150 juta = 22%", sedangkan lampiran resmi berlanjut sampai 34%. Beberapa baris TER B dan C juga berbeda. Akibat nyatanya terlihat di penggajian November: gaji Rp 10.000.000 (TK/0) dipotong PPh 21 **Rp 250.000**, seharusnya **Rp 200.000**. ![tabel TER di aplikasi](screenshots-ultimate/123-bpjs-kosong-ter.png) ![potongan November](screenshots-ultimate/124-pph21-november.png)
+
+**T9. Tarif BPJS 2026 kosong, dan penggajian 2026 menghitung BPJS Rp 0 tanpa peringatan.** Halaman Pengaturan BPJS menampilkan "Tarif Kontribusi BPJS 2026: Tidak ada data", padahal tarif 2025 ada. Penggajian November dan Desember 2026 tetap bisa diproses, disetujui, dan ditandai dibayar dengan semua iuran karyawan dan pemberi kerja Rp 0. Harapan: tarif tahun berjalan terisi, atau proses dihentikan dengan peringatan. ![tarif 2026 kosong](screenshots-ultimate/123-bpjs-kosong-ter.png)
+
+**T10. Slip gaji Desember salah.** Slip SLIP/2026/12/00002 (UJI Karyawan Dua):
+
+- Gaji Pokok dan semua pendapatan **Rp 0**, "Total Pendapatan Rp 0", padahal Gaji Bruto Rp 10.000.000.
+- **PPh 21 Rp 1.150.000**, tertulis "Tarif TER 0.0000%", sehingga gaji bersih Rp 8.850.000.
+- Harapan: penghasilannya setahun hanya November dan Desember (Rp 20.000.000), di bawah PTKP Rp 54.000.000. PPh Desember seharusnya Rp 0, dan potongan November dikembalikan.
+
+Angka Rp 1.150.000 persis sama kalau aplikasi menganggap gaji 12 bulan penuh tanpa biaya jabatan, lalu menganggap Januari sampai November sudah dipotong 11 x Rp 250.000. Ini dugaan saya dari angkanya, bukan dari kode. ![slip Desember](screenshots-ultimate/127-slip-desember-rincian.png)
+
+### Temuan tingkat Sedang
+
+- **S19. Kode departemen kembar diterima.** Dua departemen berkode UJI-DEP tersimpan. ![kode kembar](screenshots-ultimate/120-departemen-kode-kembar.png)
+- **S20. Cuti langsung "Disetujui" walau jenis cutinya "Memerlukan Persetujuan: Ya".** Sebabnya "Wajibkan Persetujuan Cuti" di Konfigurasi HRM mati secara bawaan. "Disetujui Oleh" dan "Disetujui Pada" kosong. Harapan: pengaturan per jenis cuti dipakai, atau bawaan persetujuan dinyalakan. ![cuti disetujui otomatis](screenshots-ultimate/121-cuti-disetujui-otomatis.png)
+- **S21. Penggajian yang sudah "Dibayar" tidak bisa dibuatkan slip gaji.** Slip tidak dibuat otomatis. Untuk November, "Buat Slip Gaji" ditolak dengan "Tidak dapat diproses pada status saat ini" dan tombol Buat tertahan. Jadi kalau penggajian ditandai dibayar sebelum slip dibuat, karyawan tidak akan pernah punya slip. ![slip ditolak](screenshots-ultimate/126-slip-gaji-ditolak.png)
+- **S22. Slip gaji tidak cocok dengan penggajiannya.** Penggajian Desember diproses saat baru ada satu karyawan (1 item, Rp 3.000.000). Sesudah itu "Buat Slip Gaji" membuat **2** slip, termasuk karyawan yang tidak ada di penggajian. Total slip Rp 13.000.000, total penggajian Rp 3.000.000. ![penggajian Desember](screenshots-ultimate/128-periode-desember-1-orang.png)
+- **S23. Jurnal gaji November dicatat di Desember.** Jurnal akrual dan pembayaran dibuat otomatis (bagus), tetapi keduanya bertanggal 25 Desember, periode 2026-12. Akibatnya beban gaji November muncul di laba rugi Desember. ![jurnal gaji](screenshots-ultimate/125-jurnal-gaji-otomatis.png)
+
+### Temuan tingkat Rendah
+
+- **R52.** Form karyawan menulis "Ini dibutuhkan sebelum dokumen ini dapat disimpan: Tambah Jabatan", tetapi simpan tanpa Jabatan berhasil.
+- **R53.** Jenis Kelamin sudah terisi "Laki-laki" sebelum dipilih.
+- **R54.** Gaji minus ditolak (bagus), tetapi pesannya "Basic salary minimal bernilai 0." dan dialog konfirmasi tetap terbuka.
+- **R55.** "Buat Saldo Cuti Otomatis" bawaannya Manual, jadi karyawan baru bersaldo 0 sampai saldo dibuat sendiri. Di dialog buat saldo massal, tahun tertulis "2.026".
+- **R56.** Tanggal selesai sebelum tanggal mulai ditolak (bagus), tetapi pesannya diawali "End Date:".
+- **R57.** Penggajian yang sudah diproses berstatus **"Memproses"**, seharusnya "Diproses". ![status](screenshots-ultimate/122-payroll-diproses.png)
+- **R58.** Keterangan di Referensi PTKP terpotong menjadi "0 tang...".
+- **R59.** Dialog Buat Slip Gaji: kotak info hanya berisi teks contoh "Informasi pembuatan slip gaji.", dan "Buat Ulang yang Sudah Ada" menyala secara bawaan.
+- **R60.** Pesan kasbon "Jumlah cicilan (3) melebihi yang diizinkan" menyebut batasnya, bukan angka yang diisi (12), jadi terbaca seolah 3 cicilan tidak boleh. ![pesan kasbon](screenshots-ultimate/129-kasbon-melebihi-plafon.png)
+- **R61.** Kasbon tidak bisa diajukan kalau cabang belum punya pengguna dengan peran "HR Approval: Manager". Pesannya jelas, tetapi Owner sendiri tidak bisa mengajukan atau menyetujui, jadi alur cicilan dan potong gaji belum bisa saya uji. ![kasbon tertahan](screenshots-ultimate/130-kasbon-tidak-bisa-diajukan.png)
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Tambah departemen dan karyawan | Tersimpan |
+| Membuat akun login karyawan tanpa email | Saklarnya mati, tidak bisa |
+| Cuti melebihi saldo | Ditolak |
+| Saldo cuti sesudah disetujui | Berkurang dari 12 menjadi 10 |
+| Periode penggajian bulan yang sama dua kali | Tidak digandakan, periode lama yang dibuka |
+| Karyawan yang masuk sesudah periode | Tidak ikut di penggajian November |
+| Penggajian bulan lampau | Bisa dibuat, diproses, disetujui, ditandai dibayar |
+| Jurnal gaji | Akrual dan pembayaran dibuat dan diposting otomatis |
+| Kasbon melebihi plafon atau jumlah cicilan | Ditolak |
+| Kasbon bernilai minus | Ditolak, "Jumlah pinjaman harus lebih dari nol" |
+| Pratinjau jadwal cicilan | Tampil |
+
+Belum diuji: absensi, lembur, klaim biaya, THR, komisi, penilaian kinerja, disiplin, rekrutmen, menyetujui slip gaji dan unduh PDF, serta pencairan dan potongan kasbon.
+
+## 12. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -422,5 +493,9 @@ Belum diuji: ubah estimasi, penilaian ulang, jurnal perolehan (perlu pengaturan 
 
 - **Fitur Bisnis: 15 saklar saya nyalakan** (jurnal berulang, anggaran, aset tetap dan penyusutan, keanggotaan/Cashback, diskon dan promosi, penilaian kinerja, OKR, pelatihan karyawan, pinjaman/kasbon, pelanggaran dan sanksi, kirim bahan ke pemasok luar, perencanaan kapasitas, persetujuan lembur, proyek konstruksi, rekrutmen). Sebelumnya hanya acara dan sewa kamar atau janji temu. Bisa dimatikan lagi di halaman yang sama.
 - Aset **FA/2026/0001** UJI Kulkas (Rp 1.200.000, nilai sisa Rp 2.000.000) dan **FA/2026/0002** UJI Meja (Rp 600.000, sudah dilepas seharga Rp 300.000), serta jurnal penyusutan **DEP-20261201-0001** (Rp 50.000).
+
+- HRM: dua departemen berkode **UJI-DEP**; karyawan **EMP/2026/0001** UJI Karyawan Satu dan **EMP/2026/0002** UJI Karyawan Dua (tanpa akun login); saldo Cuti Tahunan 2026 untuk karyawan satu (12 hari) dan cuti **LVR/2026/12/0001** (28-29 Desember).
+- Penggajian Desember 2026 (diproses) dan November 2026 (diproses, disetujui, ditandai dibayar, hanya catatan), dua jurnal gaji otomatis, serta slip **SLIP/2026/12/00001** dan **00002** (Draf).
+- Jenis pinjaman **UJI Kasbon** dan kasbon **LN/2026/0001** Rp 900.000 (Draf).
 
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
