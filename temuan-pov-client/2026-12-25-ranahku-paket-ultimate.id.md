@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Semua hasil bagian 1 sampai 9 diambil sebelum jam itu.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap) sesudahnya. Selama menguji bagian 10 menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -35,9 +35,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Beban yang ditandai dibayar tidak masuk pembukuan.** Dua beban uji, dengan dan tanpa kategori, berstatus "Dibayar" tetapi tidak membuat jurnal sama sekali (T6).
 
+**Penyusutan aset masuk pembukuan, tetapi penjualan aset tidak.** Aset yang sudah dijual berstatus "Terjual" dengan rugi Rp 250.000 di layar, tetapi tidak ada jurnalnya, padahal aplikasi menulis jurnal diposting otomatis (T7).
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), dan Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), dan Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51).
 
 ## 1. Ketersediaan modul
 
@@ -52,7 +54,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Penjualan | Penjualan | Bermasalah, lihat bagian 7 |
 | Akuntansi | Akuntansi | Bermasalah, lihat bagian 8 |
 | Keuangan | Keuangan | Bermasalah, lihat bagian 9 |
-| Aset Tetap | Aset Tetap | Belum diuji |
+| Aset Tetap | Aset Tetap | Bermasalah, lihat bagian 10 |
 | SDM | HRM | Belum diuji |
 | Sewa | Sewa | Belum diuji |
 | Kanvasing | Canvassing | Belum diuji |
@@ -69,7 +71,7 @@ Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal,
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Dugaan saya karena saklarnya mati; akan saya cek saat menguji modul itu. ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 11). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -357,7 +359,44 @@ Diuji: Rekening Bank, Impor Rekening Koran, Aturan Bank, Rekening Bank Kontak, M
 
 Belum diuji: rekening bank (nomor rekening tidak saya isikan, itu bagian lu), sehingga impor rekening koran dan rekonsiliasi belum bisa dijalankan sampai selesai; rekening bank kontak (alasan sama); pembayaran online dan settlement (butuh akun payment gateway).
 
-## 10. Data yang saya tambahkan atau ubah
+## 10. Aset Tetap
+
+Menu daftar aset baru ada setelah saklar "aset tetap dan penyusutan" dinyalakan di Fitur Bisnis. Sebelum itu grup Aset Tetap hanya berisi pengaturan akuntansi dan data pendukung, tanpa petunjuk bahwa modulnya perlu dinyalakan.
+
+Diuji: buat aset, penyusutan satu aset dan massal, dan penjualan aset. Dua aset uji: **UJI Kulkas** (FA/2026/0001) dan **UJI Meja** (FA/2026/0002, Rp 600.000, 12 bulan).
+
+### Temuan tingkat Tinggi
+
+**T7. Penjualan aset tidak membuat jurnal.** UJI Meja (nilai buku Rp 550.000) saya lepas dengan metode "Terjual" seharga Rp 300.000. Aplikasi menyatakan berhasil, status menjadi "Terjual", nilai buku Rp 0, dan laba/rugi Rp -250.000. Tetapi daftar jurnal tidak bertambah: tetap 19 baris, dan satu-satunya jurnal baru dari modul ini adalah penyusutan. Tombol "Ekspor ke Jurnal" mati dengan keterangan "Jurnal diposting otomatis untuk cabang ini", jadi tidak ada cara memostingnya sendiri. Dialog pelepasan juga tidak menanyakan akun kas atau akun laba/rugi, dan tidak ada peringatan. Akibatnya di buku besar aset dan akumulasi penyusutannya masih ada, sedangkan uang penjualan dan ruginya tidak tercatat. ![rugi di layar](screenshots-ultimate/117-aset-pelepasan.png) ![keterangan jurnal otomatis](screenshots-ultimate/118-pelepasan-tooltip-jurnal.png) ![daftar jurnal halaman 2](screenshots-ultimate/119-jurnal-tanpa-pelepasan.png)
+
+### Temuan tingkat Sedang
+
+- **S18. Nilai sisa yang lebih besar dari biaya diterima.** Biaya Rp 1.200.000 dengan nilai sisa Rp 2.000.000 tersimpan. Ringkasan di form menampilkan jumlah disusutkan Rp -800.000 dan penyusutan bulanan Rp -66.666,667. Di Proses Penyusutan untuk bulan depan, aset ini ditandai "Sepenuhnya Disusutkan" padahal belum pernah disusutkan dan nilai bukunya masih Rp 1.200.000. Harapan: ditolak saat disimpan. ![nilai sisa di form](screenshots-ultimate/110-aset-nilai-sisa-lebih-besar.png) ![tersimpan](screenshots-ultimate/111-aset-tersimpan-nilai-sisa.png)
+
+### Temuan tingkat Rendah
+
+- **R47.** Pesan tolakan bercampur bahasa Inggris: "Useful life months minimal bernilai 1." dan "Disposal proceeds minimal bernilai 0." ![pesan campur](screenshots-ultimate/112-aset-pesan-inggris.png)
+- **R48.** Pilihan akun di form aset memuat semua akun, termasuk akun induk dan jenis lain (utang, ekuitas, pendapatan). Bagan akun bawaan juga tidak punya akun beban penyusutan; untuk uji ini saya pakai 5502 Beban Operasional Lainnya. ![pilihan akun](screenshots-ultimate/113-aset-pilihan-akun.png)
+- **R49.** Kolom Kategori di daftar aset menampilkan "equipment", sedangkan form dan detail menulis "Peralatan". ![kategori](screenshots-ultimate/114-aset-daftar-kategori.png)
+- **R50.** Proses Penyusutan massal untuk bulan yang belum tiba (Juni 2027) tetap menawarkan "Akan Disusutkan" dengan tombol aktif, dan baru ditolak setelah dikonfirmasi. Tolakannya sendiri benar. ![masa depan](screenshots-ultimate/116-penyusutan-masa-depan.png)
+- **R51.** Kecil-kecil: saat biaya minus ditolak, dialog konfirmasi tetap terbuka menutupi pesannya; tanggal "2027-01-01" menempel di ujung kalimat "Perubahan berlaku mulai periode berikutnya ..."; aset yang sudah punya jurnal dan sudah terjual masih menawarkan "Hapus" (tidak saya coba).
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Biaya perolehan minus | Ditolak, "Harus lebih besar dari nol" |
+| Umur manfaat 0 | Ditolak (lihat R47) |
+| Aset tanpa akun penyusutan | Tersimpan, dengan peringatan bahwa penyusutan tidak akan diposting |
+| Penyusutan Desember UJI Meja | Nilai buku jadi Rp 550.000; jurnal DEP-20261201-0001 debit 5502, kredit 1601, Rp 50.000 (![jurnal penyusutan](screenshots-ultimate/115-jurnal-penyusutan.png)) |
+| Penyusutan bulan yang sama dua kali | Tidak digandakan ("Sudah Diproses") |
+| Penyusutan bulan yang belum tiba | Ditolak saat dikonfirmasi |
+| Hasil pelepasan minus | Ditolak (lihat R47) |
+| Hitungan laba/rugi pelepasan | Benar: Rp 300.000 - Rp 550.000 = Rp -250.000 |
+
+Belum diuji: ubah estimasi, penilaian ulang, jurnal perolehan (perlu pengaturan cabang), dan hapus aset.
+
+## 11. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -380,5 +419,8 @@ Belum diuji: rekening bank (nomor rekening tidak saya isikan, itu bagian lu), se
 - **Pengaturan yang saya ubah:** Mode Mesin Kasir "Kasir 1" dari kosong menjadi "Ritel dan Restoran"; **Mode Restoran** di Konfigurasi POS dinyalakan (bawaan mati).
 
 - Metode pembayaran **Cek atau Giro** (dari template), pusat biaya **UJI-CC1** (dua, kode sama), aturan bank **UJI Biaya Admin**, kategori beban **UJI Listrik**, beban **EXP/2026/12/0001** (Rp 5.000) dan **0002** (Rp 7.000), keduanya ditandai dibayar.
+
+- **Fitur Bisnis: 15 saklar saya nyalakan** (jurnal berulang, anggaran, aset tetap dan penyusutan, keanggotaan/Cashback, diskon dan promosi, penilaian kinerja, OKR, pelatihan karyawan, pinjaman/kasbon, pelanggaran dan sanksi, kirim bahan ke pemasok luar, perencanaan kapasitas, persetujuan lembur, proyek konstruksi, rekrutmen). Sebelumnya hanya acara dan sewa kamar atau janji temu. Bisa dimatikan lagi di halaman yang sama.
+- Aset **FA/2026/0001** UJI Kulkas (Rp 1.200.000, nilai sisa Rp 2.000.000) dan **FA/2026/0002** UJI Meja (Rp 600.000, sudah dilepas seharga Rp 300.000), serta jurnal penyusutan **DEP-20261201-0001** (Rp 50.000).
 
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
