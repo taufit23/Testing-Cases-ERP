@@ -2,7 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Modul lain menyusul.
+
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Semua hasil bagian 1 sampai 9 diambil sebelum jam itu.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -31,9 +33,11 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Akuntansi: angkanya seimbang, tetapi penjualan tidak otomatis masuk pembukuan.** Jurnal POS dan pembelian dibuat sendiri, sedangkan faktur dan pembayaran penjualan baru masuk setelah diekspor manual satu per satu (T5). Jurnal juga bisa diposting ke akun induk (S14). Tolakan untuk jurnal tidak seimbang dan bulan yang sudah ditutup jalan.
 
+**Beban yang ditandai dibayar tidak masuk pembukuan.** Dua beban uji, dengan dan tanpa kategori, berstatus "Dibayar" tetapi tidak membuat jurnal sama sekali (T6).
+
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), dan Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), dan Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46).
 
 ## 1. Ketersediaan modul
 
@@ -47,7 +51,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Pembelian | Pembelian | Jalan, ada temuan, lihat bagian 6 |
 | Penjualan | Penjualan | Bermasalah, lihat bagian 7 |
 | Akuntansi | Akuntansi | Bermasalah, lihat bagian 8 |
-| Keuangan | Keuangan | Belum diuji |
+| Keuangan | Keuangan | Bermasalah, lihat bagian 9 |
 | Aset Tetap | Aset Tetap | Belum diuji |
 | SDM | HRM | Belum diuji |
 | Sewa | Sewa | Belum diuji |
@@ -316,11 +320,46 @@ Diuji: daftar jurnal, jurnal manual (tidak seimbang, seimbang, posting, balik), 
 | Laba Rugi Desember | Pendapatan Rp 248.000, beban Rp 2.000, laba Rp 246.000 (setelah ekspor manual penjualan) |
 | Neraca | Seimbang, dan memberi tahu bila ada dokumen tanpa jurnal serta akun bersaldo terbalik |
 
-Belum diuji: anggaran dan jurnal berulang (saklarnya mati), mata uang asing, konsolidasi cabang, tinjauan akuntan eksternal, tutup tahun, menu Beban, pusat biaya, dan jurnal nilai stok dari opname (barang yang diopname tidak punya harga pokok).
+Belum diuji: anggaran dan jurnal berulang (saklarnya mati), mata uang asing, konsolidasi cabang, tinjauan akuntan eksternal, tutup tahun, dan jurnal nilai stok dari opname (barang yang diopname tidak punya harga pokok).
 
-## 9. Data yang saya tambahkan atau ubah
+## 9. Keuangan
 
-- Bahasa tampilan akun diganti Inggris ke Indonesia, bilah sisi diciutkan.
+Diuji: Rekening Bank, Impor Rekening Koran, Aturan Bank, Rekening Bank Kontak, Metode Pembayaran, Settlement Pembayaran, Pembayaran Online, Pusat Biaya, Beban, dan Kategori Beban. Pengaturan Akuntansi dan Faktur Terkait di menu ini membuka halaman yang sama dengan modul Akuntansi, Penjualan, dan Pembelian.
+
+### Temuan tingkat Tinggi
+
+**T6. Beban yang dibayar tidak masuk pembukuan.** Saya buat **EXP/2026/12/0001** (Rp 5.000, tanpa kategori) dan **EXP/2026/12/0002** (Rp 7.000, kategori "UJI Listrik"), keduanya Tunai, lalu "Tandai Sebagai Dibayar". Status keduanya menjadi "Dibayar", tetapi daftar jurnal Desember tetap 18 baris dan tidak ada jurnal beban. Tidak ada tombol posting lain, dan tidak ada peringatan. Padahal keterangan halaman Beban menulis bahwa saat beban diposting sistem membuat jurnal memakai akun dari kategorinya. Form kategori sendiri hanya berisi Nama, Kategori Induk, dan Deskripsi, jadi **akun beban tidak bisa dipilih sama sekali**, walaupun keterangan halamannya menulis setiap kategori dipetakan ke akun beban. Akibatnya kas dan beban di laporan tidak mencatat pengeluaran ini. ![dua beban dibayar](screenshots-ultimate/108-beban-dua-duanya-dibayar.png) ![jurnal tanpa beban](screenshots-ultimate/109-jurnal-tanpa-beban.png) ![form kategori tanpa akun](screenshots-ultimate/107-kategori-beban-tanpa-akun.png)
+
+### Temuan tingkat Sedang
+
+- **S17. Kode pusat biaya kembar diterima.** Setelah "UJI Pusat Biaya Toko" berkode UJI-CC1 dibuat, pusat biaya kedua dengan kode UJI-CC1 juga tersimpan. Harapan: ditolak, apalagi form menyatakan kode diperiksa keunikannya. ![dua kode sama](screenshots-ultimate/103-pusat-biaya-kode-kembar.png)
+
+### Temuan tingkat Rendah
+
+- **R40.** Form rekening bank menampilkan satu pesan wajib isi setiap kali (nama akun dulu, lalu nama bank), bukan semuanya sekaligus. ![validasi satu-satu](screenshots-ultimate/102-bank-validasi-satu-satu.png)
+- **R41.** Istilah tidak seragam: menu "Beban" berjudul "Biaya"; menu "Settlement Pembayaran" berjudul "Penyelesaian Pembayaran Online"; tab di Pembayaran Online bertuliskan "Biaya" (dugaan saya terjemahan dari "Charges"); kolom "Akun Penghitung" di daftar aturan bank disebut "Akun Lawan" di formnya.
+- **R42.** Total di form beban ditulis "5,000" dengan koma, sedangkan isian dan daftar memakai titik ("5.000").
+- **R43.** Daftar aturan bank tidak menampilkan batas nominal minimum dan maksimum. Pilihan akun lawannya juga memuat akun induk (sama seperti S14).
+- **R44.** Di bawah nama kategori beban tampil kode internal akun ("...-exp-cat").
+- **R45.** Menu baris beban yang sudah "Dibayar" masih menawarkan Ubah dan Hapus (hasilnya belum saya coba).
+- **R46.** Kecil-kecil: pesan impor template berbunyi "1 Berhasil dibuat., 1 Dilewati"; judul kedua dialog ubah hanya "Ubah"; halaman "tidak ditemukan" (404) berbahasa Inggris; saklar "Dompet Cashback" tampil di form metode pembayaran padahal fitur Cashback mati.
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Impor template metode pembayaran "Cek atau Giro" bersama "Transfer Bank" yang sudah ada | Satu dibuat, duplikat dilewati |
+| Impor Rekening Koran tanpa rekening bank | Ada petunjuk tambah rekening, Simpan mati (![petunjuk](screenshots-ultimate/104-impor-koran-butuh-rekening.png)) |
+| Aturan bank dengan minimum 100.000 dan maksimum 50.000 | Ditolak (![batas terbalik](screenshots-ultimate/105-aturan-bank-batas-terbalik.png)) |
+| Aturan bank yang benar, pusat biaya, kategori beban | Tersimpan |
+| Harga beban minus | Ditolak (![harga minus](screenshots-ultimate/106-beban-harga-negatif.png)) |
+| Settlement Pembayaran dan Pembayaran Online | Terbuka, masih kosong |
+
+Belum diuji: rekening bank (nomor rekening tidak saya isikan, itu bagian lu), sehingga impor rekening koran dan rekonsiliasi belum bisa dijalankan sampai selesai; rekening bank kontak (alasan sama); pembayaran online dan settlement (butuh akun payment gateway).
+
+## 10. Data yang saya tambahkan atau ubah
+
+- Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
 - Sesi kas **CS/2026/12/25/001**: saldo awal Rp 200.000, ditutup dengan hitungan Rp 190.000 (selisih -Rp 2.000, tercatat di jurnal selisih).
 - Penjualan **POS/2026/12/25/0001** Rp 36.000, lalu refund Rp 18.000.
@@ -339,5 +378,7 @@ Belum diuji: anggaran dan jurnal berulang (saklarnya mati), mata uang asing, kon
 - Pelanggan **UJI Pelanggan Toko**, pesanan **SO/2026/12/0001** (25 pcs; 10 dikirim, Rp 180.000 ditagih), surat jalan **DO/2026/12/0001** (disetujui, 10 pcs), faktur **INV-S/2026/12/0001**, pembayaran **PAY-S/2026/12/0001** (ditandai diterima, tanpa metode), retur **RTN/2026/12/0001** (2 pcs). Stok UJI Kopi Susu sekarang 10 pcs.
 - Jurnal **SJ-SI-20261225-0001** dan **SJ-SPB-20261225-0001** (ekspor manual dari faktur dan pembayaran di atas). Jurnal manual **JRN-202612-0001** (Rp 50.000) dan **JRN-202612-0002** (Rp 1.000 ke akun induk), keduanya sudah diposting lalu dibalik. Uji tutup periode Desember ditolak, tidak ada periode yang berubah.
 - **Pengaturan yang saya ubah:** Mode Mesin Kasir "Kasir 1" dari kosong menjadi "Ritel dan Restoran"; **Mode Restoran** di Konfigurasi POS dinyalakan (bawaan mati).
+
+- Metode pembayaran **Cek atau Giro** (dari template), pusat biaya **UJI-CC1** (dua, kode sama), aturan bank **UJI Biaya Admin**, kategori beban **UJI Listrik**, beban **EXP/2026/12/0001** (Rp 5.000) dan **0002** (Rp 7.000), keduanya ditandai dibayar.
 
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
