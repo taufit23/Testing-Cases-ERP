@@ -162,7 +162,7 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 
 - **S7. Warna meja "Siap Diantarkan" sama dengan "Tersedia".** Meja terisi yang makanannya siap tampak seperti meja kosong. ![denah](screenshots-ultimate/32-denah-u1-siap-u2-terisi.png) ![terisi sama dengan kosong](screenshots-ultimate/29-denah-warna-terisi-sama-dengan-kosong.png)
 - **S8. Item pesanan bisa dihapus tanpa alasan** (masih sama seperti ronde resto). ![hapus](screenshots-ultimate/25-resto-hapus-item-tanpa-alasan.png)
-- **S9. Tombol Bayar aktif padahal item belum disajikan.** Ditolak baru setelah layar pembayaran diisi ("Pesanan memiliki item yang belum disajikan."), tanpa petunjuk harus ke mana. Item berlabel "Siap Diantarkan" tetap berlabel itu setelah disajikan, jadi kasir tidak bisa membedakan. ![ditolak](screenshots-ultimate/34-bayar-ditolak-item-belum-disajikan.png)
+- **S9. Tombol Bayar aktif padahal item belum disajikan.** Ditolak baru setelah layar pembayaran diisi ("Pesanan memiliki item yang belum disajikan."), tanpa petunjuk harus ke mana. Di terminal POS, item berlabel "Siap Diantarkan" tetap berlabel itu setelah disajikan, jadi kasir tidak bisa membedakan. ![ditolak](screenshots-ultimate/34-bayar-ditolak-item-belum-disajikan.png)
 - **S10. Bahan mentah bisa dijual Rp 0 di kasir ritel.** Produk bahan (UJI Beras) yang tanpa harga tetap tampil dan bisa dipilih di terminal.
 
 ### Temuan tingkat Rendah
@@ -205,6 +205,25 @@ Akun Ultimate tidak berisi lantai, area, meja, atau stasiun dapur. Saya buat dat
 | Laporan selisih bahan | Teoretis 0,4 kg, limbah 0,1, kurang 0,5, bersih 0,6 kg; angkanya cocok ([gambar](screenshots-ultimate/48-laporan-selisih-bahan.png)) |
 
 Belum diuji: batas persentase selisih yang memerlukan persetujuan (Pengaturan Bahan Lanjutan).
+
+### Cek ulang temuan ronde resto
+
+Temuan dari laporan modul resto, dicoba lagi di akun Ultimate:
+
+| Temuan ronde resto | Hasil di Ultimate |
+| --- | --- |
+| K1, tagihan tidak bisa dibayar | Tidak muncul setelah "Mode Restoran" dinyalakan: tagihan meja lunas |
+| T1, diskon baris tidak divalidasi | Diskon melebihi harga ditolak. Minus diubah diam-diam jadi positif (R1) |
+| T2, resep tanpa satuan | Sekarang ada pilihan satuan, tetapi satuan yang salah masih bisa disimpan (T2 di atas) |
+| T3, void pesanan tersaji tanpa alasan | **Sudah beres.** Alasan wajib, tombol mati saat kosong atau hanya spasi ([item disajikan](screenshots-ultimate/448-resto-ulang-item-disajikan.png), [minta alasan](screenshots-ultimate/449-resto-ulang-void-minta-alasan.png), [hanya spasi](screenshots-ultimate/450-resto-ulang-void-alasan-spasi.png)) |
+| T4, tamu QR bisa memesan bahan baku | Tidak muncul: menu tamu hanya produk kanal Restoran |
+| T5, halaman QR tanpa login tanpa teks | Belum dicek ulang (harus keluar dari akun, sesi login Anda akan hilang) |
+| S1, tamu melebihi kapasitas | Sudah ditolak |
+| S2, reservasi tanggal lewat | **Sudah beres.** Ditolak: "Tanggal reservasi tidak boleh di masa lalu." ([daftar](screenshots-ultimate/444-resto-ulang-daftar-pemesanan.png), [isian](screenshots-ultimate/445-resto-ulang-form-pemesanan-tanggal-lewat.png), [ditolak](screenshots-ultimate/446-resto-ulang-tanggal-lewat-ditolak.png)) |
+| S3, bahan baku bisa dijual Rp 0 | Masih bisa di kasir ritel (S10) |
+| S4 (biaya stok masuk), S5 (menu habis di keranjang tamu) | Belum dicek ulang |
+
+Pesanan yang dipakai untuk uji void tetap terbuka, void tidak saya teruskan ([sebelum disajikan](screenshots-ultimate/447-resto-ulang-pesanan-u2.png)).
 
 ## 5. Persediaan
 
@@ -890,7 +909,7 @@ Belum diuji: setujui, tolak, dan minta revisi oleh penyetuju lain, batas nominal
 - Lantai **UJI Lantai 1**, area **UJI Ruang Utama**, meja **U1** dan **U2**.
 - Produk **UJI Nasi Goreng** dan **UJI Beras** (stok awal 10 kg), resep 0,2 kg.
 - Penjualan **POS/2026/12/25/0004** dan **0005** (masing-masing Rp 25.000).
-- Pesanan **ORD/2026/12/0001** (dari QR, "UJI Tamu", sudah lunas; satu item saya hapus) dan **ORD/2026/12/0002** (meja U2, masih terbuka).
+- Pesanan **ORD/2026/12/0001** (dari QR, "UJI Tamu", sudah lunas; satu item saya hapus) dan **ORD/2026/12/0002** (meja U2, masih terbuka; itemnya saya tandai "Makanan Disajikan" saat cek ulang). Reservasi tanggal lewat ditolak, jadi tidak tersimpan.
 - Koneksi pesan antar **UJI GoFood Manual** (komisi 20%, entri manual). Pesanan antar tidak tersimpan.
 - Catatan bahan UJI Beras: limbah 0,1 kg (**ADJ/2026/12/0001**) dan hitung fisik ke 9 kg (**ADJ/2026/12/0002**).
 - Stok opname **STK/2026/12/0001**: UJI Kopi Susu dari 19 menjadi 18 pcs.
