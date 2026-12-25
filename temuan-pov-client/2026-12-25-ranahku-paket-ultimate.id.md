@@ -2,9 +2,9 @@
 
 Tanggal uji: 25 Desember 2026 (WIB). Diuji lewat browser pada akun uji paket **Ultimate** masa trial, sebagai Owner. Tidak ada perbaikan kode, pembayaran paket, upgrade, undangan pengguna, atau pesan yang dikirim.
 
-**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Modul lain menyusul.
+**Status laporan: masih berjalan.** POS dan pembayaran sudah diuji. Restoran sudah diuji: meja sampai lunas, limbah, hitung fisik, prakiraan, dan selisih bahan; pesan antar terhenti karena tidak bisa dinyalakan (T3). Persediaan sudah diuji untuk stok opname, riwayat stok, dan jual melebihi stok. Pembelian sudah diuji dari pesanan sampai retur. Penjualan sudah diuji dari pesanan, surat jalan, faktur, pembayaran, sampai retur. Akuntansi sudah diuji untuk jurnal, periode, neraca saldo, laba rugi, dan neraca. Keuangan sudah diuji untuk bank, metode pembayaran, pusat biaya, dan beban. Aset Tetap sudah diuji untuk buat aset, penyusutan, dan penjualan aset. HRM sudah diuji untuk karyawan, cuti, penggajian, slip gaji, dan kasbon. Sewa sudah diuji dari aset, pesanan, faktur, pembayaran, sampai pengembalian. Modul lain menyusul.
 
-Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap) dan 11 (HRM) sesudahnya. Selama menguji kedua bagian itu menu di bilah sisi tidak pernah hilang.
+Sampai bagian 8, sebagian halaman saya buka lewat alamat atau pencarian menu. Mulai bagian 9 saya berpindah lewat bilah sisi. Sekitar pukul 14.13 WIB aplikasi mulai di-deploy ulang, jadi hasil sebelum dan sesudah jam itu bisa berasal dari versi yang berbeda. Hasil bagian 1 sampai 9 diambil sebelum jam itu; bagian 10 (Aset Tetap), 11 (HRM), dan 12 (Sewa) sesudahnya. Selama menguji ketiga bagian itu menu di bilah sisi tidak pernah hilang.
 
 Sumber harapan: `paket-langganan/README.md` dan `paket-langganan/05-tier-ultimate.id.md`.
 
@@ -27,6 +27,8 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Stok opname jalan.** Selisih terhitung benar, stok di kasir ikut berubah, dan jual melebihi stok ditolak.
 
+**Sewa perlu dibenahi:** 5 unit bisa disewakan padahal hanya ada 1 (T11), dan pembayaran melebihi tagihan diterima sampai sisa faktur minus (T12).
+
 **Pembelian jalan** dari pesanan sampai bayar dan retur, dan stoknya cocok. Tetapi tombol "Buat Retur" di penerimaan barang mati (S11).
 
 **Penjualan menyesatkan di status pesanan.** Kirim sebagian, tagih sebagian, dan retur jalan dengan stok yang cocok. Tetapi pesanan langsung berstatus "Dibayar" padahal baru 10 dari 25 pcs dikirim dan Rp 180.000 dari Rp 450.000 dibayar (T4). Pembayaran pelanggan juga bisa ditandai diterima tanpa metode bayar (S13).
@@ -41,7 +43,7 @@ Temuan lama yang sekarang sudah tertangani di POS:
 
 **Sebagian besar fitur paket mati secara bawaan.** Di halaman Fitur Bisnis, 31 dari 33 saklar mati (bagian 1).
 
-Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), dan HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61).
+Yang perlu dibereskan sejauh ini: POS di bagian 2 (S1 s.d. R4), restoran di bagian 4 (T1 s.d. T3 tingkat Tinggi, S7 s.d. R18), Persediaan di bagian 5 (R19 s.d. R21), Pembelian di bagian 6 (S11 s.d. R26), Penjualan di bagian 7 (T4 tingkat Tinggi, S13, R27 s.d. R33), Akuntansi di bagian 8 (T5 tingkat Tinggi, S14 s.d. S16, R34 s.d. R39), Keuangan di bagian 9 (T6 tingkat Tinggi, S17, R40 s.d. R46), Aset Tetap di bagian 10 (T7 tingkat Tinggi, S18, R47 s.d. R51), HRM di bagian 11 (T8 s.d. T10 tingkat Tinggi, S19 s.d. S23, R52 s.d. R61), dan Sewa di bagian 12 (T11 dan T12 tingkat Tinggi, S24, S25, R62 s.d. R68).
 
 ## 1. Ketersediaan modul
 
@@ -58,7 +60,7 @@ Keterangan: **Jalan** = sesuai harapan. **Bermasalah** = ada tetapi gagal sebagi
 | Keuangan | Keuangan | Bermasalah, lihat bagian 9 |
 | Aset Tetap | Aset Tetap | Bermasalah, lihat bagian 10 |
 | SDM | HRM | Bermasalah, lihat bagian 11 |
-| Sewa | Sewa | Belum diuji |
+| Sewa | Sewa | Bermasalah, lihat bagian 12 |
 | Kanvasing | Canvassing | Belum diuji |
 | Manufaktur | Manufaktur | Belum diuji |
 | Pertambangan | Penambangan | Belum diuji |
@@ -73,7 +75,7 @@ Menu lain yang juga tampil: Hotel dan Reservasi, Meja Layanan, Layanan Internal,
 
 Di pencarian menu (Ctrl+K) ada grup "Switched Off Features": Akun/Pengajuan/Pengaturan Portal, Aturan Cashback, Tingkat Member, Promosi, Diskon, Kurs, Jurnal Berulang, Anggaran. Semuanya mati secara bawaan dan bisa dinyalakan. Dokumen menulis loyalti dan portal sebagai "Tersedia", jadi klien baru tidak akan melihatnya sebelum dinyalakan.
 
-Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 12). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
+Sumber saklarnya ada di Manajemen Cabang, Akses dan Pengaturan Organisasi, **Fitur Bisnis**. Di akun uji ini hanya 2 dari 33 saklar menyala (acara, dan sewa kamar atau janji temu). Yang mati antara lain aset tetap dan penyusutan, anggaran, diskon, keanggotaan, portal, batch dan kedaluwarsa, penilaian kinerja, OKR, pelatihan, kasbon, perencanaan material, dan rekrutmen. Di pencarian menu, grup Aset Tetap belum berisi daftar aset. Ternyata benar karena saklarnya mati: setelah dinyalakan, menu Aset muncul (bagian 10). Angka 2 dari 33 adalah kondisi awal; saat menguji Aset Tetap saya menyalakan 15 saklar (bagian 13). ![saklar atas](screenshots-ultimate/41-fitur-bisnis-mati-bagian-atas.png) ![saklar bawah](screenshots-ultimate/42-fitur-bisnis-mati-bagian-bawah.png)
 
 Manual di menu Bantuan juga memuat bab Kerjasama, tetapi menunya belum saya temukan.
 
@@ -467,7 +469,49 @@ Angka Rp 1.150.000 persis sama kalau aplikasi menganggap gaji 12 bulan penuh tan
 
 Belum diuji: absensi, lembur, klaim biaya, THR, komisi, penilaian kinerja, disiplin, rekrutmen, menyetujui slip gaji dan unduh PDF, serta pencairan dan potongan kasbon.
 
-## 12. Data yang saya tambahkan atau ubah
+## 12. Sewa
+
+Diuji: buat aset, pesanan, aktivasi, faktur, pembayaran, jurnal, pengembalian, dan penyelesaian pesanan. Data uji: aset **UJI Tenda** (UJI-SW1, Rp 50.000 per hari, **1 unit**), pesanan **RNT/2026/12/0001** untuk **UJI Pelanggan Toko**, 28 s.d. 30 Desember.
+
+### Temuan tingkat Tinggi
+
+**T11. Bisa menyewakan lebih banyak unit daripada yang ada.** Aset UJI Tenda hanya 1 unit, tetapi pesanan dengan jumlah **5** tersimpan sebagai Draf dan bisa **diaktifkan**, total Rp 500.000. Tidak ada peringatan stok. Harapan: ditolak karena melebihi unit tersedia. ![pesanan 5 unit](screenshots-ultimate/132-sewa-pesanan-melebihi-unit.png) ![diaktifkan](screenshots-ultimate/133-sewa-diaktifkan-toast.png) ![status aktif](screenshots-ultimate/134-sewa-pesanan-aktif.png)
+
+**T12. Pembayaran melebihi sisa tagihan diterima.** Faktur Rp 500.000, saya bayar **Rp 600.000**. Form menulis "Sisa: Rp 500.000" tetapi tetap menyimpan. Pembayaran bisa diajukan (langsung "Disetujui"), ditandai diterima, dan jurnalnya diposting. Faktur menjadi "Dibayar" dengan **Sisa Rp -100.000**, dan jurnal mengkredit Piutang Usaha Rp 600.000 padahal piutang faktur ini hanya Rp 500.000. Faktur yang melebihi total pesanan (Rp 900.000) justru ditolak, jadi pembayaran seharusnya punya batas yang sama. ![konfirmasi bayar 600rb](screenshots-ultimate/145-sewa-bayar-600rb-konfirmasi.png) ![draf](screenshots-ultimate/146-sewa-bayar-600rb-draf.png) ![disetujui](screenshots-ultimate/147-sewa-bayar-600rb-disetujui.png) ![sisa minus](screenshots-ultimate/150-sewa-faktur-kelebihan-bayar.png) ![daftar faktur](screenshots-ultimate/169-sewa-daftar-faktur-sisa-minus.png) ![posting jurnal](screenshots-ultimate/151-sewa-bayar-jurnal-diposting.png) ![jurnal pembayaran](screenshots-ultimate/153-sewa-jurnal-pembayaran.png)
+
+### Temuan tingkat Sedang
+
+- **S24. Tanggal diterima mundur sehari.** Di dialog "Tandai Diterima" saya isi 25 Desember 2026, yang tersimpan **24 Desember 2026**. Browser uji memakai zona UTC, jadi mohon dicek lagi dari browser ber-zona WIB. ![dialog tanggal 25](screenshots-ultimate/148-sewa-tandai-diterima.png) ![tersimpan 24](screenshots-ultimate/149-sewa-diterima-tanggal-mundur.png)
+- **S25. Aset tidak bisa dipesan untuk tanggal lain selama ada pesanan aktif.** Setelah pesanan 28 s.d. 30 Desember diaktifkan, form pesanan untuk 10 s.d. 12 Januari 2027 tidak menawarkan aset apa pun ("Tidak ada data"). Aset baru muncul lagi setelah pesanan diselesaikan. Akibatnya klien tidak bisa mencatat pemesanan di muka. ![aset hilang](screenshots-ultimate/135-sewa-aset-hilang-januari.png) ![muncul lagi](screenshots-ultimate/166-sewa-aset-tersedia-lagi.png)
+
+### Temuan tingkat Rendah
+
+- **R62.** Setelah semua 5 unit dikembalikan dan returnya disetujui, pesanan tetap "Aktif" sampai "Selesai" ditekan sendiri, tanpa petunjuk. ![masih aktif](screenshots-ultimate/161-sewa-pesanan-masih-aktif.png)
+- **R63.** Tarif harian minus ditolak, tetapi pesannya "Tarif harian wajib diisi.", bukan bahwa nilainya tidak boleh minus. ![tarif minus](screenshots-ultimate/165-sewa-tarif-negatif-ditolak.png)
+- **R64.** Bahasa Inggris tersisa: status aset "available" dan kondisi retur "good". ![status aset](screenshots-ultimate/164-sewa-daftar-aset.png) ![kondisi retur](screenshots-ultimate/159-sewa-retur-draf-good.png)
+- **R65.** Saat tanggal selesai lebih awal dari tanggal mulai, ringkasan tetap menghitung "1 Hari". Penolakan saat disimpan sudah benar. ![tanggal terbalik](screenshots-ultimate/167-sewa-tanggal-terbalik.png)
+- **R66.** Pilihan kontak pesanan sewa memuat pemasok (UJI Pemasok Beras). ![kontak](screenshots-ultimate/168-sewa-kontak-memuat-pemasok.png)
+- **R67.** Tombol yang tidak pada tempatnya: faktur yang sudah lunas masih menawarkan "Buat Pembayaran" dan "Hapus" (keduanya tidak saya coba dari tombol itu), dan pesanan "Selesai" masih menawarkan "Buat Faktur Sewa" dan "Buat Retur Sewa" (tidak saya coba). ![pesanan selesai](screenshots-ultimate/163-sewa-pesanan-selesai.png)
+- **R68.** Tanggal di kepala jurnal memakai format 2026-12-25, berbeda dengan halaman lain.
+
+### Yang jalan
+
+| Uji | Hasil |
+| --- | --- |
+| Daftar pesanan | Tampil (![daftar pesanan](screenshots-ultimate/136-sewa-daftar-pesanan.png)) |
+| Faktur dari pesanan | Terisi otomatis sebesar sisa tagihan (![form faktur](screenshots-ultimate/137-sewa-form-faktur.png)) |
+| Faktur melebihi total pesanan (Rp 900.000) | Ditolak setelah konfirmasi (![konfirmasi](screenshots-ultimate/138-sewa-faktur-konfirmasi.png) ![ditolak](screenshots-ultimate/139-sewa-faktur-melebihi-ditolak.png)) |
+| Faktur Rp 500.000 | Draf, lalu diajukan dan langsung "Disetujui" (![draf](screenshots-ultimate/140-sewa-faktur-draf.png) ![disetujui](screenshots-ultimate/141-sewa-faktur-disetujui.png)) |
+| Jurnal faktur | Seimbang: debit 1121 Piutang Usaha, kredit 4002 Pendapatan Sewa (![konfirmasi](screenshots-ultimate/142-sewa-konfirmasi-jurnal.png) ![diposting](screenshots-ultimate/143-sewa-jurnal-diposting.png) ![daftar jurnal](screenshots-ultimate/152-sewa-daftar-jurnal.png) ![baris jurnal](screenshots-ultimate/154-sewa-jurnal-faktur.png)) |
+| Form pengembalian | Terisi dari pesanan (![daftar retur](screenshots-ultimate/155-sewa-daftar-retur.png) ![form retur](screenshots-ultimate/156-sewa-form-retur.png)) |
+| Kembali 10 unit dari 5 yang disewa | Ditolak (![isi 10](screenshots-ultimate/157-sewa-retur-isi-10.png) ![ditolak](screenshots-ultimate/158-sewa-retur-melebihi-ditolak.png)) |
+| Pengembalian 5 unit | Tersimpan dan disetujui (![retur disetujui](screenshots-ultimate/160-sewa-retur-disetujui.png)) |
+| Faktur lunas di form pembayaran baru | Tidak ditawarkan lagi (![pilihan faktur](screenshots-ultimate/170-sewa-faktur-lunas-tidak-ditawarkan.png)) |
+| Menyelesaikan pesanan | Dialog tanggal retur, deposit, dan jumlah dibayar; status jadi "Selesai" (![dialog](screenshots-ultimate/162-sewa-dialog-selesai.png)) |
+
+Belum diuji: penawaran sewa, entri penggunaan, penagihan berdasarkan penggunaan, deposit bernilai, diskon dan pajak sewa, dan aset bersama (lebih dari 1 unit).
+
+## 13. Data yang saya tambahkan atau ubah
 
 - Bahasa tampilan akun diganti Inggris ke Indonesia; bilah sisi sempat saya ciutkan, sekarang terbuka lagi.
 - Produk **UJI Kopi Susu 250ml** (SKU UJI-KS250), stok awal 20, harga Rp 18.000.
@@ -497,5 +541,6 @@ Belum diuji: absensi, lembur, klaim biaya, THR, komisi, penilaian kinerja, disip
 - HRM: dua departemen berkode **UJI-DEP**; karyawan **EMP/2026/0001** UJI Karyawan Satu dan **EMP/2026/0002** UJI Karyawan Dua (tanpa akun login); saldo Cuti Tahunan 2026 untuk karyawan satu (12 hari) dan cuti **LVR/2026/12/0001** (28-29 Desember).
 - Penggajian Desember 2026 (diproses) dan November 2026 (diproses, disetujui, ditandai dibayar, hanya catatan), dua jurnal gaji otomatis, serta slip **SLIP/2026/12/00001** dan **00002** (Draf).
 - Jenis pinjaman **UJI Kasbon** dan kasbon **LN/2026/0001** Rp 900.000 (Draf).
+- Sewa: aset **UJI-SW1** UJI Tenda; pesanan **RNT/2026/12/0001** (5 unit, sekarang "Selesai"); faktur **INV-R/2026/12/0001** Rp 500.000 ("Dibayar"); pembayaran **PAY-R/2026/12/0001** Rp 600.000 ("Diterima"); jurnal **RJ-RI-20261225-0001** dan **RJ-PAY-R-20261225-0001**; pengembalian **RTN-R/2026/12/0001** (5 unit, disetujui).
 
 Semua pembayaran hanya catatan di aplikasi uji. Yang saya hapus hanya satu surat jalan Draf buatan saya sendiri (25 pcs, bernomor DO/2026/12/0001).
