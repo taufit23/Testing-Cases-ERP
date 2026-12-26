@@ -145,8 +145,18 @@ Temuan tambahan: `/reports/ap-aging` menampilkan saldo buku pembantu Rp 13.154.0
 | SM-051 | Diperbaiki | Kolom Referensi memakai nama yang terbaca. |
 | SM-052 | Data lama | Pembuatan dan pengubahan sudah menolak kode ganda. Kode ganda yang ada perlu diubah manual. |
 | SM-056 | Diperbaiki sebagian | Teks varians bahan diganti kalimat utuh (terisi saat terjemahan deploy). Dua label kasir sudah benar di tabel terjemahan. |
-| SM-003, SM-004, SM-053, SM-058 | Belum | Soal isi terjemahan dan data master, bukan kode. |
-| SM-005, SM-021, SM-032, SM-033, SM-044, SM-050 | Belum | Penyempurnaan tampilan atau fitur baru. |
+| SM-003 | Sudah benar | Judul halaman memakai key terjemahan dan baris bahasa Indonesia sudah terisi (Koneksi Kalender, Stok Opname, Komisi Staf). Yang tampil Inggris adalah tampilan dengan bahasa bawaan sistem (English); ubah di `/core/languages` bila ingin Indonesia. |
+| SM-004 | Diperbaiki | Kolom "Name" kosong di template status dibuang; enam deskripsi status bawaan diterjemahkan (migration, berlaku setelah deploy). |
+| SM-053 | Diperbaiki sebagian | Label "Memproses" menjadi "Diproses". Nama status mengikuti master status. Rentang 31-05..30-06 dan 31-07..30-08 sesuai tanggal tutup buku gaji 30. |
+| SM-058 | Sesuai rancangan | Peringatan dari server memakai bahasa akun. Pendapatan Rp 0 karena jurnal penjualan menunggu tinjauan. |
+| SM-005 | Diperbaiki sebagian | Tahap penagihan kini "14 hari". `written_warning`, `sp1`, `survey_variance` adalah kolom Kode isian pengguna, ditampilkan di samping nama. |
+| SM-006 (tab) | Diperbaiki | Tab "Uncategorized" tidak lagi ganda. |
+| SM-021 | Sesuai rancangan | Alasan penyesuaian adalah master per cabang; cabang ini memakai pertambangan. Bisa dinonaktifkan bila tidak perlu. |
+| SM-032 | Diperbaiki | Kotak teks bantuan halaman diperbesar. |
+| SM-033 | Ditambahkan | Saklar "belum diterjemahkan" di halaman terjemahan. |
+| SM-044 | Ditambahkan | Menu akun punya pilihan menyembunyikan email di layar. |
+| SM-050 | Diperbaiki | Setup cabang menampilkan nama status, bukan ID. |
+| Umur utang vs buku besar (selisih Rp 19.154.000) | Data | Jurnal pembelian masih menunggu tinjauan sehingga belum masuk buku besar. Laporan kini menyebut nomor jurnalnya; posting jurnal tersebut untuk menutup selisih. |
 | SM-013, SM-054, SM-055, SM-059 | Sesuai rancangan | Produksi belum ditutup, penyusutan sudah diproses, batas kelebihan produksi kosong, layar kasir tidak ikut tema. |
 | SM-057 (GR belum dijurnal), SM-020, SM-031, SM-041, SM-060, SM-061, SM-062 | Data uji | Tidak diubah. |
 | SM-040, SM-042, SM-043 | Perlu keputusan | Privasi dan lisensi gambar sebelum manual dipublikasikan. |
