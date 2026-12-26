@@ -1031,7 +1031,7 @@ Kode sudah di-commit, **belum di-push dan belum di-deploy**, jadi uji ulang sete
 | R60, R62, R63, R77 | 🟢 Selesai | Pesan kasbon menyebut angka yang diisi dan batasnya, pengingat menyelesaikan sewa, pesan tarif minus, satu tooltip saja. `5881e2d6`, `adac35f6`, `52da69e3` |
 | R61 | 🟡 Dibiarkan | Memang butuh pengguna berperan penyetuju; pesannya sudah menyebut peran itu. |
 | R74 | 🟡 Dibiarkan | Disengaja. Syarat perpindahan status bisa diatur di alur kerja proyek. |
-| R81 | 🟡 Dibiarkan | Tidak bisa direproduksi dari kode. Mohon dicatat halaman dan waktunya bila muncul lagi. |
+| R81 | 🟡 Ditangani sebagian | Penyebab pastinya belum terbukti. Dugaan: permintaan gagal tampil seperti data kosong. Sejak 2026-12-26 dicoba sekali lagi dan diberi pemberitahuan bila tetap gagal. |
 | R91, R92, R93, R95 | 🟢 Selesai | Pratinjau templat, skrip ditolak saat disimpan, label bahasa dan nama kampanye, alasan akses ditolak ditampilkan. `5881e2d6`, `adac35f6`, `cc62c7f8` |
 | R99 | 🟢 Selesai | Tanggal di luar batas kini diberi tahu, tidak lagi hilang diam-diam. `6b128a80` |
 | R111, R115 | 🟡 Sebagian | Nama menu dan judul sudah disamakan. Grup ganda dibiarkan karena menu modul bersama memang sengaja tampil di dua tempat. |

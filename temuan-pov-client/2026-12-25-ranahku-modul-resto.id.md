@@ -207,4 +207,4 @@ Kode sudah di-commit, **belum di-push dan belum di-deploy**, jadi uji ulang sete
 | Rendah: minuman beralkohol | 🟢 Selesai | Restoran bisa menulis catatan sendiri untuk tamu di Konfigurasi Restoran; tidak ada batas usia otomatis. |
 | Rendah: pesanan terbuka terlihat lewat link meja | 🟡 Dibiarkan | Bawaan cara kerja QR per meja: semua tamu di meja itu berbagi satu pesanan. |
 | Rendah: halaman login kosong setelah keluar | 🟡 Dibiarkan | Penyebabnya tidak ditemukan dari kode. |
-| Rendah: Mulai Cepat Jenis Pesanan 0/3 | 🟡 Dibiarkan | Belum ditelusuri. |
+| Rendah: Mulai Cepat Jenis Pesanan 0/3 | ✅ Selesai | Hitungannya terbalik (yang belum dibuat ditampilkan sebagai yang sudah). Sudah diperbaiki 2026-12-25. |
