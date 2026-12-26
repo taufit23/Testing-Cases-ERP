@@ -123,3 +123,30 @@ Temuan tambahan: `/reports/ap-aging` menampilkan saldo buku pembantu Rp 13.154.0
 - Pengisian data uji untuk modul kosong lalu pengambilan ulang gambar "terisi" belum dikerjakan.
 - 55 gambar lama masih gelap (lihat bagian 3b); daftar berkasnya bisa dihitung dengan `git ls-files public/manual` dikurangi berkas yang berstatus modified.
 - Bagian ringkasan akhir pada `TEMUAN-UJI-PAKET-ENTERPRISE.id.md` belum diperbarui.
+
+## 5. Tindak lanjut (2026-12-26, belum di-deploy dan belum diuji di peramban)
+
+| ID | Status | Catatan |
+| --- | --- | --- |
+| SM-001 | Diperbaiki | Migrasi mengganti key mentah di deskripsi peran dengan kalimatnya. |
+| SM-002 | Diperbaiki | Teks Inggris di tabel terjemahan sudah dibetulkan langsung. |
+| SM-010 | Diperbaiki sebagian | Hari libur yang dimasukkan belakangan kini dikecualikan. Kalender cabang pusat memang belum memuat 25 Des: perlu ditambahkan, lalu 38 draf lama ditinjau. |
+| SM-011 | Diperbaiki | Jurnal tidak bisa dinyalakan tanpa ketiga akun. |
+| SM-012 | Diperbaiki | Sewa lewat tenggat yang belum kembali ikut dihitung. "Aset disewa" dan "sewa aktif" memang satuan berbeda (aset dan order). |
+| SM-006 | Diperbaiki sebagian | Label Ya/Tidak. Dua tab "Uncategorized" belum ditangani. |
+| SM-007 | Diperbaiki | Judul kolom dipendekkan. |
+| SM-014 | Diperjelas | Kamar bulanan memang tidak masuk okupansi malam; kini ada keterangannya. |
+| SM-015 | Diperbaiki | Jumlah pengguna melebihi paket diberi warna merah. |
+| SM-016 | Diperbaiki | Peringatan bahwa nilai stok belum lengkap. |
+| SM-017 | Bukan bug | Tautan publiknya `/careers/{kode}`; `/careers` tanpa kode memang tidak ada. |
+| SM-018, SM-057 (tombol) | Sudah ada | Alasan tampil sebagai tooltip pada tombol nonaktif. |
+| SM-019 | Sudah ada | Saklar tanpa akun nonaktif dengan alasan. |
+| SM-030 | Diperbaiki | Kolom Total tidak dipatah. |
+| SM-051 | Diperbaiki | Kolom Referensi memakai nama yang terbaca. |
+| SM-052 | Data lama | Pembuatan dan pengubahan sudah menolak kode ganda. Kode ganda yang ada perlu diubah manual. |
+| SM-056 | Diperbaiki sebagian | Teks varians bahan diganti kalimat utuh (terisi saat terjemahan deploy). Dua label kasir sudah benar di tabel terjemahan. |
+| SM-003, SM-004, SM-053, SM-058 | Belum | Soal isi terjemahan dan data master, bukan kode. |
+| SM-005, SM-021, SM-032, SM-033, SM-044, SM-050 | Belum | Penyempurnaan tampilan atau fitur baru. |
+| SM-013, SM-054, SM-055, SM-059 | Sesuai rancangan | Produksi belum ditutup, penyusutan sudah diproses, batas kelebihan produksi kosong, layar kasir tidak ikut tema. |
+| SM-057 (GR belum dijurnal), SM-020, SM-031, SM-041, SM-060, SM-061, SM-062 | Data uji | Tidak diubah. |
+| SM-040, SM-042, SM-043 | Perlu keputusan | Privasi dan lisensi gambar sebelum manual dipublikasikan. |
