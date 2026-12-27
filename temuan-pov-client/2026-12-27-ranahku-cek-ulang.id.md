@@ -2,7 +2,7 @@
 
 Situs: ranahku.web.id, akun Owner/Admin dengan semua modul. Diuji 27 Desember 2026, mulai sekitar 11.10 WIB.
 
-**Cakupan:** semua temuan dari empat laporan sebelumnya (landing/trial/WO, Starter, modul resto, paket ultimate), yang sama digabung. **Bagian ini baru temuan Kritis dan Tinggi.** Temuan Sedang dan Rendah menyusul.
+**Cakupan:** semua temuan dari empat laporan sebelumnya (landing/trial/WO, Starter, modul resto, paket ultimate), yang sama digabung. **Temuan Kritis dan Tinggi sudah dicek semua.** Temuan Sedang baru sebagian, dan temuan Rendah belum (lihat "Belum sempat dicek").
 
 **Arti status:** *Beres* = langkah aslinya diulang dan hasilnya benar. *Sebagian* = sebagian sudah benar. *Masih ada* = masih terjadi. *Belum bisa dicek* = butuh akun, paket, atau peran lain.
 
@@ -12,7 +12,8 @@ Situs: ranahku.web.id, akun Owner/Admin dengan semua modul. Diuji 27 Desember 20
 | --- | --- | --- | --- | --- | --- |
 | Kritis | 7 | 0 | 0 | 3 | 10 |
 | Tinggi | 23 | 5 | 5 | 6 | 39 |
-| **Jumlah** | **30** | **5** | **5** | **9** | **49** |
+| Sedang (baru sebagian) | 27 | 3 | 6 | 2 | 38 |
+| **Jumlah** | **57** | **8** | **11** | **11** | **87** |
 
 ## Masalah baru yang serius
 
@@ -120,6 +121,86 @@ Situs: ranahku.web.id, akun Owner/Admin dengan semua modul. Diuji 27 Desember 20
 - Nomor karyawan EMP/2026/0009 dan 0010 kembar.
 - Tooltip muncul di kiri atas. Halaman QR tamu butuh sekitar 30 detik.
 
+## Temuan Sedang
+
+Sudah dicek 38 temuan. Sisanya ada di "Belum sempat dicek".
+
+### Paket ultimate
+
+| Sumber | Temuan | Status | Catatan | Bukti |
+| --- | --- | --- | --- | --- |
+| Ultimate S2 | Mulai Cepat memuat terus | Beres |  |  |
+| Ultimate S3 | Daftar transaksi menyesatkan untuk pecah pembayaran | Beres |  | [1](screenshots-cek-ulang/sed-u-s3-daftar-transaksi.png) |
+| Ultimate S4 | Jam struk beda dengan jam di detail transaksi | Masih ada | Struk mengikuti zona perangkat (browser uji UTC), detail mengikuti WIB. | [1](screenshots-cek-ulang/sed-u-s4-struk-utc.png), [2](screenshots-cek-ulang/sed-u-s4-detail-wib.png) |
+| Ultimate S5 | Pesan salah berbahasa teknis saat tambah produk | Masih ada | "Skus.0.stocks.0.stock_qty minimal bernilai 0." | [1](screenshots-cek-ulang/sed-u-s5-pesan-teknis.png) |
+| Ultimate S6 | Harga Satuan terbaca sebagai kolom kata sandi | Masih ada | Di browser uji masih tertutup kotak abu-abu, juga di form Retur Pembelian. Cek di perangkat asli. | [1](screenshots-cek-ulang/sed-u-s6-harga-tertutup.png) |
+| Ultimate S7 | Warna meja "Siap Diantarkan" sama dengan "Tersedia" | Beres |  |  |
+| Ultimate S8 | Item pesanan bisa dihapus tanpa alasan | Beres | Alasan sekarang wajib. | [1](screenshots-cek-ulang/sed-u-s8-alasan-wajib.png) |
+| Ultimate S9 | Tombol Bayar aktif padahal item belum disajikan | Beres |  |  |
+| Ultimate S10, Resto S3 | Bahan mentah bisa dijual Rp 0 di kasir ritel; data bawaan membingungkan | Beres |  |  |
+| Ultimate S11 | Tombol "Buat Retur" di penerimaan barang mati | Beres | Form retur terisi dari penerimaan. Tidak disimpan. | [1](screenshots-cek-ulang/sed-u-s11-buat-retur.png) |
+| Ultimate S12 | Halaman tagihan yang belum dibayar hampir kosong | Beres |  | [1](screenshots-cek-ulang/sed-u-s12-detail-tagihan.png) |
+| Ultimate S13 | Pembayaran pelanggan bisa diterima tanpa metode | Belum bisa dicek | Pembayaran penjualan sekarang butuh persetujuan; perlu akun penyetuju. |  |
+| Ultimate S14 | Jurnal bisa diposting ke akun induk | Beres | Pilihan akun hanya akun rincian. | [1](screenshots-cek-ulang/sed-u-s14-akun-rincian.png) |
+| Ultimate S15 | Menu tingkat tiga tidak bisa dibuka saat bilah sisi diciutkan | Beres |  | [1](screenshots-cek-ulang/sed-u-s15-menu-diciutkan.png) |
+| Ultimate S16 | Laporan memperingatkan jurnal draf yang tidak ada | Beres | Jurnal yang disebut ada di daftar sebagai "Tinjauan tertunda". | [1](screenshots-cek-ulang/sed-u-s16-peringatan.png) |
+| Ultimate S17 | Kode pusat biaya kembar diterima | Beres | Data kembar lama (CC-OPS) masih ada. | [1](screenshots-cek-ulang/sed-u-s17-kode-ditolak.png) |
+| Ultimate S18 | Nilai sisa lebih besar dari biaya diterima | Beres | Ditolak saat simpan. Ringkasan masih menampilkan angka minus sebelum disimpan. | [1](screenshots-cek-ulang/sed-u-s18-ditolak.png) |
+| Ultimate S19 | Kode departemen kembar diterima | Beres | Dua departemen lama berkode KEU masih ada. | [1](screenshots-cek-ulang/sed-u-s19-ditolak.png) |
+| Ultimate S20 | Cuti langsung "Disetujui" tanpa persetujuan | Beres | Status "Terkirim", menunggu persetujuan. | [1](screenshots-cek-ulang/sed-u-s20-terkirim.png) |
+| Ultimate S21 | Penggajian "Dibayar" tidak bisa dibuatkan slip | Beres |  |  |
+| Ultimate S22 | Slip gaji tidak cocok dengan penggajiannya | Beres |  |  |
+| Ultimate S23 | Jurnal gaji November dicatat di Desember | Belum bisa dicek | Butuh penggajian bulan lalu yang baru; November sudah ditutup. |  |
+| Ultimate S29 | Jurnal Urusan Umum aktif tanpa akun | Masih ada |  |  |
+| Ultimate S34 | Alur persetujuan terpasang tetapi PR langsung "Disetujui" | Sebagian | Penawaran, surat jalan, dan pembayaran penjualan sekarang tertahan persetujuan. PR belum diulang. |  |
+
+### Modul resto
+
+| Sumber | Temuan | Status | Catatan | Bukti |
+| --- | --- | --- | --- | --- |
+| Resto S1 | Jumlah tamu boleh melebihi kapasitas meja | Beres | Ada peringatan. | [1](screenshots-cek-ulang/sed-r-s1-kapasitas.png) |
+| Resto S2 | Reservasi tanggal lewat diterima | Beres |  | [1](screenshots-cek-ulang/sed-r-s2-tanggal-lewat.png) |
+| Resto S4 | Stok masuk tidak punya kolom biaya per unit | Sebagian | Kolom "Harga Pokok Satuan" sudah ada. Pengaruh ke nilai stok belum diuji. | [1](screenshots-cek-ulang/sed-r-s4-kolom-biaya.png) |
+
+### Starter
+
+| Sumber | Temuan | Status | Catatan | Bukti |
+| --- | --- | --- | --- | --- |
+| Starter S1 | Status tetap "completed" setelah refund | Beres |  | [1](screenshots-cek-ulang/sed-s-s1-status-refund.png) |
+| Starter S3 | Tambah cepat harga/stok negatif diam-diam jadi 0 | Beres |  | [1](screenshots-cek-ulang/sed-s-s3-negatif-ditolak.png) |
+| Starter S4 | Refund tidak tampil di kartu sesi kas | Beres |  | [1](screenshots-cek-ulang/sed-s-s4-laporan-laci.png) |
+| Starter S5 | Struk split payment tidak merinci metode | Beres |  | [1](screenshots-cek-ulang/sed-s-s5-struk-split.png) |
+| Starter S6 | Tambah Kontak memilih "Pemasok" sebagai bawaan | Beres | Teks "days" masih Inggris. | [1](screenshots-cek-ulang/sed-s-s6-bawaan-klien.png) |
+| Starter S7 | Saluran Penjualan kosong di form ubah produk | Beres |  | [1](screenshots-cek-ulang/sed-s-s7-saluran.png) |
+| Starter S8 | Kas aktual negatif ditolak dengan pesan "wajib diisi" | Beres | Pesan sekarang "Jumlah tidak boleh negatif." | [1](screenshots-cek-ulang/sed-s-s8-kas-negatif.png) |
+| Starter S10 | Harga Satuan bisa diketik di kasir | Sebagian | Sebagai Owner masih bisa. Pembatasan per peran butuh akun kasir. |  |
+
+### Landing, trial, dan WO
+
+| Sumber | Temuan | Status | Catatan | Bukti |
+| --- | --- | --- | --- | --- |
+| WO 4 | Tabel Terminologi menampilkan key internal | Beres |  |  |
+| WO 15 | Kontak di footer dan kartu kontak kosong | Masih ada |  |  |
+| WO 20 | Field yang sudah benar tetap berbingkai merah | Masih ada |  |  |
+
+## Temuan baru dari cek ulang temuan Sedang
+
+- **Buka sesi kas menolak hitungan yang benar.** Saldo awal Rp95.000 sama dengan penutupan sebelumnya, tetapi ditolak "Hitungan Anda tidak sesuai" (dua kali). Setelah catatan diisi, sesi terbuka tanpa persetujuan. [gambar](screenshots-cek-ulang/baru-buka-sesi-hitungan-benar-ditolak.png)
+- **Harga atau stok tanpa daftar harga/gudang dibuang diam-diam.** Produk tersimpan "Berhasil", baris harganya hilang. [form](screenshots-cek-ulang/baru-baris-harga-tanpa-daftar.png), [hasil](screenshots-cek-ulang/baru-harga-hilang.png)
+- **"Kirim ke Dapur" gagal untuk Ayam Bakar + Nasi + Lalapan:** "Kedua satuan ini tidak memiliki konversi langsung (Pcs → Pouch)". [gambar](screenshots-cek-ulang/baru-kirim-dapur-gagal.png)
+- **Cuti Tanpa Gaji tidak bisa diajukan:** "Tidak ada sisa saldo cuti". Perlu dicek pengaturan jenis cutinya. [gambar](screenshots-cek-ulang/baru-cuti-tanpa-gaji-ditolak.png)
+- Penjualan yang sudah direfund masih ada di Layar Dapur sebagai "Dipesan". [gambar](screenshots-cek-ulang/baru-layar-dapur-refund.png)
+- Tombol hapus di detail pesanan tidak melakukan apa-apa. [gambar](screenshots-cek-ulang/baru-tombol-hapus-pesanan.png)
+- (Rendah) Pesan saldo cuti tetap tampil setelah jenis cuti diganti ke yang bersaldo 12. Ada dua pilihan "Cuti Tahunan".
+- (Rendah) Daftar akun di form jurnal terlalu sempit, nama terpotong. [gambar](screenshots-cek-ulang/sed-u-s14-akun-rincian.png)
+
+## Belum sempat dicek
+
+- Sedang, ultimate: S1, S24, S25, S26, S27, S28, S30, S31, S32, S33.
+- Sedang, resto: S5. Starter: S2 dan S9 (butuh akun paket Starter).
+- Sedang, WO: 5, 6, 8, 9, 10, 14, 17, 22, 30, 31, 33, 34, 37, 38, 43, 45, 46, 47, 48, 49.
+- Semua temuan Rendah dari keempat laporan.
+
 ## Data uji yang dibuat
 
 - Sesi kas CS/2026/12/27/001 sampai 003 (semua ditutup).
@@ -128,5 +209,7 @@ Situs: ranahku.web.id, akun Owner/Admin dengan semua modul. Diuji 27 Desember 20
 - Aset FA/2026/0009 (dilepas), order produksi MO/2026/12/0003, prospek "UJI Cek Ulang".
 - Koneksi "UJI Cek Ulang GoFood" dan pesanan UJI-GF-001.
 - Paket "UJI Paket Gold", permintaan INQ/2026/12/0001, klien "UJI Klien Cek", acara EVT/2026/12/0001 dan 0002, penawaran QUO/2026/12/0003.
+- Sesi kas CS/2026/12/27/004 (ditutup), pesanan ORD/2026/12/0003 (item dibatalkan, tab masih terbuka).
+- Produk "UJI Harga Minus", draf pembayaran PAY-P/2026/12/0002, pusat biaya UJI-CC1, pengajuan cuti LVR/2026/12/0001.
 
 Stok Beras Premium berkurang 1 karung dan bahan 1 porsi Soto Ayam terpakai. Bahasa aplikasi diubah ke Indonesia selama pengujian.
