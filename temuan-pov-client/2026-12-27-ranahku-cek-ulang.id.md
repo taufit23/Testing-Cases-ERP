@@ -2,9 +2,9 @@
 
 Situs: ranahku.web.id, akun Owner/Admin dengan semua modul. Diuji 27 Desember 2026, mulai sekitar 11.10 WIB.
 
-**Cakupan:** semua temuan dari empat laporan sebelumnya (landing/trial/WO, Starter, modul resto, paket ultimate), yang sama digabung. **Temuan Kritis dan Tinggi sudah dicek semua.** Temuan Sedang baru sebagian, dan temuan Rendah belum (lihat "Belum sempat dicek").
+**Cakupan:** temuan dari empat laporan sebelumnya (landing/trial/WO, Starter, modul resto, paket ultimate), yang sama digabung. **Kritis, Tinggi, dan Sedang sudah dicek semua.** Temuan Rendah baru sebagian; yang belum ada di "Belum sempat dicek".
 
-**Arti status:** *Beres* = langkah aslinya diulang dan hasilnya benar. *Sebagian* = sebagian sudah benar. *Masih ada* = masih terjadi. *Belum bisa dicek* = butuh akun, paket, atau peran lain.
+**Arti status:** *Beres* = langkah aslinya diulang dan hasilnya benar. *Sebagian* = sebagian sudah benar. *Masih ada* = masih terjadi. *Belum bisa dicek* = butuh akun, paket, peran, atau data lain (alasannya ditulis di catatan).
 
 ## Ringkasan
 
@@ -12,15 +12,17 @@ Situs: ranahku.web.id, akun Owner/Admin dengan semua modul. Diuji 27 Desember 20
 | --- | --- | --- | --- | --- | --- |
 | Kritis | 7 | 0 | 0 | 3 | 10 |
 | Tinggi | 23 | 5 | 5 | 6 | 39 |
-| Sedang (baru sebagian) | 27 | 3 | 6 | 2 | 38 |
-| **Jumlah** | **57** | **8** | **11** | **11** | **87** |
+| Sedang | 45 | 7 | 8 | 11 | 71 |
+| Rendah (baru sebagian) | 42 | 8 | 4 | 19 | 73 |
+| **Jumlah** | **117** | **20** | **17** | **39** | **193** |
 
 ## Masalah baru yang serius
 
-1. **Pembayaran split dijurnal seluruhnya sebagai kas.** Penjualan dibayar tunai dan transfer bank, tetapi jurnal sesi POS mendebit Kas untuk semuanya. Rekening bank tidak bertambah. [struk](screenshots-cek-ulang/baru-1-struk-split.png), [jurnal](screenshots-cek-ulang/baru-1-jurnal-split-semua-kas.png)
-2. **Refund penjualan split tidak mengurangi kas di laci.** Metode pengembalian tidak ditanyakan, jurnal refund mengkredit Kas seluruhnya, dan kas yang diharapkan di sesi tidak berkurang. [jurnal refund](screenshots-cek-ulang/baru-2-jurnal-refund-split.png)
-3. **Pesanan antar makanan tersimpan tetapi tidak muncul di daftar.** Pesanan `UJI-GF-001` diterima. Daftar tetap kosong setelah dimuat ulang dan dicari, padahal simpan ulang bilang sudah tercatat. [daftar](screenshots-cek-ulang/u-t3-pesanan-antar-tidak-muncul.png)
-4. **Diskon Tambahan boleh lebih besar dari subtotal.** Diskon Rp30.000 pada tagihan Rp24.000 diterima. Struk menulis total Rp0 dan kembalian Rp10.000 tanpa peringatan. [struk](screenshots-cek-ulang/baru-4-diskon-tambahan-lebih-besar.png)
+1. **Satu retur pembelian dijurnal dua kali.** PJ-RTN-20261224-0001 dan 0002 isinya sama (Utang Usaha Rp80.000) untuk satu retur RTN-P/2026/12/0001, padahal stok hanya keluar sekali. Keduanya menunggu persetujuan; kalau dua-duanya disetujui, utang dan persediaan berkurang dua kali. Datanya dari 24 Desember; belum dicek apakah retur baru masih begitu. [1](screenshots-cek-ulang/baru-retur-beli-jurnal-ganda-1.png), [2](screenshots-cek-ulang/baru-retur-beli-jurnal-ganda-2.png), [3](screenshots-cek-ulang/baru-retur-beli-jurnal-ganda-3.png), [4](screenshots-cek-ulang/baru-retur-beli-jurnal-ganda-4.png)
+2. **Pembayaran split dijurnal seluruhnya sebagai kas.** Penjualan dibayar tunai dan transfer bank, tetapi jurnal sesi POS mendebit Kas untuk semuanya. Rekening bank tidak bertambah. [struk](screenshots-cek-ulang/baru-1-struk-split.png), [jurnal](screenshots-cek-ulang/baru-1-jurnal-split-semua-kas.png)
+3. **Refund penjualan split tidak mengurangi kas di laci.** Metode pengembalian tidak ditanyakan, jurnal refund mengkredit Kas seluruhnya, dan kas yang diharapkan di sesi tidak berkurang. [jurnal refund](screenshots-cek-ulang/baru-2-jurnal-refund-split.png)
+4. **Pesanan antar makanan tersimpan tetapi tidak muncul di daftar.** Pesanan `UJI-GF-001` diterima. Daftar tetap kosong setelah dimuat ulang dan dicari, padahal simpan ulang bilang sudah tercatat. [daftar](screenshots-cek-ulang/u-t3-pesanan-antar-tidak-muncul.png)
+5. **Diskon Tambahan boleh lebih besar dari subtotal.** Diskon Rp30.000 pada tagihan Rp24.000 diterima. Struk menulis total Rp0 dan kembalian Rp10.000 tanpa peringatan. [struk](screenshots-cek-ulang/baru-4-diskon-tambahan-lebih-besar.png)
 
 ## Temuan Kritis
 
@@ -105,6 +107,10 @@ Situs: ranahku.web.id, akun Owner/Admin dengan semua modul. Diuji 27 Desember 20
 - Konfigurasi Urusan Umum menyalakan "Jurnal diaktifkan" tanpa akun.
 - Waktu di detail pesanan tertahan memakai waktu saat ditahan. Waktu struk (UTC) berbeda dari detail (WIB).
 - Peringatan pengiriman menyebut DO/2026/09/0001 yang sudah terkirim sebagai belum dikirim.
+- Tombol cepat "Soto Ayam + Nasi" menulis "Stok Habis", padahal dari kartu produk bisa ditambah. [tombol cepat](screenshots-cek-ulang/baru-tombol-cepat-stok-habis.png), [kartu](screenshots-cek-ulang/baru-kartu-produk-bisa.png)
+- Sesi kas dengan laci kosong tidak bisa ditutup. [gambar](screenshots-cek-ulang/baru-tutup-sesi-kosong.png)
+- Pilihan Vendor di Acara > Vendor dan kru lebarnya hanya sekitar 45 piksel. [gambar](screenshots-cek-ulang/baru-pilihan-vendor-sempit.png)
+- Stockpile bisa dibuat di gudang Urusan Umum, tetapi verifikasi log produksi ke sana ditolak. [gambar](screenshots-cek-ulang/baru-stockpile-gudang-ga.png)
 
 ## Rendah (baru)
 
@@ -120,10 +126,19 @@ Situs: ranahku.web.id, akun Owner/Admin dengan semua modul. Diuji 27 Desember 20
 - Judul dasbor Canvassing, status slip lama, dan "BPJS (Employee)" masih Inggris.
 - Nomor karyawan EMP/2026/0009 dan 0010 kembar.
 - Tooltip muncul di kiri atas. Halaman QR tamu butuh sekitar 30 detik.
+- Denah "Floor 1": meja M07 sampai M10 bertumpuk dan nomor pesanan terpotong.
+- Status komisi ("paid", "pending") dan jenis jurnal ("POS Journal", "General Journal") masih Inggris.
+- Waktu kru terbalik mematikan tombol Tambah tanpa alasan.
+- Penawaran yang menunggu persetujuan tampil "Terkirim", dan halamannya sempat menyalakan "Konversi" saat memuat.
+- Nama halaman di kotak pencarian berbeda dari nama di menu.
+- Area kosong form Retur Pembelian hanya bertuliskan "Item Penerimaan Barang".
+- Penggajian Agustus yang masih draf menulis "Diproses Pada 28 Sep 2026".
+- Perlu dicek: setelah Simpan ditolak di pesanan sewa, pindah halaman tidak lagi memperingatkan.
+- Perlu dicek: kolom cari di halaman Proyek tertutup kotak abu-abu, gejalanya sama dengan Ultimate S6.
 
 ## Temuan Sedang
 
-Sudah dicek 38 temuan. Sisanya ada di "Belum sempat dicek".
+Sudah dicek semua, 71 temuan.
 
 ### Paket ultimate
 
@@ -153,6 +168,16 @@ Sudah dicek 38 temuan. Sisanya ada di "Belum sempat dicek".
 | Ultimate S23 | Jurnal gaji November dicatat di Desember | Belum bisa dicek | Butuh penggajian bulan lalu yang baru; November sudah ditutup. |  |
 | Ultimate S29 | Jurnal Urusan Umum aktif tanpa akun | Masih ada |  |  |
 | Ultimate S34 | Alur persetujuan terpasang tetapi PR langsung "Disetujui" | Sebagian | Penawaran, surat jalan, dan pembayaran penjualan sekarang tertahan persetujuan. PR belum diulang. |  |
+| Ultimate S1 | Dasbor Owner kosong dan menyuruh minta akses | Beres |  | [1](screenshots-cek-ulang/sed-u-s1.png) |
+| Ultimate S24 | Tanggal "Tandai Diterima" mundur sehari | Belum bisa dicek | Butuh pembayaran sewa berstatus "Disetujui". |  |
+| Ultimate S25 | Aset sewa terkunci untuk tanggal lain selama ada pesanan aktif | Masih ada | Tanggal yang tidak bertabrakan tetap ditolak. | [1](screenshots-cek-ulang/sed-u-s25.png), [2](screenshots-cek-ulang/sed-u-s25-2.png) |
+| Ultimate S26 | Produksi melebihi kapasitas stockpile diterima | Beres |  | [1](screenshots-cek-ulang/sed-u-s26.png) |
+| Ultimate S27 | Pengangkutan bisa selesai tanpa produk | Sebagian | Produk sekarang wajib. Satuan berat belum tampil. | [1](screenshots-cek-ulang/sed-u-s27.png) |
+| Ultimate S28 | Owner tidak bisa menambah ulasan kunjungan | Beres |  | [1](screenshots-cek-ulang/sed-u-s28.png) |
+| Ultimate S30 | Stok Minimum tidak dipakai | Beres |  | [1](screenshots-cek-ulang/sed-u-s30.png) |
+| Ultimate S31 | Acara ditandai "Lunas" padahal masih kurang | Beres |  | [1](screenshots-cek-ulang/sed-u-s31.png) |
+| Ultimate S32 | Daftar tamu menulis "invited" untuk tamu yang belum diundang | Beres |  | [1](screenshots-cek-ulang/sed-u-s32.png) |
+| Ultimate S33 | Tamu melebihi kapasitas kamar diterima | Beres |  | [1](screenshots-cek-ulang/sed-u-s33.png) |
 
 ### Modul resto
 
@@ -161,6 +186,7 @@ Sudah dicek 38 temuan. Sisanya ada di "Belum sempat dicek".
 | Resto S1 | Jumlah tamu boleh melebihi kapasitas meja | Beres | Ada peringatan. | [1](screenshots-cek-ulang/sed-r-s1-kapasitas.png) |
 | Resto S2 | Reservasi tanggal lewat diterima | Beres |  | [1](screenshots-cek-ulang/sed-r-s2-tanggal-lewat.png) |
 | Resto S4 | Stok masuk tidak punya kolom biaya per unit | Sebagian | Kolom "Harga Pokok Satuan" sudah ada. Pengaruh ke nilai stok belum diuji. | [1](screenshots-cek-ulang/sed-r-s4-kolom-biaya.png) |
+| Resto S5 | Menu habis baru ditolak saat dikirim, keranjang tamu hilang | Belum bisa dicek | Browser uji menolak tempel tautan QR. |  |
 
 ### Starter
 
@@ -174,6 +200,8 @@ Sudah dicek 38 temuan. Sisanya ada di "Belum sempat dicek".
 | Starter S7 | Saluran Penjualan kosong di form ubah produk | Beres |  | [1](screenshots-cek-ulang/sed-s-s7-saluran.png) |
 | Starter S8 | Kas aktual negatif ditolak dengan pesan "wajib diisi" | Beres | Pesan sekarang "Jumlah tidak boleh negatif." | [1](screenshots-cek-ulang/sed-s-s8-kas-negatif.png) |
 | Starter S10 | Harga Satuan bisa diketik di kasir | Sebagian | Sebagai Owner masih bisa. Pembatasan per peran butuh akun kasir. |  |
+| Starter S2 | Peringatan jurnal di paket tanpa akuntansi | Belum bisa dicek | Butuh akun paket Starter. |  |
+| Starter S9 | Isian tidak pas untuk usaha kosmetik | Belum bisa dicek | Butuh akun paket Starter. |  |
 
 ### Landing, trial, dan WO
 
@@ -182,6 +210,106 @@ Sudah dicek 38 temuan. Sisanya ada di "Belum sempat dicek".
 | WO 4 | Tabel Terminologi menampilkan key internal | Beres |  |  |
 | WO 15 | Kontak di footer dan kartu kontak kosong | Masih ada |  |  |
 | WO 20 | Field yang sudah benar tetap berbingkai merah | Masih ada |  |  |
+| WO 5 | Menu daftar acara baru muncul setelah muat ulang | Belum bisa dicek | Butuh tenant baru. |  |
+| WO 6 | Preset istilah belum menyeluruh | Belum bisa dicek | Butuh ganti preset atau tenant baru. |  |
+| WO 8 | Langkah tersembunyi untuk pemilik | Belum bisa dicek |  | [1](screenshots-cek-ulang/sed-wo-8.png) |
+| WO 9 | Teks form Tambah Acara kontradiktif | Beres |  | [1](screenshots-cek-ulang/sed-wo-9.png) |
+| WO 10 | Tombol "Confirmed" di header | Beres |  | [1](screenshots-cek-ulang/sed-wo-10.png), [2](screenshots-cek-ulang/sed-wo-10-2.png) |
+| WO 14 | "Field guide" menutupi tombol kirim | Beres |  | [1](screenshots-cek-ulang/sed-wo-14.png), [2](screenshots-cek-ulang/sed-wo-14-2.png) |
+| WO 17 | Angka dan daftar tidak konsisten | Masih ada | Masih ada "9+ Modul Bisnis" dan "15+ Modul Bisnis". |  |
+| WO 22 | Halaman status langganan | Belum bisa dicek |  |  |
+| WO 30 | Dokumen penawaran dari acara | Beres |  |  |
+| WO 31 | Setelah penawaran diterima, Orders tetap kosong | Belum bisa dicek | QUO/2026/12/0003 masih menunggu persetujuan. Daftar menulisnya "Terkirim". |  |
+| WO 33 | Vendor acara | Beres |  | [1](screenshots-cek-ulang/sed-wo-33.png) |
+| WO 34 | Daftar tamu dan RSVP | Beres |  | [1](screenshots-cek-ulang/sed-wo-34.png), [2](screenshots-cek-ulang/sed-wo-34-2.png) |
+| WO 37 | Key terjemahan mentah tambahan | Sebagian |  |  |
+| WO 38 | Menu acara tumpang tindih | Beres |  |  |
+| WO 43 | Validasi tanggal kurang ramah | Beres | Pesan belum menyebut nama kolom. | [1](screenshots-cek-ulang/sed-wo-43.png) |
+| WO 45 | Penjadwalan kru | Beres | Tooltip "Masih diproses" menempel. | [1](screenshots-cek-ulang/sed-wo-45.png), [2](screenshots-cek-ulang/sed-wo-45-2.png) |
+| WO 46 | Kru harus karyawan HR penuh | Sebagian |  | [1](screenshots-cek-ulang/sed-wo-46.png) |
+| WO 47 | Pemilihan tema undangan | Sebagian |  | [1](screenshots-cek-ulang/sed-wo-47.png) |
+| WO 48 | Key terjemahan mentah di versi baru | Beres |  | [1](screenshots-cek-ulang/sed-wo-48.png) |
+| WO 49 | Istilah tidak konsisten | Beres | Tiga contoh lama beres. "Pesanan Peserta" berjudul "Pesanan". | [1](screenshots-cek-ulang/sed-wo-49.png), [2](screenshots-cek-ulang/sed-wo-49-2.png), [3](screenshots-cek-ulang/sed-wo-49-3.png) |
+
+## Temuan Rendah
+
+Sudah dicek 73 temuan. Nomor R mengikuti laporan paket ultimate, yang berisi uraian tiap temuan.
+
+| Sumber | Status | Catatan | Bukti |
+| --- | --- | --- | --- |
+| R1 | Beres |  | [1](screenshots-cek-ulang/rdh-r1.png) |
+| R2 | Belum bisa dicek |  |  |
+| R3 | Belum bisa dicek | Butuh akun lain. |  |
+| R4 | Belum bisa dicek | Tidak terlihat saat ganti bahasa sekali. Tampilnya sesaat. |  |
+| R5 | Beres |  | [1](screenshots-cek-ulang/rdh-r5.png) |
+| R6 | Beres |  |  |
+| R7 | Beres |  | [1](screenshots-cek-ulang/rdh-r7.png), [2](screenshots-cek-ulang/rdh-r7-2.png) |
+| R8 | Beres |  | [1](screenshots-cek-ulang/rdh-r8.png) |
+| R9 | Beres |  | [1](screenshots-cek-ulang/rdh-r9.png) |
+| R10 | Masih ada | Mungkin memang disengaja. | [1](screenshots-cek-ulang/rdh-r10.png) |
+| R11 | Beres |  | [1](screenshots-cek-ulang/rdh-r11.png), [2](screenshots-cek-ulang/rdh-r11-2.png) |
+| R12 | Beres |  | [1](screenshots-cek-ulang/rdh-r12.png) |
+| R13 | Beres |  | [1](screenshots-cek-ulang/rdh-r13.png) |
+| R14 | Beres |  | [1](screenshots-cek-ulang/rdh-r14.png), [2](screenshots-cek-ulang/rdh-r14-2.png) |
+| R15 | Beres |  | [1](screenshots-cek-ulang/rdh-r15.png) |
+| R16 | Beres |  | [1](screenshots-cek-ulang/rdh-r16.png) |
+| R17 | Beres |  | [1](screenshots-cek-ulang/rdh-r17.png) |
+| R18 | Beres |  | [1](screenshots-cek-ulang/rdh-r18.png) |
+| R19 | Belum bisa dicek | Perlu menyelesaikan opname draf milik data lama. |  |
+| R20 | Sebagian | Sudah Indonesia dan bertautan. Referensi "Refund POS" tanpa nomor, catatan lama masih Inggris. | [1](screenshots-cek-ulang/rdh-r20.png) |
+| R22 | Beres |  | [1](screenshots-cek-ulang/rdh-r22.png) |
+| R23 | Belum bisa dicek | Butuh perangkat berzona WITA atau WIT. |  |
+| R24 | Belum bisa dicek |  |  |
+| R25 | Belum bisa dicek | Butuh faktur baru. |  |
+| R26 | Beres |  | [1](screenshots-cek-ulang/rdh-r26.png) |
+| R27 | Beres | Tombol Ubah ada di detail surat jalan draf. | [1](screenshots-cek-ulang/rdh-r27.png) |
+| R28 | Beres |  | [1](screenshots-cek-ulang/rdh-r28.png) |
+| R29 | Beres |  | [1](screenshots-cek-ulang/rdh-r29.png) |
+| R30 | Sebagian | Riwayat sudah Indonesia, tetapi tertulis "Setujui". Baris konfirmasi pelanggan belum dicek. | [1](screenshots-cek-ulang/rdh-r30.png) |
+| R31 | Beres | Di detail terkunci dengan alasan. Menu baris di daftar masih menawarkan Hapus (tidak dicoba). | [1](screenshots-cek-ulang/rdh-r31.png) |
+| R32 | Belum bisa dicek | Hanya tampil sesaat saat form memuat. |  |
+| R33 | Belum bisa dicek | Perlu menghapus surat jalan draf. |  |
+| R34 | Beres |  | [1](screenshots-cek-ulang/rdh-r34.png) |
+| R36 | Belum bisa dicek | Perlu membalik jurnal. |  |
+| R37 | Beres |  | [1](screenshots-cek-ulang/rdh-r37.png) |
+| R38 | Beres |  |  |
+| R39 | Belum bisa dicek | Perlu menekan tutup periode. |  |
+| R40 | Beres |  | [1](screenshots-cek-ulang/rdh-r40.png) |
+| R41 | Masih ada | Menu "Biaya", judul "Beban". | [1](screenshots-cek-ulang/rdh-r41.png) |
+| R42 | Beres |  |  |
+| R43 | Beres |  | [1](screenshots-cek-ulang/rdh-r43.png), [2](screenshots-cek-ulang/rdh-r43-2.png) |
+| R44 | Beres |  | [1](screenshots-cek-ulang/rdh-r44.png) |
+| R45 | Masih ada | Beban yang sudah dibayar masih punya Ubah dan Hapus. | [1](screenshots-cek-ulang/rdh-r45.png) |
+| R46 | Sebagian | Dialog ubah masih berjudul "Ubah" dan saklar "Dompet Cashback" masih ada. Halaman 404 dan pesan impor belum dicek. | [1](screenshots-cek-ulang/rdh-r46.png) |
+| R47 | Beres |  | [1](screenshots-cek-ulang/rdh-r47.png) |
+| R48 | Beres |  |  |
+| R49 | Beres |  | [1](screenshots-cek-ulang/rdh-r49.png) |
+| R50 | Beres | Tombol mati untuk bulan depan, tetapi baris masih "Akan Disusutkan" tanpa penjelasan. | [1](screenshots-cek-ulang/rdh-r50.png) |
+| R51 | Sebagian | Dialog sudah menutup saat ditolak. Tombol Hapus di aset terjual belum dicek. |  |
+| R52 | Beres |  | [1](screenshots-cek-ulang/rdh-r52.png) |
+| R53 | Beres |  | [1](screenshots-cek-ulang/rdh-r53.png) |
+| R54 | Belum bisa dicek | Belum diuji langsung di form ini. |  |
+| R57 | Beres | Ada dua warna lencana "Diproses", perlu dicek. | [1](screenshots-cek-ulang/rdh-r57.png) |
+| R58 | Belum bisa dicek | Nilainya disamarkan browser uji. |  |
+| R59 | Beres |  | [1](screenshots-cek-ulang/rdh-r59.png) |
+| R63 | Beres |  | [1](screenshots-cek-ulang/rdh-r63.png) |
+| R64 | Beres |  | [1](screenshots-cek-ulang/rdh-r64.png), [2](screenshots-cek-ulang/rdh-r64-2.png) |
+| R65 | Beres |  | [1](screenshots-cek-ulang/rdh-r65.png) |
+| R66 | Beres | Pilihan kontak hanya berisi klien. | [1](screenshots-cek-ulang/rdh-r66.png) |
+| R69 | Belum bisa dicek | Butuh pesanan produksi yang berjalan. |  |
+| R70 | Belum bisa dicek | Tidak ada BOM draf untuk dicoba. |  |
+| R71 | Belum bisa dicek | Tidak ada BOM draf untuk dicoba. |  |
+| R72 | Beres |  | [1](screenshots-cek-ulang/rdh-r72.png) |
+| R73 | Sebagian | Pesan di kolom sudah Indonesia, notifikasi masih diawali "Daily Available Hours:". | [1](screenshots-cek-ulang/rdh-r73.png) |
+| R77 | Belum bisa dicek | Butuh proyek aktif. |  |
+| R78 | Masih ada | Daftar proyek menulis "2027-03-05". | [1](screenshots-cek-ulang/rdh-r78.png) |
+| R79 | Sebagian |  | [1](screenshots-cek-ulang/rdh-r79.png) |
+| R80 | Sebagian |  | [1](screenshots-cek-ulang/rdh-r80.png) |
+| R116 | Beres | Baris "Akses Slip Gaji" menampilkan kode internal. | [1](screenshots-cek-ulang/rdh-r116.png) |
+| R117 | Beres |  | [1](screenshots-cek-ulang/rdh-r117.png) |
+| WO 21 | Sebagian |  | [1](screenshots-cek-ulang/rdh-wo-21.png) |
+| WO 23 | Belum bisa dicek |  |  |
+| WO 24 | Belum bisa dicek |  |  |
 
 ## Temuan baru dari cek ulang temuan Sedang
 
@@ -196,10 +324,9 @@ Sudah dicek 38 temuan. Sisanya ada di "Belum sempat dicek".
 
 ## Belum sempat dicek
 
-- Sedang, ultimate: S1, S24, S25, S26, S27, S28, S30, S31, S32, S33.
-- Sedang, resto: S5. Starter: S2 dan S9 (butuh akun paket Starter).
-- Sedang, WO: 5, 6, 8, 9, 10, 14, 17, 22, 30, 31, 33, 34, 37, 38, 43, 45, 46, 47, 48, 49.
-- Semua temuan Rendah dari keempat laporan.
+- Rendah, paket ultimate: R21, R35, R55, R56, R60 sampai R62, R67, R68, R74 sampai R76, R81 sampai R115.
+- Rendah, WO: 11, 12, 36, 50, 51.
+- Rendah, Starter dan modul resto: semua.
 
 ## Data uji yang dibuat
 
@@ -211,5 +338,9 @@ Sudah dicek 38 temuan. Sisanya ada di "Belum sempat dicek".
 - Paket "UJI Paket Gold", permintaan INQ/2026/12/0001, klien "UJI Klien Cek", acara EVT/2026/12/0001 dan 0002, penawaran QUO/2026/12/0003.
 - Sesi kas CS/2026/12/27/004 (ditutup), pesanan ORD/2026/12/0003 (item dibatalkan, tab masih terbuka).
 - Produk "UJI Harga Minus", draf pembayaran PAY-P/2026/12/0002, pusat biaya UJI-CC1, pengajuan cuti LVR/2026/12/0001.
+- Sesi kas CS/2026/12/27/005 di register "Kasir Uji Duplikat" (**masih terbuka**, laci kosong tidak bisa ditutup).
+- Tamu "UJI Tamu Cek" dan "UJI Tamu Tag", vendor "UJI Dekor", kru "UJI Jam Terbalik" dan "UJI MC" di EVT/2026/12/0001.
+- Barang "UJI Cek Min", reservasi RSV/2026/12/0001, stockpile UJI-SPCEK, log produksi MPL/2026/12/0002 (+500 UJI-MINUS).
+- Aturan bank "UJI Batas Nominal" (tidak aktif).
 
-Stok Beras Premium berkurang 1 karung dan bahan 1 porsi Soto Ayam terpakai. Bahasa aplikasi diubah ke Indonesia selama pengujian.
+Stok Beras Premium berkurang 1 karung dan bahan 1 porsi Soto Ayam terpakai. Bahasa aplikasi diubah ke Indonesia selama pengujian, lalu dikembalikan ke English.
